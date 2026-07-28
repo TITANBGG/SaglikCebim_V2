@@ -1,0 +1,45 @@
+% multimodal_cxr — Siniflandirma sonuclari (IU X-Ray, test n=493: 187 normal / 306 anormal)
+% Esik VAL'de (macro-F1 maks) secildi, TEST'te uygulandi. %95 GA: bootstrap (2000).
+% Durust cerceve: image-only = gercek tani sinyali; text/fusion = etiket sizintisi (bkz. Tablo leakage).
+% booktabs gerektirir: \usepackage{booktabs}
+\begin{table*}[t]
+\centering
+\caption{IU X-Ray normal/anormal siniflandirma sonuclari (test, $n=493$; \%95 GA bootstrap).
+Karar esigi VAL'de secilip TEST'te sabit uygulandi. Text-only ve fuzyon satirlari ($\dagger$)
+\textbf{etiket sizintisi} kaynaklidir (metin girdisi, etiketin turedigi rapordur); gercek tanisal
+sinyal yalnizca \textbf{image-only}'dir. Eslesmis testte fuzyon, text-only'yi \emph{gecmez}
+($\Delta$ROC-AUC $=-0.0001$, $p=0.96$) $\Rightarrow$ olculebilir multimodal katki YOK.}
+\label{tab:classification}
+\begin{tabular}{llccccc}
+\toprule
+Model & Modalite & ROC-AUC [\%95 GA] & PR-AUC & Accuracy [\%95 GA] & Macro-F1 & Sens. / Spec. \\
+\midrule
+\textbf{Image-only} & Goruntu & \textbf{0.779 [0.737, 0.820]} & 0.854 & 0.696 [0.655, 0.736] & 0.681 & 0.735 / 0.631 \\
+Text-only$^{\dagger}$ & Metin & 0.995 [0.990, 0.998] & 0.997 & 0.976 [0.962, 0.988] & 0.974 & 0.984 / 0.963 \\
+Late Fusion$^{\dagger}$ & Gor.+Metin & 0.995 [0.989, 0.999] & 0.997 & 0.974 [0.959, 0.988] & 0.972 & 0.977 / 0.968 \\
+Cross-Attn$^{\dagger}$ & Gor.+Metin & 0.993 [0.986, 0.998] & 0.995 & 0.972 [0.955, 0.986] & 0.970 & 0.977 / 0.963 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize $^{\dagger}$~Sizinti ust-siniri; tanisal olarak yorumlanmamalidir.
+\end{table*}
+
+% --- Confusion matrisleri (VAL-esigi, test) ; [[TN,FP],[FN,TP]] ---
+% Image-only:      [[118, 69], [81, 225]]
+% Text-only:       [[180, 7],  [5, 301]]
+% Late Fusion:     [[181, 6],  [7, 299]]
+% Cross-Attention: [[180, 7],  [7, 299]]
+\begin{table}[t]
+\centering
+\caption{Image-only (gercek tanisal model) karisiklik matrisi, test kumesi (VAL-esigi).}
+\label{tab:cm_image}
+\begin{tabular}{lcc}
+\toprule
+ & Tahmin: Normal & Tahmin: Anormal \\
+\midrule
+Gercek: Normal  & 118 (TN) & 69 (FP) \\
+Gercek: Anormal & 81 (FN)  & 225 (TP) \\
+\bottomrule
+\end{tabular}
+\end{table}

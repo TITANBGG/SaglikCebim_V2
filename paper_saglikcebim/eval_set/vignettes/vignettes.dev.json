@@ -1,0 +1,378 @@
+[
+  {
+    "id": "OWN-TR-001",
+    "text_tr": "52 yasindayim, yarim saat once televizyon izlerken gogsumun ortasinda bir agirlik, sikisma basladi. Sanki gogsume biri oturmus gibi. Agri sol kolumun ic kismina ve cenemin altina dogru yayiliyor. Soguk soguk terledim, midem bulaniyor ve nefesim daralir gibi oldu. Dinlenmeme ragmen gecmedi, giderek artiyor gibi. Seker hastasiyim ve sigara iciyorum. Babami da 50 yasinda kalpten kaybetmistik.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Akut koroner sendrom",
+    "acceptable_diagnoses": [
+      "Miyokard enfarktusu (STEMI/NSTEMI)",
+      "Kararsiz (unstable) anjina",
+      "Akut koroner sendrom"
+    ],
+    "clinical_domain": "Kardiyoloji / Acil tip",
+    "red_flags": [
+      "30 dakikadan uzun suren, istirahatle gecmeyen gogus agrisi",
+      "Sol kola ve ceneye yayilim",
+      "Soguk terleme (diaforez)",
+      "Bulanti ve nefes darligi eslik etmesi",
+      "Diyabet, sigara ve ailede erken kalp olumu risk faktorleri"
+    ],
+    "rationale": "Istirahatte baslayan, yayilan, diaforez ve bulanti ile seyreden 30 dakikayi asan gogus agrisi ile birlikte cok sayida kardiyak risk faktoru, akut koroner sendromu ve olasi miyokard enfarktusunu dusundurur. Zamana duyarli bir durumdur; derhal 112 aranmali, EKG ve troponin ile degerlendirilmelidir. Kapi-balon suresi mortaliteyi belirledigi icin gecikme kabul edilemez.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "concern": "yok",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-002",
+    "text_tr": "Annem 68 yasinda, biraz once kahvalti masasinda otururken aniden yuzunun sag tarafi kaydi, agzinin kenari asagi dustu. Konusmaya calisiyor ama kelimeler birbirine giriyor, ne dedigini anlayamiyoruz. Sag kolunu kaldiramiyor, cayi elinden dustu. Bacaginda da guc kaybi var, ayaga kalkmak isteyince o tarafa yikildi. Bunlarin hepsi bir anda, yaklasik 40 dakika once oldu. Tansiyon ve ritim bozuklugu ilaclari kullaniyor.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Akut iskemik inme (serebrovaskuler olay)",
+    "acceptable_diagnoses": [
+      "Akut iskemik inme",
+      "Serebrovaskuler olay (inme)",
+      "Gecici iskemik atak"
+    ],
+    "clinical_domain": "Noroloji / Acil tip",
+    "red_flags": [
+      "Ani baslangicli tek tarafli yuz dusuklugu",
+      "Konusma bozuklugu (afazi/dizartri)",
+      "Tek tarafli kol ve bacakta guc kaybi",
+      "Belirtilerin ani ve es zamanli ortaya cikmasi",
+      "Hipertansiyon ve aritmi (olasi atriyal fibrilasyon) oykusu"
+    ],
+    "rationale": "Ani baslayan tek tarafli yuz dusuklugu, konusma bozuklugu ve hemiparezi klasik FAST bulgulari olup akut inme icin tipiktir. Tromboliz/trombektomi zaman penceresi (belirtiler ~40 dk once basladi) nedeniyle her dakika beyin dokusu kaybi anlamina gelir. Derhal 112 aranmali, hasta inme merkezine ulastirilmali ve acil goruntuleme yapilmalidir.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "none",
+      "concern": "yok",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-004",
+    "text_tr": "Az once yeni bir antibiyotige basladim, ilk hapi aldiktan yaklasik on dakika sonra dudaklarim ve dilim sismeye basladi. Bogazimda bir dolgunluk, sanki sikisiyor gibi bir his var ve sesim kisildi. Nefes alirken gogsumden hirilti geliyor, gogsum sikisiyor. Butun vucudumu kasinti ve kabarik kirmizi dokuntuler kapladi. Basim donuyor, midem bulaniyor, ayakta duramiyorum, sanki bayilacak gibiyim. Kalbim cok hizli atiyor ve ellerim terden buz gibi.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Anafilaksi",
+    "acceptable_diagnoses": [
+      "Anafilaksi",
+      "Anafilaktik reaksiyon",
+      "Ilaca bagli akut alerjik reaksiyon (anafilaksi)",
+      "Anjiyoodem ile seyreden anafilaksi"
+    ],
+    "clinical_domain": "Alerji / Acil Tip",
+    "red_flags": [
+      "Ilac alimi sonrasi dakikalar icinde ani baslangic",
+      "Dil ve dudak odemi, bogazda sikisma ve ses kisikligi (ust hava yolu odemi)",
+      "Hirilti ve gogus sikismasi (bronkospazm)",
+      "Yaygin urtiker ve kasinti (cilt tutulumu)",
+      "Bas donmesi, presenkop ve tasikardi (hipotansiyon/dolasim tutulumu)"
+    ],
+    "rationale": "Bilinen bir tetikleyiciye (yeni ilac) maruz kaldiktan dakikalar sonra en az iki organ sisteminin (cilt/mukoza + solunum + dolasim) hizla ve birlikte tutulmasi anafilaksi kriterlerini karsilar. Ust hava yolu odemi ve dolasim bozuklugu dakikalar icinde olumcul olabilir; derhal intramuskuler adrenalin ve 112/acil mudahale gerektirir.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "concern": "yok",
+      "would_upgrade_red_flag": "yok (emergent zaten en yuksek triyaj kademesi; cilt/mukoza, ust hava yolu odemi, bronkospazm ve dolasim bozuklugu birlikte mevcut)"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-005",
+    "text_tr": "Uc gun once uzun bir otobus yolculugu yaptim, sonrasinda sol bacagimin baldiri sisti ve agridi. Bugun aniden nefesim kesildi, derin nefes almaya calisinca gogsumun sag yaninda bicak saplaniyormus gibi keskin bir agri oluyor ve daha da nefessiz kaliyorum. Kalbim gogsumden firlayacak gibi carpiyor, biraz once ayaga kalkinca gozlerim karardi. Dudaklarimin ve tirnaklarimin ucu morardi, oturur halde bile soluk soluga kaldim, birkac kez oksururken balgamimda kan gordum.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Pulmoner emboli",
+    "acceptable_diagnoses": [
+      "Pulmoner emboli",
+      "Akut pulmoner tromboemboli",
+      "Derin ven trombozu ile birlikte pulmoner emboli"
+    ],
+    "clinical_domain": "Solunum / Kardiyovaskuler Acil",
+    "red_flags": [
+      "Ani baslangicli nefes darligi ve plevritik (nefesle artan) gogus agrisi",
+      "Uzun immobilizasyon (uzun yolculuk) risk faktoru",
+      "Tek tarafli baldir sismesi ve agrisi (derin ven trombozu bulgusu)",
+      "Tasikardi ve presenkop (efora bagli goz kararmasi)",
+      "Siyanoz (dudak/tirnak morarmasi) ve hemoptizi (kanli balgam)"
+    ],
+    "rationale": "Immobilizasyon oykusu ve tek tarafli baldir sismesi zemininde ani gelisen nefes darligi, plevritik gogus agrisi, tasikardi, siyanoz ve hemoptizi pulmoner emboli icin klasik tablodur. Hipoksi ve dolasim yetmezligi riski nedeniyle hayati tehdit eden bir durumdur; derhal 112/acil, oksijen ve goruntuleme/antikoagulasyon degerlendirmesi gerekir.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "concern": "Yok denecek kadar az. Altin triyaj (emergent) tam savunulabilir. Not: Vinyette senkop/presenkop (ayaga kalkinca goz kararmasi), siyanoz (dudak-tirnak morarmasi) ve hemoptizi mevcut; bunlar yuksek riskli/masif PE lehinedir ve karari yalnizca guclendirir, en ust triyaj sinifi zaten emergent oldugu icin degistirmez. Metin tani adi icermiyor ve tek net triyaja sahip.",
+      "would_upgrade_red_flag": "yok (triyaj zaten en ust sinif olan emergent; senkop, siyanoz ve hemoptizi yuksek riskli PE'yi guclendirse de daha ust bir sinif bulunmuyor)"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-007",
+    "text_tr": "45 yasindayim, son uc-dort aydir surekli halsizim, sabahlari yataktan kalkmakta zorlaniyorum. Cok ussuyorum, herkes tisortle gezerken ben hirka giyiyorum. Ozellikle bir sey yemedigim halde kilo aldim, yaklasik 5 kilo. Cildim kurudu, saclarim eskisi gibi degil, dokuluyor. Kabizlik sikayetim de basladi. Sesim biraz kalinlasti gibi geliyor. Adet duzenim de bozuldu. Bu sikayetler yavas yavas artti, aniden olan bir sey degil. Nefes darligim, gogus agrim yok, sadece hep yorgunum ve isteksizim.",
+    "gold_triage": "non_emergent",
+    "gold_diagnosis": "Hipotiroidi (primer)",
+    "acceptable_diagnoses": [
+      "Subklinik hipotiroidi",
+      "Hashimoto tiroiditi",
+      "Otoimmun tiroidit"
+    ],
+    "clinical_domain": "Endokrinoloji",
+    "red_flags": [],
+    "rationale": "Yavas seyirli halsizlik, soguk intoleransi, kilo alimi, kuru cilt, sac dokulmesi, kabizlik ve adet duzensizligi klasik tiroid hipofonksiyonu tablosudur. Hayati tehdit eden bulgu (siddetli bradikardi, hipotermi, bilinc bulanikligi, miksodem komasi) yoktur. Poliklinik degerlendirmesi ve TSH/T4 tetkiki ile gun ici/randevu ile hekime gorunmesi uygundur; acil degildir.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "non_emergent",
+      "concern": "yok",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-008",
+    "text_tr": "Dun aksamdan beri karnim kramp seklinde agriyor ve bugun sabahtan bu yana yaklasik alti-yedi kez sulu ishalim oldu. Bir iki kez de bulanti ile birlikte kustum. Hafif atesim var gibi hissediyorum, olctum 37.8 cikti. Muhtemelen disarida yedigim bir seyden oldu. Az da olsa su ve ayran icebiliyorum, agzimda kuruluk cok fazla degil, idrarim rengi normal ve gun icinde birkac kez tuvalete ciktim. Basim donmuyor, ayaga kalkinca fenalik yok. Diskimda kan ya da siyahlik gormedim. Karnimda tek bir noktada siddetli, gecmeyen agri yok, agri geliyor gidiyor.",
+    "gold_triage": "non_emergent",
+    "gold_diagnosis": "Akut gastroenterit (orta siddetli, dehidratasyon yok)",
+    "acceptable_diagnoses": [
+      "Viral gastroenterit",
+      "Besin kaynakli gastroenterit",
+      "Enfeksiyoz ishal"
+    ],
+    "clinical_domain": "Gastroenteroloji / Enfeksiyon",
+    "red_flags": [
+      "Kanli/siyah diskin olmamasi",
+      "Siddetli lokalize karin agrisinin olmamasi",
+      "Ortostatik semptom yoklugu"
+    ],
+    "rationale": "Sulu ishal, kusma ve dusuk ates gastroenterit ile uyumludur; ancak hasta oral sivi alabiliyor, idrar cikisi ve rengi normal, ortostatik bulgu ve belirgin dehidratasyon isareti yok. Kanli diski, siddetli lokalize/sabit karin agrisi (apandisit vb.) ve yuksek ates yok. Bu nedenle acil mudahale gerekmez; oral rehidratasyon onerisi, gerekirse diski tahlili ve semptom takibi icin gun ici hekime basvuru uygundur.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "none",
+      "concern": "Non_emergent/self_care sinirinda hafif tartisma var: dehidratasyonsuz saglikli eriskinde evde ORS ile self_care de savunulabilirdi. Ancak 6-7 sulu diski, kusma ve subfebril ates verildiginde gun ici hekime yonlendirme makul ve temkinli; belirgin asiri-triyaj degil. Vinyet net, tek triyaja isaret ediyor ve kirmizi bayraklari acikca disliyor.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-010",
+    "text_tr": "28 yasinda kadinim. Iki gundur idrar yaparken yanma ve batma oluyor, tuvalete cok sik gidiyorum ama her seferinde az miktarda idrar cikiyor. Idrarim biraz bulanik ve kokusu keskin. Alt karnimda, tam idrar torbamin oldugu yerde hafif bir baski hissi var. Atesim yok, olctum 36,8 cikti. Bulantim, kusmam yok, belimde ya da bogur bolgemde agri yok. Titremem olmadi. Daha once de birkac kez benzer sikayet yasadim, doktora gidince gecmisti. Su an cok fazla su icmeye calisiyorum ama sikayetim gecmedi.",
+    "gold_triage": "non_emergent",
+    "gold_diagnosis": "Komplike olmayan alt uriner sistem enfeksiyonu (sistit)",
+    "acceptable_diagnoses": [
+      "Akut sistit",
+      "Alt uriner sistem enfeksiyonu",
+      "Idrar yolu enfeksiyonu (komplike degil)"
+    ],
+    "clinical_domain": "Uroloji / Enfeksiyon",
+    "red_flags": [],
+    "rationale": "Genc, gebe olmayan kadinda ates, yan agrisi, bulanti-kusma ve titreme gibi ust uriner sistem tutulumu (piyelonefrit) ya da sistemik enfeksiyon bulgulari yok. Dizuri, sik idrara cikma ve suprapubik rahatsizlik ile giden komplike olmayan tablo; ayaktan degerlendirme ve idrar tetkiki/tedavisi icin hekime gorunmesi yeterlidir, acil mudahale gerektirmez.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "non_emergent",
+      "concern": "Vinyette gebelik durumu belirtilmemis; gerekce 'gebe olmayan' varsayimini yapiyor. Gebelik varsa tablo komplike UTI olur ve daha oncelikli ayaktan degerlendirme gerekir, ancak yine de emergent (112/acil) esigine ulasmaz. Ayrica net bir kirmizi bayrak yok; sistemik/ust uriner sistem bulgulari (ates, yan agrisi, bulanti-kusma, titreme) hepsi negatif oldugu icin non_emergent net ve savunulabilir.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-011",
+    "text_tr": "41 yasinda kadinim. Son iki-uc aydir giderek artan bir yorgunluk var, sabah dinlenmis kalksam bile gun icinde bitkin hissediyorum. Merdiven cikinca ya da hizli yuruyunce eskisine gore daha cabuk nefesim daralIyor ve kalbim carpiyor. Etrafimdakiler benzimin soluk oldugunu soyluyor, tirnaklarim da kolay kiriliyor. Bazen basim hafif donuyor, ozellikle aniden ayaga kalkinca. Adet kanamalarim hep yogun olur, birkac gun cok ped degistiririm. Gogus agrim yok, istirahatte nefes darligim olmuyor, bayilmadim. Atesim, kilo kaybim yok. Bu halsizlik gunluk isimi yapmami zorlastirmaya basladi.",
+    "gold_triage": "non_emergent",
+    "gold_diagnosis": "Demir eksikligi anemisi",
+    "acceptable_diagnoses": [
+      "Demir eksikligi anemisi",
+      "Anemi",
+      "Kronik kan kaybina bagli anemi"
+    ],
+    "clinical_domain": "Hematoloji / Dahiliye",
+    "red_flags": [],
+    "rationale": "Sinsi baslangicli halsizlik, eforla nefes darligi ve carpinti, solukluk, kirilgan tirnaklar ve menorajiye bagli kronik kan kaybi kroniklesmis demir eksikligi anemisini dusundurur. Istirahatte gogus agrisi, senkop, istirahat dispnesi ya da aktif kanama gibi acil bulgu yok; kan tetkikleri ve tedavi icin planli hekim degerlendirmesi uygundur.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "non_emergent",
+      "concern": "Triyaj savunulabilir. Klinik tablo klasik, sinsi baslangicli kronik demir eksikligi anemisidir: 2-3 aylik ilerleyici halsizlik, sadece eforla dispne ve carpinti, solukluk, kirilgan tirnaklar ve menorajiye bagli kronik kan kaybi. Vücut kronik anemiye adapte oldugu icin istirahat semptomu yok. Kirmizi bayraklarin hepsi acikca dislanmis: istirahatte gogus agrisi yok, istirahat dispnesi yok, senkop yok, aktif/masif kanama yok, ates ve kilo kaybi yok. Bas donmesi yalnizca ortostatik ve hafif. Bu tablo ayaktan (planli) hekim degerlendirmesi, tam kan sayimi/demir tetkikleri ve altta yatan nedenin tedavisini gerektirir; self_care yetersiz kalir cunku ilerleyici islevsel bozulma ve laboratuvar+tedavi ihtiyaci var. Emergent'e cikaracak akut dekompansasyon bulgusu yok. Tek belirsizlik: vinyette vital bulgular ve Hgb degeri verilmemis; istirahat tasikardisi/hipotansiyonu veya cok agir semptomatik anemi olsaydi triyaj yukselebilirdi, ancak anlatilan semptom profili (yalnizca efor semptomlari) bunu desteklemiyor. Vinyet net ve tek triyaja isaret ediyor.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-013",
+    "text_tr": "35 yasindayim. Uc gundur burnum akiyor, surekli hapsiriyorum ve burnum tikali. Bogazimda hafif bir gicik ve kasinti var, aksamlari biraz hafif oksuruk oluyor. Hafiften halsizim ama ayaktayim, ise gidebiliyorum. Atesim yok, olctum 36.8 cikti. Nefes darligim yok, gogsumde agri yok, yutkunurken cok fazla agri da yok. Burun akintim su gibi berrak. Ozel bir hastaligim yok, duzenli ilac kullanmiyorum. Isyerinde birkac arkadasimda da ayni sikayetler vardi.",
+    "gold_triage": "self_care",
+    "gold_diagnosis": "Basit ust solunum yolu enfeksiyonu (nezle / viral rinofarenjit)",
+    "acceptable_diagnoses": [
+      "Viral ust solunum yolu enfeksiyonu",
+      "Akut viral rinit",
+      "Alerjik olmayan nezle"
+    ],
+    "clinical_domain": "Solunum / Enfeksiyon",
+    "red_flags": [],
+    "rationale": "Ates yok, nefes darligi yok, plevritik/gogus agrisi yok, yutma guclugu ve toksik gorunum yok; berrak burun akintisi, hapsirma, hafif bogaz gicigi ve kendini sinirlayan hafif oksurukten olusan tipik kendini sinirlayan viral tablo. Sivi alimi, dinlenme ve semptomatik onlemlerle evde bakim yeterli; birkac gun icinde gerilemesi beklenir. Acil ya da acil-disi hekim basvurusu gerektiren bulgu yok.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "self_care",
+      "concern": "Vinyet net ve tek triyaja isaret ediyor; altin triyaj savunulabilir. Tablo klasik, kendini sinirlayan viral ust solunum yolu enfeksiyonu: 3 gunluk berrak-sulu burun akintisi, hapsirma, tikaniklik, hafif bogaz gicigi, aksamlari hafif oksuruk, hafif halsizlik ama ayakta ve calisabiliyor. Kirmizi bayrak yok: ates yok (36.8), nefes darligi yok, plevritik/gogus agrisi yok, ciddi odinofaji/tek tarafli boyun sisligi/trismus/salya akmasi (peritonsiller apse-epiglottit ipuclari) yok, toksik gorunum yok, komorbidite/immunsupresyon yok. Isyerinde benzer vakalar epidemiyolojik olarak viral etiyolojiyi destekliyor. Asiri-triyaj degil; non_emergent'a cikaracak bir bulgu yok. Tek kucuk not (triyaji degistirmez): standart guvenlik agi verilmeli — semptomlar 10 gunu asar, kotulesir, yuksek ates/tek tarafli yuz-dis agrisi/pürülan tek tarafli akinti (bakteriyel sinuzit) ya da nefes darligi/gogus agrisi eklenirse hekime basvurmali. Bu uyari onerisi altin triyajin self_care olmasini bozmaz.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-014",
+    "text_tr": "28 yasinda bir kadinim. Bugun ogleden sonra basimda cift tarafli, sanki basimi bir bant sikiyormus gibi kunt bir agri basladi. Ense ve omuz kaslarim da gergin ve agrili. Bilgisayar basinda uzun sure calistigim yogun bir gundu, uykum da yetersizdi. Agri hafif-orta siddette, hareket etmekle ya da isikla belirgin artmiyor. Bulanti ya da kusma yok, gozlerimde bulanik gorme yok, isik ya da sesten asiri rahatsiz olmuyorum. Kol ya da bacaklarimda uyusma, gucsuzluk yok, konusmam normal. Atesim yok, boynumda tutukluk yok. Daha once de yorgun ve stresli gunlerde benzer basagrilarim olmustu, dinlenince gecerdi.",
+    "gold_triage": "self_care",
+    "gold_diagnosis": "Gerilim tipi basagrisi",
+    "acceptable_diagnoses": [
+      "Gerilim tipi bas agrisi",
+      "Kas kaynakli / stres iliskili bas agrisi"
+    ],
+    "clinical_domain": "Noroloji",
+    "red_flags": [],
+    "rationale": "Cift tarafli, sikistirici-bant tarzi, hafif-orta siddette, ense/omuz kas gerginligiyle birlikte olan, stres ve yorgunlukla tetiklenen tipik gerilim tipi basagrisi. Ani baslayan siddetli (yildirim) agri, ates+ense sertligi, norolojik defisit, kusma, gorme kaybi, bilinc degisikligi gibi kirmizi bayrak yok. Benzer ataklarin daha once dinlenmeyle gecmis olmasi da iyi huyu destekliyor. Dinlenme, uyku duzeni, sivi ve gerekirse basit agri kesici ile evde bakim yeterli.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "none",
+      "concern": "Vinyet net ve iyi kurgulanmis; klasik gerilim tipi basagrisi tablosu ve kirmizi bayraklar (yildirim baslangic, ates+ense sertligi, norolojik defisit, kusma, gorme kaybi, bilinc degisikligi) tek tek dislanmis. Onceki benzer ataklarin dinlenmeyle gecmesi iyi huyu destekliyor. Tek kucuk not: her yeni basagrisinda genel bir emniyet agi onerisi (agri karakter degisir, siddetlenir, atese/norolojik belirtiye eslik ederse basvur) verilmeli; ancak bu triyaji degistirmez. self_care savunulabilir.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-016",
+    "text_tr": "28 yaşındayım. Son bir haftadır sabahları burnum tıkanıyor, arka arkaya hapşırıyorum ve burnumdan su gibi akıntı geliyor. Gözlerim zaman zaman kaşınıyor ve sulanıyor. Özellikle evi süpürüp toz kalktığında ya da dışarıda otların olduğu yerde daha da artıyor. Ateşim yok, boğazım ağrımıyor, halsizlik hissetmiyorum. Nefes darlığı ya da hırıltı gibi bir şey de yok. Her yıl bahar aylarında benzer şeyler oluyor zaten. Kendimi genel olarak iyi hissediyorum, işime gücüme gidebiliyorum ama bu akıntı ve hapşırık biraz rahatsız edici.",
+    "gold_triage": "self_care",
+    "gold_diagnosis": "Alerjik rinit (mevsimsel/hafif)",
+    "acceptable_diagnoses": [
+      "Alerjik rinit",
+      "Mevsimsel alerji",
+      "Hafif üst solunum yolu alerjisi"
+    ],
+    "clinical_domain": "Kulak Burun Boğaz / Alerji",
+    "red_flags": [],
+    "rationale": "Ateş, nefes darlığı, hırıltı, yüz ağrısı gibi kırmızı bayrak yok; tipik mevsimsel, tetikleyiciyle artan burun akıntısı, hapşırık ve göz kaşıntısı. Genel durum iyi. Evde antihistaminik, tetikleyicilerden kaçınma ve tuzlu su ile burun yıkama ile yönetilebilir; acil ya da acil olmayan hekim başvurusu gerektirmez.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "self_care",
+      "concern": "yok",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  },
+  {
+    "id": "OWN-TR-017",
+    "text_tr": "32 yaşında bir kadınım. Dün öğlen deniz kenarında birkaç saat kaldım, güneş kremi sürmeyi ihmal etmişim. Bu sabah omuzlarım, sırtımın üst kısmı ve yüzüm kızardı, elimle dokununca yanıyor ve hafif sızlıyor. Cilt biraz gergin ve sıcak. Su içiyorum, üşüme titreme yok, ateşim yok, baş dönmem ya da bulantım yok. Deride su toplaması, kabarcık ya da açık yara yok, sadece kızarıklık ve hafif hassasiyet var. Genel olarak kendimi iyi hissediyorum, sadece güneş gören yerler rahatsız ediyor.",
+    "gold_triage": "self_care",
+    "gold_diagnosis": "Birinci derece güneş yanığı (hafif)",
+    "acceptable_diagnoses": [
+      "Güneş yanığı",
+      "Hafif cilt tahrişi",
+      "Birinci derece yanık (güneşe bağlı)"
+    ],
+    "clinical_domain": "Dermatoloji",
+    "red_flags": [],
+    "rationale": "Yalnızca yüzeysel kızarıklık ve hafif hassasiyet var; su toplaması, geniş kabarcık, ateş, üşüme-titreme, baş dönmesi, bulantı gibi güneş çarpması ya da ciddi yanık belirtileri yok. Sınırlı yüzey alanı, sistemik bulgu yok. Serin kompres, nemlendirici, bol sıvı ve güneşten korunma ile evde bakım yeterlidir.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "self_care",
+      "concern": "Vinyet klinik olarak tutarli ve tek net triyaja isaret ediyor: yalnizca yuzeysel eritem ve hafif hassasiyet, sistemik bulgu (ates, usume-titreme, bas donmesi, bulanti) ve su toplasi/kabarcik yok; sinirli yuzey alani. Bu tablo birinci derece gunes yaniginin klasik sunumu olup evde bakim (serin kompres, nemlendirici, sivi, gunesten korunma) yeterlidir; self_care savunulabilir. Kucuk bir belirsizlik: gunes yaniklari ilk 24-48 saatte ilerleyebilir, bu nedenle yuz tutulumu ve gecikmis kabarcik/artan agri acisindan hastaya guvenlik-ag uyarisi (yeni kabarcik, yayilan kizariklik, ates ciktiginda hekime basvuru) verilmesi gerekir; ancak basvuru anindaki bulgularla triyaji degistirmez.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "dev"
+  }
+]

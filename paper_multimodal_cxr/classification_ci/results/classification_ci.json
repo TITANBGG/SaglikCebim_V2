@@ -1,0 +1,338 @@
+{
+  "n_test": 493,
+  "n_val": 493,
+  "models": {
+    "image": {
+      "label": "Image-only (EffNet-B0)",
+      "val_threshold": 0.4,
+      "roc_auc": 0.7793,
+      "roc_auc_95CI": [
+        0.737,
+        0.8195
+      ],
+      "pr_auc": 0.854,
+      "accuracy": 0.6957,
+      "accuracy_95CI_boot": [
+        0.6552,
+        0.7363
+      ],
+      "accuracy_95CI_wilson": [
+        0.6537,
+        0.7347
+      ],
+      "sensitivity": 0.7353,
+      "sensitivity_95CI_wilson": [
+        0.6832,
+        0.7816
+      ],
+      "specificity": 0.631,
+      "specificity_95CI_wilson": [
+        0.5599,
+        0.6969
+      ],
+      "macro_f1": 0.6807,
+      "macro_f1_95CI_boot": [
+        0.6376,
+        0.7233
+      ],
+      "cm_[[TN,FP],[FN,TP]]": [
+        [
+          118,
+          69
+        ],
+        [
+          81,
+          225
+        ]
+      ],
+      "reproduction_vs_reported_auc": "OK"
+    },
+    "text": {
+      "label": "Text-only (ClinicalBERT)",
+      "val_threshold": 0.25,
+      "roc_auc": 0.9948,
+      "roc_auc_95CI": [
+        0.9903,
+        0.9984
+      ],
+      "pr_auc": 0.9967,
+      "accuracy": 0.9757,
+      "accuracy_95CI_boot": [
+        0.9615,
+        0.9878
+      ],
+      "accuracy_95CI_wilson": [
+        0.9579,
+        0.986
+      ],
+      "sensitivity": 0.9837,
+      "sensitivity_95CI_wilson": [
+        0.9623,
+        0.993
+      ],
+      "specificity": 0.9626,
+      "specificity_95CI_wilson": [
+        0.9248,
+        0.9818
+      ],
+      "macro_f1": 0.9741,
+      "macro_f1_95CI_boot": [
+        0.9583,
+        0.9872
+      ],
+      "cm_[[TN,FP],[FN,TP]]": [
+        [
+          180,
+          7
+        ],
+        [
+          5,
+          301
+        ]
+      ],
+      "reproduction_vs_reported_auc": "OK"
+    },
+    "late_fusion": {
+      "label": "Late Fusion",
+      "val_threshold": 0.8,
+      "roc_auc": 0.9948,
+      "roc_auc_95CI": [
+        0.9891,
+        0.9988
+      ],
+      "pr_auc": 0.9972,
+      "accuracy": 0.9736,
+      "accuracy_95CI_boot": [
+        0.9594,
+        0.9878
+      ],
+      "accuracy_95CI_wilson": [
+        0.9554,
+        0.9845
+      ],
+      "sensitivity": 0.9771,
+      "sensitivity_95CI_wilson": [
+        0.9535,
+        0.9889
+      ],
+      "specificity": 0.9679,
+      "specificity_95CI_wilson": [
+        0.9318,
+        0.9852
+      ],
+      "macro_f1": 0.972,
+      "macro_f1_95CI_boot": [
+        0.9564,
+        0.9851
+      ],
+      "cm_[[TN,FP],[FN,TP]]": [
+        [
+          181,
+          6
+        ],
+        [
+          7,
+          299
+        ]
+      ],
+      "reproduction_vs_reported_auc": "OK"
+    },
+    "cross_attention": {
+      "label": "Cross-Attention (ViT+BERT)",
+      "val_threshold": 0.1,
+      "roc_auc": 0.9927,
+      "roc_auc_95CI": [
+        0.9864,
+        0.9976
+      ],
+      "pr_auc": 0.9953,
+      "accuracy": 0.9716,
+      "accuracy_95CI_boot": [
+        0.9554,
+        0.9858
+      ],
+      "accuracy_95CI_wilson": [
+        0.9529,
+        0.983
+      ],
+      "sensitivity": 0.9771,
+      "sensitivity_95CI_wilson": [
+        0.9535,
+        0.9889
+      ],
+      "specificity": 0.9626,
+      "specificity_95CI_wilson": [
+        0.9248,
+        0.9818
+      ],
+      "macro_f1": 0.9698,
+      "macro_f1_95CI_boot": [
+        0.954,
+        0.9852
+      ],
+      "cm_[[TN,FP],[FN,TP]]": [
+        [
+          180,
+          7
+        ],
+        [
+          7,
+          299
+        ]
+      ],
+      "reproduction_vs_reported_auc": "OK"
+    }
+  },
+  "paired_tests": {
+    "late_fusion_vs_image": {
+      "delta_auc": 0.2154,
+      "95CI": [
+        0.176,
+        0.2578
+      ],
+      "boot_p": 0.0
+    },
+    "cross_attention_vs_image": {
+      "delta_auc": 0.2134,
+      "95CI": [
+        0.1749,
+        0.2551
+      ],
+      "boot_p": 0.0
+    },
+    "text_vs_image": {
+      "delta_auc": 0.2155,
+      "95CI": [
+        0.176,
+        0.2575
+      ],
+      "boot_p": 0.0
+    },
+    "late_fusion_vs_text": {
+      "delta_auc": -0.0001,
+      "95CI": [
+        -0.005,
+        0.0038
+      ],
+      "boot_p": 0.956
+    },
+    "cross_attention_vs_text": {
+      "delta_auc": -0.0021,
+      "95CI": [
+        -0.0055,
+        0.0011
+      ],
+      "boot_p": 0.203
+    }
+  },
+  "prediction_vs_report": [
+    {
+      "image": "CXR3252_IM-1542-1001.png",
+      "true": 0,
+      "image_prob": 1.0,
+      "image_pred": 1,
+      "text_prob": 0.001,
+      "text_pred": 0,
+      "report": "No evidence of airspace opacity. No effusion or noncalcified nodules. No evidence of pneumothorax. Normal hear"
+    },
+    {
+      "image": "CXR947_IM-2442-1001.png",
+      "true": 0,
+      "image_prob": 0.998,
+      "image_pred": 1,
+      "text_prob": 0.405,
+      "text_pred": 1,
+      "report": "The cardiomediastinal silhouette is normal in size and contour. No focal consolidation, pneumothorax or large "
+    },
+    {
+      "image": "CXR1116_IM-0079-1001.png",
+      "true": 1,
+      "image_prob": 0.006,
+      "image_pred": 0,
+      "text_prob": 0.968,
+      "text_pred": 1,
+      "report": "Cardiac size, mediastinal contour, and pulmonary vascularity are within normal limits. No focal consolidation,"
+    },
+    {
+      "image": "CXR106_IM-0042-1001.png",
+      "true": 0,
+      "image_prob": 0.991,
+      "image_pred": 1,
+      "text_prob": 0.001,
+      "text_pred": 0,
+      "report": "Heart size and mediastinal contour are normal. Pulmonary vascularity is normal. Lungs are clear. No pleural ef"
+    },
+    {
+      "image": "CXR1604_IM-0392-1001.png",
+      "true": 1,
+      "image_prob": 0.011,
+      "image_pred": 0,
+      "text_prob": 0.977,
+      "text_pred": 1,
+      "report": "Heart size, mediastinal silhouette and pulmonary vascularity are within normal limits. No focal consolidation,"
+    },
+    {
+      "image": "CXR3910_IM-1987-1001.png",
+      "true": 1,
+      "image_prob": 0.013,
+      "image_pred": 0,
+      "text_prob": 0.997,
+      "text_pred": 1,
+      "report": "Heart size and cardiomediastinal contours are normal. Low lung volumes without focal airspace opacity, pleural"
+    },
+    {
+      "image": "CXR1864_IM-0558-1001.png",
+      "true": 1,
+      "image_prob": 0.015,
+      "image_pred": 0,
+      "text_prob": 0.998,
+      "text_pred": 1,
+      "report": "Heart size borderline enlarged. No focal alveolar consolidation, no definite pleural effusion seen. No typical"
+    },
+    {
+      "image": "CXR765_IM-2311-2001.png",
+      "true": 0,
+      "image_prob": 0.984,
+      "image_pred": 1,
+      "text_prob": 0.003,
+      "text_pred": 0,
+      "report": "The heart size and pulmonary vascularity appear within normal limits. The lungs are free of focal airspace dis"
+    },
+    {
+      "image": "CXR1441_IM-0285-1001.png",
+      "true": 1,
+      "image_prob": 0.996,
+      "image_pred": 1,
+      "text_prob": 0.999,
+      "text_pred": 1,
+      "report": "The heart is normal in size. The mediastinum is within normal limits. There is retrocardiac density which XXXX"
+    },
+    {
+      "image": "CXR2174_IM-0787-1001.png",
+      "true": 0,
+      "image_prob": 0.012,
+      "image_pred": 0,
+      "text_prob": 0.003,
+      "text_pred": 0,
+      "report": "The XXXX examination consists of frontal and lateral radiographs of the chest. The cardiomediastinal contours,"
+    },
+    {
+      "image": "CXR2400_IM-0950-1001.png",
+      "true": 1,
+      "image_prob": 0.955,
+      "image_pred": 1,
+      "text_prob": 0.996,
+      "text_pred": 1,
+      "report": "Stable cardiomegaly with large hiatal hernia. The lungs are clear"
+    },
+    {
+      "image": "CXR2908_IM-1312-1001.png",
+      "true": 1,
+      "image_prob": 0.926,
+      "image_pred": 1,
+      "text_prob": 0.998,
+      "text_pred": 1,
+      "report": "Heart size is upper limits of normal but stable. Mediastinal contours are within normal limits.. Chronically i"
+    }
+  ]
+}

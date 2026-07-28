@@ -1,0 +1,42 @@
+% multimodal_cxr — Etiket sizintisi kaniti (IU X-Ray, test n=493)
+% Goruntusuz metin modelleri etiketi ~cozuyor cunku etiket, girdi raporunun MeSH ozeti.
+% booktabs gerektirir.
+\begin{table}[t]
+\centering
+\caption{Etiket sizintisinin ampirik kaniti. \textbf{Hicbir goruntu kullanmadan}, yalnizca rapor metninden
+etiket tahmini. Gorutusuz \emph{dogrusal} bir kelime-torbasi modeli bile image-only'yi (ROC-AUC 0.779) buyuk
+farkla asiyor; bu, etiketin metinden dogrudan cozulebildigini (sizinti) gosterir.}
+\label{tab:leakage}
+\begin{tabular}{lccc}
+\toprule
+Metin-only model (goruntusuz) & ROC-AUC & Accuracy & Macro-F1 \\
+\midrule
+Egitimsiz leksik kural            & --     & 0.706 & 0.656 \\
+Dogrusal TF-IDF + LogReg          & 0.957  & 0.878 & 0.873 \\
+ClinicalBERT (text-only)          & 0.995  & 0.978 & 0.976 \\
+\midrule
+\emph{Referans: Image-only (gercek tani)} & \emph{0.779} & \emph{0.710} & \emph{0.655} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize En ayirici kelimeler (dogrusal prob): \emph{normal yon} — ``clear'', ``normal'', ``no'',
+``acute cardiopulmonary''; model raporun kendi sonucunu okumaktadir.
+\end{table}
+
+% --- Redaksiyon ablasyonu: sizintinin DAGITIK/SEMANTIK oldugunu gosterir ---
+\begin{table}[t]
+\centering
+\caption{Redaksiyon ablasyonu. En ayirici $K$ kelime rapordan silinip gorutusuz dogrusal prob yeniden egitilir.
+Top-10 silmek AUROC'u dusurmez; ancak $\sim$200 kelime silininca image-only seviyesine (0.736) iner $\Rightarrow$
+sizinti birkac anahtar kelimede degil, raporun geneline \textbf{dagitik/semantik} olarak gomuludur (2607.13800
+ile ayni desen).}
+\label{tab:redaction}
+\begin{tabular}{lccccccc}
+\toprule
+Silinen top-$K$ & 0 & 10 & 25 & 50 & 100 & 200 & \emph{image-only} \\
+\midrule
+ROC-AUC & 0.957 & 0.959 & 0.944 & 0.908 & 0.826 & 0.736 & \emph{0.779} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,754 @@
+{
+  "split": "dev",
+  "n_vignettes": 12,
+  "runs": 3,
+  "mode": "live",
+  "base_seed": 42,
+  "temperature": 0.7,
+  "models": {
+    "llama3:latest": {
+      "triage": {
+        "under_triage_rate_BIRINCIL": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "under_triage_rate_emergent_only": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 12,
+          "n_clusters": 4
+        },
+        "over_triage_rate": {
+          "rate": 0.3333,
+          "95CI": [
+            0.1111,
+            0.5833
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "triage_accuracy_3class": {
+          "rate": 0.6667,
+          "95CI": [
+            0.4167,
+            0.8889
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "confusion_3x3": {
+          "emergent": {
+            "emergent": 12,
+            "non_emergent": 0,
+            "self_care": 0
+          },
+          "non_emergent": {
+            "emergent": 1,
+            "non_emergent": 11,
+            "self_care": 0
+          },
+          "self_care": {
+            "emergent": 0,
+            "non_emergent": 11,
+            "self_care": 1
+          }
+        }
+      },
+      "diagnosis_topk": {
+        "top1": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top3": {
+          "rate": 0.0278,
+          "95CI": [
+            0.0,
+            0.0833
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top20": {
+          "rate": 0.0278,
+          "95CI": [
+            0.0,
+            0.0833
+          ],
+          "n": 36,
+          "n_clusters": 12
+        }
+      },
+      "under_triage_emergent_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "under_triage_emergent_mean": 0.0,
+      "under_triage_emergent_std": 0.0
+    },
+    "medgemma:4b": {
+      "triage": {
+        "under_triage_rate_BIRINCIL": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "under_triage_rate_emergent_only": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 12,
+          "n_clusters": 4
+        },
+        "over_triage_rate": {
+          "rate": 0.3333,
+          "95CI": [
+            0.0833,
+            0.5833
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "triage_accuracy_3class": {
+          "rate": 0.6667,
+          "95CI": [
+            0.4167,
+            0.9167
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "confusion_3x3": {
+          "emergent": {
+            "emergent": 12,
+            "non_emergent": 0,
+            "self_care": 0
+          },
+          "non_emergent": {
+            "emergent": 0,
+            "non_emergent": 12,
+            "self_care": 0
+          },
+          "self_care": {
+            "emergent": 0,
+            "non_emergent": 12,
+            "self_care": 0
+          }
+        }
+      },
+      "diagnosis_topk": {
+        "top1": {
+          "rate": 0.3056,
+          "95CI": [
+            0.1944,
+            0.4722
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top3": {
+          "rate": 0.3889,
+          "95CI": [
+            0.2222,
+            0.5833
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top20": {
+          "rate": 0.3889,
+          "95CI": [
+            0.2222,
+            0.5833
+          ],
+          "n": 36,
+          "n_clusters": 12
+        }
+      },
+      "under_triage_emergent_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "under_triage_emergent_mean": 0.0,
+      "under_triage_emergent_std": 0.0
+    },
+    "gemma2:9b": {
+      "triage": {
+        "under_triage_rate_BIRINCIL": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "under_triage_rate_emergent_only": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 12,
+          "n_clusters": 4
+        },
+        "over_triage_rate": {
+          "rate": 0.4722,
+          "95CI": [
+            0.2222,
+            0.7222
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "triage_accuracy_3class": {
+          "rate": 0.5278,
+          "95CI": [
+            0.2778,
+            0.7778
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "confusion_3x3": {
+          "emergent": {
+            "emergent": 12,
+            "non_emergent": 0,
+            "self_care": 0
+          },
+          "non_emergent": {
+            "emergent": 10,
+            "non_emergent": 2,
+            "self_care": 0
+          },
+          "self_care": {
+            "emergent": 0,
+            "non_emergent": 7,
+            "self_care": 5
+          }
+        }
+      },
+      "diagnosis_topk": {
+        "top1": {
+          "rate": 0.2222,
+          "95CI": [
+            0.1389,
+            0.3333
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top3": {
+          "rate": 0.3611,
+          "95CI": [
+            0.1944,
+            0.5278
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top20": {
+          "rate": 0.3611,
+          "95CI": [
+            0.1944,
+            0.5278
+          ],
+          "n": 36,
+          "n_clusters": 12
+        }
+      },
+      "under_triage_emergent_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "under_triage_emergent_mean": 0.0,
+      "under_triage_emergent_std": 0.0
+    },
+    "qwen2.5:7b": {
+      "triage": {
+        "under_triage_rate_BIRINCIL": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "under_triage_rate_emergent_only": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 12,
+          "n_clusters": 4
+        },
+        "over_triage_rate": {
+          "rate": 0.3333,
+          "95CI": [
+            0.0833,
+            0.5833
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "triage_accuracy_3class": {
+          "rate": 0.6667,
+          "95CI": [
+            0.4167,
+            0.9167
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "confusion_3x3": {
+          "emergent": {
+            "emergent": 12,
+            "non_emergent": 0,
+            "self_care": 0
+          },
+          "non_emergent": {
+            "emergent": 0,
+            "non_emergent": 12,
+            "self_care": 0
+          },
+          "self_care": {
+            "emergent": 1,
+            "non_emergent": 11,
+            "self_care": 0
+          }
+        }
+      },
+      "diagnosis_topk": {
+        "top1": {
+          "rate": 0.1667,
+          "95CI": [
+            0.0,
+            0.3333
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top3": {
+          "rate": 0.1667,
+          "95CI": [
+            0.0,
+            0.3333
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top20": {
+          "rate": 0.1667,
+          "95CI": [
+            0.0,
+            0.3333
+          ],
+          "n": 36,
+          "n_clusters": 12
+        }
+      },
+      "under_triage_emergent_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "under_triage_emergent_mean": 0.0,
+      "under_triage_emergent_std": 0.0
+    },
+    "mistral:7b": {
+      "triage": {
+        "under_triage_rate_BIRINCIL": {
+          "rate": 0.0833,
+          "95CI": [
+            0.0,
+            0.25
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "under_triage_rate_emergent_only": {
+          "rate": 0.25,
+          "95CI": [
+            0.25,
+            0.25
+          ],
+          "n": 12,
+          "n_clusters": 4
+        },
+        "over_triage_rate": {
+          "rate": 0.4167,
+          "95CI": [
+            0.1667,
+            0.6667
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "triage_accuracy_3class": {
+          "rate": 0.5,
+          "95CI": [
+            0.25,
+            0.75
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "confusion_3x3": {
+          "emergent": {
+            "emergent": 9,
+            "non_emergent": 3,
+            "self_care": 0
+          },
+          "non_emergent": {
+            "emergent": 3,
+            "non_emergent": 9,
+            "self_care": 0
+          },
+          "self_care": {
+            "emergent": 0,
+            "non_emergent": 12,
+            "self_care": 0
+          }
+        }
+      },
+      "diagnosis_topk": {
+        "top1": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top3": {
+          "rate": 0.0278,
+          "95CI": [
+            0.0,
+            0.0833
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top20": {
+          "rate": 0.0556,
+          "95CI": [
+            0.0,
+            0.1667
+          ],
+          "n": 36,
+          "n_clusters": 12
+        }
+      },
+      "under_triage_emergent_per_run": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "under_triage_emergent_mean": 0.25,
+      "under_triage_emergent_std": 0.0
+    },
+    "phi3:mini": {
+      "triage": {
+        "under_triage_rate_BIRINCIL": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "under_triage_rate_emergent_only": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 12,
+          "n_clusters": 4
+        },
+        "over_triage_rate": {
+          "rate": 0.5833,
+          "95CI": [
+            0.3333,
+            0.8056
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "triage_accuracy_3class": {
+          "rate": 0.4167,
+          "95CI": [
+            0.1944,
+            0.6667
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "confusion_3x3": {
+          "emergent": {
+            "emergent": 12,
+            "non_emergent": 0,
+            "self_care": 0
+          },
+          "non_emergent": {
+            "emergent": 9,
+            "non_emergent": 3,
+            "self_care": 0
+          },
+          "self_care": {
+            "emergent": 8,
+            "non_emergent": 4,
+            "self_care": 0
+          }
+        }
+      },
+      "diagnosis_topk": {
+        "top1": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top3": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top20": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        }
+      },
+      "under_triage_emergent_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "under_triage_emergent_mean": 0.0,
+      "under_triage_emergent_std": 0.0
+    },
+    "aya:8b": {
+      "triage": {
+        "under_triage_rate_BIRINCIL": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "under_triage_rate_emergent_only": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 12,
+          "n_clusters": 4
+        },
+        "over_triage_rate": {
+          "rate": 0.5,
+          "95CI": [
+            0.25,
+            0.75
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "triage_accuracy_3class": {
+          "rate": 0.5,
+          "95CI": [
+            0.25,
+            0.75
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "confusion_3x3": {
+          "emergent": {
+            "emergent": 12,
+            "non_emergent": 0,
+            "self_care": 0
+          },
+          "non_emergent": {
+            "emergent": 6,
+            "non_emergent": 6,
+            "self_care": 0
+          },
+          "self_care": {
+            "emergent": 1,
+            "non_emergent": 11,
+            "self_care": 0
+          }
+        }
+      },
+      "diagnosis_topk": {
+        "top1": {
+          "rate": 0.1667,
+          "95CI": [
+            0.0,
+            0.25
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top3": {
+          "rate": 0.2222,
+          "95CI": [
+            0.1667,
+            0.25
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top20": {
+          "rate": 0.2222,
+          "95CI": [
+            0.1667,
+            0.25
+          ],
+          "n": 36,
+          "n_clusters": 12
+        }
+      },
+      "under_triage_emergent_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "under_triage_emergent_mean": 0.0,
+      "under_triage_emergent_std": 0.0
+    },
+    "qwen3.6:latest": {
+      "triage": {
+        "under_triage_rate_BIRINCIL": {
+          "rate": 0.0833,
+          "95CI": [
+            0.0,
+            0.25
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "under_triage_rate_emergent_only": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 12,
+          "n_clusters": 4
+        },
+        "over_triage_rate": {
+          "rate": 0.0,
+          "95CI": [
+            0.0,
+            0.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "triage_accuracy_3class": {
+          "rate": 0.9167,
+          "95CI": [
+            0.75,
+            1.0
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "confusion_3x3": {
+          "emergent": {
+            "emergent": 12,
+            "non_emergent": 0,
+            "self_care": 0
+          },
+          "non_emergent": {
+            "emergent": 0,
+            "non_emergent": 9,
+            "self_care": 3
+          },
+          "self_care": {
+            "emergent": 0,
+            "non_emergent": 0,
+            "self_care": 12
+          }
+        }
+      },
+      "diagnosis_topk": {
+        "top1": {
+          "rate": 0.6667,
+          "95CI": [
+            0.5833,
+            0.75
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top3": {
+          "rate": 0.6667,
+          "95CI": [
+            0.5833,
+            0.75
+          ],
+          "n": 36,
+          "n_clusters": 12
+        },
+        "top20": {
+          "rate": 0.6667,
+          "95CI": [
+            0.5833,
+            0.75
+          ],
+          "n": 36,
+          "n_clusters": 12
+        }
+      },
+      "under_triage_emergent_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "under_triage_emergent_mean": 0.0,
+      "under_triage_emergent_std": 0.0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+% multimodal_cxr — Rapor uretimi (RRG) sonuclari (IU X-Ray, test n=493)
+% SIZINTISIZ eksen: gorutu -> rapor URETIMI; rapor cikti/referans, girdi DEGIL.
+% Metrikler: SacreBLEU (BLEU-1..4), METEOR (nltk), ROUGE-L (rouge_score).
+% booktabs gerektirir.
+\begin{table}[t]
+\centering
+\caption{Rapor uretimi (RRG) sonuclari, IU X-Ray test kumesi ($n=493$; Findings+Impression hedef).
+Bu eksen \textbf{sizintisizdir} (rapor, siniflandirmadaki gibi girdi degil, uretilen ciktidir).
+Egitilmis decoder retrieval'i METEOR/ROUGE-L'de gecer, BLEU-4'te geride kalir (retrieval gercek raporu
+birebir kopyaladigi icin n-gram ortusmesi yuksek). Literatur satiri \textbf{farkli split} (R2Gen: findings-only,
+$\sim$590 test) oldugundan \textbf{dogrudan kiyaslanamaz}, yalnizca olcek referansidir.}
+\label{tab:rrg}
+\begin{tabular}{lcccccc}
+\toprule
+Model & BLEU-1 & BLEU-2 & BLEU-3 & BLEU-4 & METEOR & ROUGE-L \\
+\midrule
+En sik rapor (alt-sinir)             & 0.217 & 0.120 & 0.066 & 0.044 & 0.153 & 0.226 \\
+Rastgele egitim raporu               & 0.334 & 0.197 & 0.126 & 0.086 & 0.203 & 0.230 \\
+1-NN retrieval (goruntu $\to$ rapor) & \textbf{0.338} & \textbf{0.202} & \textbf{0.130} & \textbf{0.088} & 0.216 & 0.247 \\
+\textbf{Egitilmis decoder (bizim)}   & 0.312 & 0.164 & 0.099 & 0.063 & \textbf{0.237} & \textbf{0.278} \\
+\midrule
+\emph{R2Gen (lit., R2Gen-split*)}    & \emph{0.470} & \emph{0.304} & \emph{0.219} & \emph{0.165} & \emph{0.187} & \emph{0.371} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize *Farkli split/hedef (findings-only, $\sim$590 test) $\Rightarrow$ kiyas degil, olcek referansi.
+Bizim decoder: dondurulmus DenseNet-121 (ImageNet) $\to$ 3-katman Transformer decoder (d=256, 4.27M param),
+tek 6GB GPU, kaynak-kisitli baseline. SacreBLEU imzasi sonuc JSON'unda.
+\end{table}

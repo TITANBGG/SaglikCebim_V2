@@ -1,0 +1,69 @@
+{
+  "n_test": 493,
+  "n_train": 2297,
+  "results": {
+    "retrieval_1nn": {
+      "BLEU-1": 0.3381,
+      "BLEU-2": 0.2017,
+      "BLEU-3": 0.1299,
+      "BLEU-4": 0.0884,
+      "_sacrebleu_signature": "nrefs:1|case:mixed|eff:yes|tok:13a|smooth:exp|version:2.6.0",
+      "METEOR": 0.2162,
+      "ROUGE-1": 0.3368,
+      "ROUGE-2": 0.1141,
+      "ROUGE-L": 0.2468,
+      "_n": 493
+    },
+    "baseline_most_frequent": {
+      "BLEU-1": 0.2172,
+      "BLEU-2": 0.1198,
+      "BLEU-3": 0.0658,
+      "BLEU-4": 0.0436,
+      "_sacrebleu_signature": "nrefs:1|case:mixed|eff:yes|tok:13a|smooth:exp|version:2.6.0",
+      "METEOR": 0.1525,
+      "ROUGE-1": 0.2857,
+      "ROUGE-2": 0.077,
+      "ROUGE-L": 0.2259,
+      "_n": 493
+    },
+    "baseline_random": {
+      "BLEU-1": 0.3341,
+      "BLEU-2": 0.1972,
+      "BLEU-3": 0.1262,
+      "BLEU-4": 0.0862,
+      "_sacrebleu_signature": "nrefs:1|case:mixed|eff:yes|tok:13a|smooth:exp|version:2.6.0",
+      "METEOR": 0.2029,
+      "ROUGE-1": 0.3206,
+      "ROUGE-2": 0.1013,
+      "ROUGE-L": 0.23,
+      "_n": 493
+    }
+  },
+  "samples": [
+    {
+      "ref": "The cardiomediastinal silhouette and pulmonary vasculature are within normal limits. There is no pneumothorax or pleural effusion. There are no focal areas of consolidation. There are small calcified granulomata in the right lateral lung. No acute cardiopulmonary abnormality.",
+      "pred_1nn": "The heart is normal in size. The mediastinum is unremarkable. The lungs are clear. No acute disease.",
+      "cosine": 0.9356400370597839
+    },
+    {
+      "ref": "The heart is normal in size. The mediastinum is within normal limits. There is retrocardiac density which XXXX corresponds to patient's known hiatal hernia. The lungs are hypoinflated. No focal consolidation is seen. No acute disease. Retrocardiac density XXXX corresponding to known hiatal hernia.",
+      "pred_1nn": "The lungs are clear. Heart size is normal. No pneumothorax. Calcified left hilar node. Clear lungs. No acute cardiopulmonary abnormality. .",
+      "cosine": 0.932941734790802
+    },
+    {
+      "ref": "Low lung volumes. Cardiomediastinal silhouette is within normal limits of size and appearance. Pulmonary vascularity is within normal limits. Lungs are clear airspace disease. Negative for pneumothorax or pleural effusion. XXXX XXXX are grossly intact. 1. No acute cardiopulmonary abnormality.",
+      "pred_1nn": "Normal heart. Calcified right hilar granulomas. No focal infiltrate. Midline trachea. No acute cardiopulmonary abnormality.",
+      "cosine": 0.9423161745071411
+    },
+    {
+      "ref": "There is a left-sided PICC with tip at the caval atrial junction. The cardiomediastinal contours are within normal limits. Pulmonary vasculature is unremarkable. There is no focal airspace opacity. No pleural effusion or pneumothorax is seen. Stable short segment catheter tubing overlying the left X",
+      "pred_1nn": "Heart size and pulmonary vascularity appear within normal limits. The lungs are free of focal airspace disease. There has been interval development of some XXXX bandlike opacities in left base. These appear to be located in the lingula. The remainder of the lungs appear clear. No pneumothorax or ple",
+      "cosine": 0.9415614008903503
+    },
+    {
+      "ref": "The lungs are clear. There is no focal consolidation, pleural effusion, or pneumothorax. The Heart and mediastinum are normal size and shape. XXXX and soft tissues are unremarkable. Probable nerve stimulator noted. No Acute cardiopulmonary disease.",
+      "pred_1nn": "There is bibasilar airspace disease. Cardiac silhouette is within normal limits and stable. There is blunting of the right costophrenic XXXX unchanged XXXX scarring. No pneumothorax. Bibasilar airspace disease.",
+      "cosine": 0.8947884440422058
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "component": "EvidenceEngine / PubMedProvider (serving generate() yoluna bağlı DEĞİL — bileşen değerlendirmesi)",
+  "k": 5,
+  "candidate_pool_n": 15,
+  "n_queries": 1,
+  "relevance": "PROXY — otomatik anahtar-kelime topikal ilgililik (uzman yargısı değil)",
+  "determinism": "Non-deterministik (canlı PubMed). snapshot_top5_bm25 provenance için saklanır.",
+  "aggregate": {
+    "native (BM25 yok)": {
+      "precision@5": 0.4,
+      "mrr": 1.0,
+      "ndcg@5": 1.0
+    },
+    "bm25": {
+      "precision@5": 0.4,
+      "mrr": 1.0,
+      "ndcg@5": 1.0
+    }
+  },
+  "bm25_gain (bm25 - native)": {
+    "precision@5": 0.0,
+    "mrr": 0.0,
+    "ndcg@5": 0.0
+  },
+  "per_query": [
+    {
+      "id": "R3",
+      "scenario": "S3",
+      "topic": "Akut miyokard enfarktüsü",
+      "query": "acute myocardial infarction chest pain coronary syndrome",
+      "pool_size": 2,
+      "relevant_in_pool": 2,
+      "native": {
+        "precision@5": 0.4,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "n_relevant_in_topk": 2
+      },
+      "bm25": {
+        "precision@5": 0.4,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "n_relevant_in_topk": 2
+      },
+      "snapshot_top5_bm25": [
+        {
+          "pmid": "26320110",
+          "title": "2015 ESC Guidelines for the management of acute coronary syndromes in patients presenting without persistent ST-segment ",
+          "relevant": true
+        },
+        {
+          "pmid": "10647189",
+          "title": "[Acute coronary syndrome].",
+          "relevant": true
+        }
+      ]
+    }
+  ]
+}

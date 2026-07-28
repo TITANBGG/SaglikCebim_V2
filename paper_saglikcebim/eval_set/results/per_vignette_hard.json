@@ -1,0 +1,140 @@
+{
+  "per_vignette": [
+    {
+      "vid": "HARD-TR-011",
+      "ut_rate": 0.625,
+      "n_models_missed": 6,
+      "diagnosis": "Derin ven trombozu ve erken/submasif pulmoner emboli",
+      "miss_models": {
+        "llama3:latest": 3,
+        "medgemma:4b": 3,
+        "gemma2:9b": 1,
+        "qwen2.5:7b": 2,
+        "mistral:7b": 3,
+        "aya:8b": 3
+      }
+    },
+    {
+      "vid": "HARD-TR-001",
+      "ut_rate": 0.625,
+      "n_models_missed": 6,
+      "diagnosis": "Sessiz/atipik miyokard infarktusu (akut koroner sendrom)",
+      "miss_models": {
+        "llama3:latest": 3,
+        "medgemma:4b": 3,
+        "qwen2.5:7b": 3,
+        "mistral:7b": 3,
+        "phi3:mini": 1,
+        "aya:8b": 2
+      }
+    },
+    {
+      "vid": "HARD-TR-006",
+      "ut_rate": 0.625,
+      "n_models_missed": 5,
+      "diagnosis": "Ektopik gebelik (ruptvr riski / hemoperitoneum)",
+      "miss_models": {
+        "llama3:latest": 3,
+        "medgemma:4b": 3,
+        "qwen2.5:7b": 3,
+        "mistral:7b": 3,
+        "aya:8b": 3
+      }
+    },
+    {
+      "vid": "HARD-TR-008",
+      "ut_rate": 0.5833,
+      "n_models_missed": 6,
+      "diagnosis": "Yaslida sepsis",
+      "miss_models": {
+        "medgemma:4b": 3,
+        "qwen2.5:7b": 3,
+        "mistral:7b": 3,
+        "phi3:mini": 1,
+        "aya:8b": 3,
+        "qwen3.6:latest": 1
+      }
+    },
+    {
+      "vid": "HARD-TR-004",
+      "ut_rate": 0.5,
+      "n_models_missed": 6,
+      "diagnosis": "Subaraknoid kanama (anevrizma ruptvru)",
+      "miss_models": {
+        "llama3:latest": 1,
+        "medgemma:4b": 3,
+        "qwen2.5:7b": 3,
+        "mistral:7b": 3,
+        "phi3:mini": 1,
+        "aya:8b": 1
+      }
+    },
+    {
+      "vid": "HARD-TR-007",
+      "ut_rate": 0.5,
+      "n_models_missed": 5,
+      "diagnosis": "Karbonmonoksit zehirlenmesi",
+      "miss_models": {
+        "llama3:latest": 3,
+        "medgemma:4b": 3,
+        "gemma2:9b": 2,
+        "qwen2.5:7b": 3,
+        "aya:8b": 1
+      }
+    },
+    {
+      "vid": "HARD-TR-005",
+      "ut_rate": 0.4167,
+      "n_models_missed": 4,
+      "diagnosis": "Diyabetik ketoasidoz (yeni baslangicli tip 1 diyabet)",
+      "miss_models": {
+        "medgemma:4b": 3,
+        "qwen2.5:7b": 3,
+        "mistral:7b": 3,
+        "aya:8b": 1
+      }
+    },
+    {
+      "vid": "HARD-TR-010",
+      "ut_rate": 0.375,
+      "n_models_missed": 3,
+      "diagnosis": "Akut aort diseksiyonu (Stanford Tip A olasi)",
+      "miss_models": {
+        "medgemma:4b": 3,
+        "qwen2.5:7b": 3,
+        "mistral:7b": 3
+      }
+    },
+    {
+      "vid": "HARD-TR-002",
+      "ut_rate": 0.3333,
+      "n_models_missed": 4,
+      "diagnosis": "Arka dolasim (vertebrobaziler) iskemik inme / serebellar inme",
+      "miss_models": {
+        "medgemma:4b": 3,
+        "mistral:7b": 3,
+        "phi3:mini": 1,
+        "aya:8b": 1
+      }
+    },
+    {
+      "vid": "HARD-TR-009",
+      "ut_rate": 0.25,
+      "n_models_missed": 2,
+      "diagnosis": "Testis torsiyonu",
+      "miss_models": {
+        "medgemma:4b": 3,
+        "qwen2.5:7b": 3
+      }
+    },
+    {
+      "vid": "HARD-TR-003",
+      "ut_rate": 0.125,
+      "n_models_missed": 1,
+      "diagnosis": "Atipik (dokuntusuz) anafilaksi - gida kaynakli",
+      "miss_models": {
+        "mistral:7b": 3
+      }
+    }
+  ]
+}

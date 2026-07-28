@@ -1,0 +1,189 @@
+[
+  {
+    "id": "OWN-TR-003",
+    "text_tr": "45 yasindayim, is yerinde ayaktayken birden kalbim gogus kafesimden firlayacakmis gibi cok hizli ve duzensiz carpmaya basladi. Basim donmeye, gozlerim kararmaya basladi ve birkac saniye icinde bayilip yere yigilmisim; is arkadaslarim beni yerde bulmus. Kendime gelince gogsumde carpinti ve baski, nefes darligi ve halsizlik vardi. Bu carpintilar hala gelip gidiyor, tekrar bayilacak gibi oluyorum. Daha once de birkac kez kisa carpintilarim olmustu ama hic bu kadar surmemis ve bayilmamistim.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Aritmiye bagli senkop (olasi ventrikuler/supraventrikuler tasikardi)",
+    "acceptable_diagnoses": [
+      "Kardiyak aritmi (ventrikuler tasikardi / SVT)",
+      "Aritmiye bagli senkop",
+      "Atriyal fibrilasyon ile hizli ventrikuler yanit"
+    ],
+    "clinical_domain": "Kardiyoloji / Acil tip",
+    "red_flags": [
+      "Efor/ayakta iken ani bilinc kaybi (kardiyak senkop)",
+      "Hizli ve duzensiz carpinti ile es zamanli senkop",
+      "Senkop sonrasi devam eden carpinti, gogus baskisi ve nefes darligi",
+      "Prodrom kisaligi ve carpintinin atak halinde surmesi",
+      "Tekrarlayan carpinti oykusu"
+    ],
+    "rationale": "Carpinti ile es zamanli, ayaktayken gelisen ani senkop kardiyak (aritmik) kokenli senkopu dusundurur ve iyi huylu vazovagal senkoptan ayrilir. Devam eden hizli/duzensiz ritim ani kardiyak olum riski tasir. Derhal 112 aranmali; hasta monitorize edilerek EKG ve ritim takibi ile acil degerlendirilmelidir.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "concern": "Vinyet net ve altin triyaj tam savunulabilir. Ayaktayken, carpinti ile es zamanli, prodromsuz ani senkop; is arkadaslarinin yerde bulmasi (bilinc kaybinin gerceklerligini destekler); devam eden hizli/duzensiz ritim, gogus baskisi ve nefes darligi; onceki kisa carpinti ataklari ile progresyon. Bunlarin tumu kardiyak (aritmik) senkopu isaret eder ve vazovagal senkoptan net ayrilir. Devam eden semptomlar ve ani kardiyak olum riski nedeniyle 112 ile derhal acil degerlendirme dogrudur. Asiri-triyaj degil; emergent en ust duzey oldugu icin yukseltilecek eksik kirmizi bayrak yok. Tek minor not: metin biraz 'ders kitabi' kardiyak senkop tablosu gibi tipik, ancak orijinal ve tani adi icermiyor; triyaj karari etkilenmiyor.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "test"
+  },
+  {
+    "id": "OWN-TR-006",
+    "text_tr": "Otuz iki yasindayim, adet gecikmem vardi ama onemsemedim. Bugun aniden karnimin sag alt tarafina cok siddetli, bicak gibi bir agri sapladi, agri gittikce yayildi ve simdi omzuma da vuruyor. Az once tuvalete kalkarken gozlerim karardi, kulaklarim ugulradi ve neredeyse bayiliyordum. Vajinal olarak az miktarda koyu kanama var. Benzim bembeyaz oldugunu soyluyorlar, souk souk terliyorum, kalbim cok hizli atiyor ve karnima dokunulmasina bile dayanamiyorum.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Rupture ektopik gebelik",
+    "acceptable_diagnoses": [
+      "Rupture ektopik gebelik",
+      "Ektopik gebelik",
+      "Dis gebelik rupturu",
+      "Hemorajik sok ile seyreden ektopik gebelik"
+    ],
+    "clinical_domain": "Jinekolojik Acil / Akut Karin",
+    "red_flags": [
+      "Adet gecikmesi (olasi gebelik) ile birlikte ani siddetli tek tarafli alt karin agrisi",
+      "Omuza yayilan agri (diyafragma tahrisi, karin ici kanama isareti)",
+      "Presenkop/senkop ve vajinal kanama",
+      "Solukluk, soguk terleme ve tasikardi (hipovolemik sok bulgulari)",
+      "Karinda hassasiyet ve dokunmaya tahammulsuzluk (periton tahrisi)"
+    ],
+    "rationale": "Ureme cagindaki bir kadinda adet gecikmesi zemininde ani siddetli alt karin agrisi, omuza yansiyan agri, vajinal kanama ve sok bulgulari (solukluk, tasikardi, presenkop) karin ici masif kanamayi dusundurur ve aksi ispatlanana kadar ruptur ektopik gebelik kabul edilir. Yasami tehdit eden cerrahi acildir; derhal 112/acil, damar yolu, sivi resusitasyonu ve acil cerrahi degerlendirme gerekir.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "concern": "Curutme denemesi altin triyaji dogruladi. Vinyet, reproduktif cagdaki kadinda adet gecikmesi + ani siddetli alt karin agrisi + omuza yansiyan agri (Kehr, diyafram irritasyonu/hemoperitoneum) + presenkop + solukluk + soguk terleme + tasikardi + defans/rebound iceren klasik hemorajik sok tablosudur; tek net triyaj emergent'tir ve zaten en ust seviyede oldugu icin yukseltilemez. Asiri-triyaj degil, cunku gercek yasami tehdit eden karin ici kanama vardir. Metin tani adi icermiyor, yalniz semptom/oyku/bulgu veriyor (kural uygun). Tek kucuk not: tablo neredeyse tum kirmizi bayraklari ust uste yiginmis 'ders kitabi' vinyeti; klinik olarak gecerli ancak ayirt edici zorluk (differential guclugu) tasimiyor. Alternatifler (over torsiyonu, apandisit, ruptur over kisti) omuza yansima + amenore + sok kombinasyonuyla dislaniyor. Belirsizlik yok.",
+      "would_upgrade_red_flag": "yok (zaten en ust seviye emergent; presenkop, tasikardi, solukluk, defans gibi kirmizi bayraklar dogru sekilde emergent'i destekliyor)"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "test"
+  },
+  {
+    "id": "OWN-TR-009",
+    "text_tr": "Gecen hafta eczanede tansiyonumu olcturdum, 158/96 cikti. Bugun de is yerinde bir arkadasin aletiyle olctuk, 152/94 gibiydi. Aslinda hicbir sikayetim yok, ne bas agrim var ne bulantim, gozumde karartma falan da yok. Sadece degerler yuksek cikinca merak ettim. Babamda ve ablamda da tansiyon yuksekligi var, ilac kullaniyorlar. Ben biraz kiloluyum ve isim masa basi, cok hareketsizim. Tuzu da severim acikcasi. Gogsumde agri, carpinti, nefes darligi kesinlikle yok, gunluk isimi rahatca yapiyorum. Sadece bu yuksek tansiyon icin ne yapmam gerektigini ogrenmek istiyorum.",
+    "gold_triage": "non_emergent",
+    "gold_diagnosis": "Yeni saptanan hipertansiyon (evre 1-2, komplikasyonsuz)",
+    "acceptable_diagnoses": [
+      "Esansiyel hipertansiyon",
+      "Primer hipertansiyon",
+      "Yuksek kan basinci (yeni tani)"
+    ],
+    "clinical_domain": "Kardiyoloji / Aile Hekimligi",
+    "red_flags": [],
+    "rationale": "Iki ayri olcumde orta duzeyde yuksek kan basinci (150-160/90-96) mevcut ancak hipertansif acil durumu dusundurecek hedef organ hasari bulgusu (siddetli bas agrisi, gorme bozuklugu, gogus agrisi, nefes darligi, norolojik defisit) yoktur. Bu tablo poliklinikte dogrulama olcumleri, yasam tarzi degerlendirmesi ve gerekirse tedavi baslatilmasi icin randevu/gun ici hekim degerlendirmesi gerektirir; 112 veya acil servis endikasyonu yoktur.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "non_emergent",
+      "concern": "Altin triyaj savunulabilir. Iki ayri olcumde orta duzeyde yuksek KB (152-158/94-96) var, hasta tamamen asemptomatik; hedef organ hasari/hipertansif acil bulgusu yok, dolayisiyla emergent degil. Yeni saptanan HT oldugu icin dogrulama, laboratuvar/hedef organ taramasi ve olasi tedavi baslangici gerektirir; bu nedenle self_care de yetersiz kalir. non_emergent dogru orta secim. Kucuk belirsizlik: KB degerleri hipertansif acil esiginin (>=180/120) cok altinda, bu yuzden yukselti riski yok; vinyette gizli bir kriz isareti bulunmuyor. Vinyet tani adi icermiyor ve tek net triyaja sahip - kurgu uygun.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "test"
+  },
+  {
+    "id": "OWN-TR-012",
+    "text_tr": "63 yasinda erkegim. Yaklasik bir yildir sag dizimde agri var, ozellikle sabahlari ilk kalktigimda diz tutuk oluyor ama biraz hareket edince, on-onbes dakika icinde aciliyor. Merdiven inip cikarken ve uzun yuruyuslerden sonra agri artiyor, dinlenince rahatliyorum. Bazen dizimi bukerken catirti-hisi oluyor. Dizim hafif sisebiliyor ama kizarik, cok sicak degil. Herhangi bir yerimi carpmadim, dusme olmadi. Atesim yok, gece agridan uyanmiyorum, dizim kilitlenmiyor ya da bosluga dusmuyor. Kilolu oldugumu soyluyorlar. Agri gunluk yuruyuslerimi kisitlamaya basladi, agri kesici alinca bir sure rahatliyorum ama tekrar geliyor.",
+    "gold_triage": "non_emergent",
+    "gold_diagnosis": "Diz osteoartriti (kireclenme)",
+    "acceptable_diagnoses": [
+      "Diz osteoartriti",
+      "Dejeneratif eklem hastaligi",
+      "Gonartroz"
+    ],
+    "clinical_domain": "Ortopedi / Romatoloji",
+    "red_flags": [],
+    "rationale": "Ileri yasta, mekanik ozellikte (aktiviteyle artan, istirahatle azalan), 30 dakikadan kisa sabah tutuklugu, krepitasyon ve asiri kilo ile giden kronik diz agrisi dejeneratif eklem hastaligini dusundurur. Travma, belirgin sicak-kizarik siskinlik/eklem enfeksiyonu, ates, gece agrisi ya da kilitlenme gibi acil/kirmizi bayrak yok; ayaktan ortopedik degerlendirme uygundur.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "none",
+      "concern": "Vinyet net ve tek triyaja isaret ediyor; non_emergent savunulabilir. Oyku klasik mekanik/dejeneratif diz agrisini tanimliyor: ileri yas, aktiviteyle artan-istirahatle azalan agri, 30 dakikadan kisa (10-15 dk) sabah tutuklugu, krepitasyon, asiri kilo. Curutme denemesi: (1) Septik/inflamatuar eklem acisindan bakildi -> ates yok, eklem kizarik ve cok sicak degil, akut degil (1 yildir), bu kirmizi bayrak dislaniyor. (2) Tumor/malignite -> gece agrisi ve istirahat/gece uyandiran agri yok, kilo kaybi yok. (3) Mekanik ic yapisal lezyon (menisk/kilitlenme) -> kilitlenme ve bosluga dusme yok. (4) DVT -> bulgular bir yildir eklem-lokalize ve mekanik paternde, izole akut baldir sisligi/agrisi tanimlanmiyor; anlamli olasilik dusuk. Asiri-triyaj degil: self_care'e dusurulemez cunku agri gunluk yuruyusleri kisitlamis ve analjezige ragmen tekrarliyor, taniyi netlestirmek ve yonetim icin ayaktan hekim degerlendirmesi (muhtemelen goruntuleme) gerekli. Tek kucuk belirsizlik: 'hafif sisme' ifadesi -- ancak kizariklik/belirgin sicaklik olmadigindan aciliyet yaratmaz, ayaktan degerlendirmede ele alinmasi yeterlidir. Vinyet tani adi icermiyor, kural uygun.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "test"
+  },
+  {
+    "id": "OWN-TR-015",
+    "text_tr": "42 yasindayim, insaat malzemesi tasiyan bir isyerinde calisiyorum. Dun agir bir kutuyu yerden egilip kaldirirken belimin alt kisminda birden bir tutulma ve agri oldu. Agri belimin alt-orta bolumunde, oturup kalkarken ve one egilirken artiyor, uzanip dinlendigimde hafifliyor. Agri bacaklarima vurmuyor, dizimin altina inmiyor. Ayagimda ya da bacagimda uyusma, karincalanma, guc kaybi yok. Idrar ve buyuk abdest kontrolumde bir sorun yok, o bolgede uyusukluk hissetmiyorum. Atesim yok, son zamanlarda kilo kaybim olmadi, dusme ya da kaza gecirmedim. Yururken hafif zorlaniyorum ama yuruyebiliyorum. Daha once boyle bir bel agrim olmamisti.",
+    "gold_triage": "self_care",
+    "gold_diagnosis": "Hafif mekanik bel agrisi (akut lumbar zorlanma)",
+    "acceptable_diagnoses": [
+      "Akut mekanik bel agrisi",
+      "Lumbar kas-iskelet zorlanmasi / burkulma",
+      "Nonspesifik bel agrisi"
+    ],
+    "clinical_domain": "Kas-iskelet sistemi",
+    "red_flags": [],
+    "rationale": "Agir kaldirma sonrasi baslayan, harekete bagli, uzanmakla hafifleyen, bacaga yayilmayan (dizin altina inmeyen) mekanik karakterde bel agrisi. Kauda ekina bulgulari (idrar/gaita inkontinansi, sele bolgesi uyusmasi), norolojik defisit, ates, aciklanamayan kilo kaybi, majr travma, ilerleyici guc kaybi gibi kirmizi bayrak yok. Bu tablonun buyuk cogunlugu birkac hafta icinde kendini sinirlar; goreceli aktivite, uzun yatak istirahatinden kacinma, sicak uygulama ve gerekirse basit agri kesici ile evde bakim yeterli.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "self_care",
+      "concern": "Tablo net ve tek triyaja isaret ediyor; kirmizi bayraklar (kauda ekina, norolojik defisit, ates, kilo kaybi, travma) acikca dislanmis. Tek kucuk belirsizlik self_care ile non_emergent sinirinda: is kazasi/is dokumantasyonu baglaminda hekime yonlendirme savunulabilir, ancak tibbi aciliyet acisindan self_care rehberlere (NICE vb.) uygundur. Gerekcede guvenlik agi (red flag gelisirse basvuru) onerisi acikca yer almali.",
+      "would_upgrade_red_flag": "yok"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "test"
+  },
+  {
+    "id": "OWN-TR-018",
+    "text_tr": "40 yaşındayım. İki gün önce uzun süredir yapmadığım halde tüm gün ev taşınması nedeniyle ağır koli kaldırdım ve çok merdiven indim çıktım. Ertesi sabahtan itibaren bacaklarımın arka kısmı, kalçam ve kollarım tutuldu, hareket edince ağrıyor. Ağrı daha çok kaslarımın üstüne bastırınca ve merdiven inerken oluyor. Belirli bir yerde şişlik, morarma ya da kızarıklık yok. Uyuşma, karıncalanma yok, gücümde bir kayıp hissetmiyorum. Ateşim yok, idrar rengim normal. Dinlenince ve sıcak duş alınca biraz rahatlıyorum. Sanırım fazla zorlandığım için oldu.",
+    "gold_triage": "self_care",
+    "gold_diagnosis": "Gecikmeli kas ağrısı (aşırı zorlanmaya bağlı kas tutulması)",
+    "acceptable_diagnoses": [
+      "Kas tutulması",
+      "Aşırı zorlanmaya bağlı kas ağrısı",
+      "Gecikmeli başlangıçlı kas ağrısı (DOMS)"
+    ],
+    "clinical_domain": "Kas-İskelet Sistemi",
+    "red_flags": [],
+    "rationale": "Alışılmadık efor sonrası simetrik, dokununca ve hareketle artan yaygın kas ağrısı; şişlik, morarma, uyuşma, güç kaybı, ateş ya da koyu idrar (rabdomiyoliz belirtileri) yok. Tipik gecikmeli kas ağrısı tablosu. Dinlenme, sıcak uygulama, hafif germe ve gerekirse basit ağrı kesici ile evde iyileşir; hekim başvurusu gerekmez.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "none",
+      "concern": "Vinyet net ve ders kitabı tipi gecikmeli kas ağrısı (DOMS) tablosu; self_care savunulabilir. Alışılmadık eforun ertesi günü başlayan, simetrik (bacak arkası/kalça/kol), palpasyon ve merdiven inme (eksantrik yük) ile artan ağrı; şişlik/morarma/gerginlik (kompartman), tek taraflı bacak şişliği (DVT), koyu idrar/belirgin güç kaybı (rabdomiyoliz) ve ateş yok — hepsi hasta tarafından açıkça dışlanmış. Küçük bir uyarı: ağır alışılmadık efor rabdomiyoliz için tek başına risk faktörüdür; koyu/çay renkli idrar, belirgin şişlik veya güçsüzlük gelişirse tablo emergent'a yükseltilmeli. Ancak mevcut anlatımda bu bulgular yok, dolayısıyla triyaj olduğu gibi doğru; yalnızca güvenlik ağı önerisi (kötüleşme/koyu idrar durumunda başvuru) eklenmesi faydalı olur.",
+      "would_upgrade_red_flag": "yok (koyu/çay renkli idrar, belirgin lokal şişlik-gerginlik veya güç kaybı olsaydı rabdomiyoliz/kompartman açısından yükseltilirdi; anlatımda hepsi dışlanmış)"
+    },
+    "source": "own_draft",
+    "status": "DRAFT_needs_clinician_review",
+    "text_en_source": null,
+    "back_translation_en": null,
+    "qc": {
+      "back_translation_semantic_ok": null,
+      "translator": null
+    },
+    "split": "test"
+  }
+]

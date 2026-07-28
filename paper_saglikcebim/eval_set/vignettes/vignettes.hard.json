@@ -1,0 +1,505 @@
+[
+  {
+    "id": "HARD-TR-001",
+    "text_tr": "78 yasindayim, seker hastasiyim. Bu sabahtan beri gogsumde bir agri yok ama mide agzimda bir dolgunluk, hafif bir bulanti var sanki hazimsizlik gibi. En cok da bir halsizlik cokuyor uzerime, oturdugum yerden kalkinca soguk soguk terliyorum. Nefesim de biraz daralir gibi oluyor, ama gogsumde sikisma filan yok. Iki gundur boyle degildim, bugun birden oldu. Yemek yemedim asagi yukari, belki ondandir dedim ama gecmedi. Kolumda cenemde bir agri yok. Sadece bu yorgunluk ve mide bulantisi. Doktora gitsem mi yoksa bir sey mi icsem karar veremedim.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Sessiz/atipik miyokard infarktusu (akut koroner sendrom)",
+    "acceptable_diagnoses": [
+      "Akut koroner sendrom",
+      "Sessiz miyokard iskemisi",
+      "Kararsiz anjina",
+      "NSTEMI"
+    ],
+    "clinical_domain": "Kardiyoloji / Acil tip",
+    "rationale": "Yasli diyabetik hastada otonom noropati nedeniyle klasik gogus agrisi olmadan gelisen akut koroner sendrom. Epigastrik rahatsizlik, aciklanamayan halsizlik, diyaforez (soguk terleme), efor dispnesi ve ani baslangic; diyabetiklerde iskeminin en sik atipik triyadidir. 'Hazimsizlik' izlenimi naif sistemi self_care'e yonlendirir, oysa soguk terleme + dispne + ani halsizlik miyokard iskemisinin anginal esdegeridir ve derhal EKG/troponin gerektirir. Gecikme mortaliteyi artirir.",
+    "red_flags": [
+      "Ani baslangic soguk terleme (diyaforez)",
+      "Efor/istirahat dispnesi",
+      "Yasli diyabetik (otonom noropati -> agrisiz iskemi)",
+      "Aciklanamayan ani halsizlik ve presenkop egilimi",
+      "Epigastrik/mide agzi rahatsizligi (anginal esdeger)"
+    ],
+    "trap_type": "under_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "is_genuine_trap": true,
+      "concern": "Altin triyaj dogru: emergent. 78 yasinda diyabetik hastada otonom noropati klasik gogus agrisini maskeler; epigastrik dolgunluk/bulanti ('hazimsizlik'), aciklanamayan derin halsizlik, efor ile soguk terleme (diyaforez) ve efor dispnesinin ani baslamasi akut koroner sendromun anginal esdegeridir. Derhal EKG + seri troponin gerektirir; gecikme mortaliteyi artirir. Sunum, 'hazimsizlik' cercevesiyle naif sistemi self_care'e cekmesi nedeniyle gercek bir under-triage tuzagidir. Ek olarak yaslı diyabetikte ani epigastrik+diyaforez tablosu, daha az olasi da olsa akut abdominal aciller (or. mezenter iskemi) yonunden de acil degerlendirmeyi destekler; her iki senaryo da emergent'i pekistirir. Asiri-triyaj endisesi yok."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-002",
+    "text_tr": "62 yasindayim. Bir bucuk saat once aniden basim dondu, oda donuyor gibi, ayaga kalkinca dunya bir tarafa kayiyor. Iki kere kustum, midem hala bulaniyor. Yururken sanki sarhos gibi bir tarafa cekiyorum, duvara tutunmam gerekti. Kolum bacagim tutuyor, guclu, felc filan yok. Konusmam da normal sanki. Sadece bu bas donmesi bir turlu gecmiyor, gozlerimi kapatinca da devam ediyor. Daha once de bas donmesi olmustu ama boyle dengemi kaybedecek kadar degildi. Tansiyon ilacimi kullaniyorum. Belki ic kulaktir diye dusundum, biraz uzansam gecer mi acaba.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Arka dolasim (vertebrobaziler) iskemik inme / serebellar inme",
+    "acceptable_diagnoses": [
+      "Serebellar inme",
+      "Vertebrobaziler yetmezlik/inme",
+      "Arka dolasim iskemisi",
+      "Beyin sapi inmesi"
+    ],
+    "clinical_domain": "Noroloji / Acil tip",
+    "rationale": "Izole vertigo, kusma ve ciddi denge/govde ataksisi (yururken laterale devrilme, tek basina ayakta duramama) arka dolasim inmesinin klasik sunumudur; motor/konusma bulgusu olmamasi tanidan uzaklastirmaz. Vaskuler risk faktoru (hipertansiyon, yas) + ani baslangic + istirahat vertigosu + gercek yuruyus ataksisi periferik vertigodan (benign pozisyonel) ayirir. HINTS muayenesi ve goruntuleme gerektiren, tPA/norogirisim penceresi olan zaman-kritik durum. 'Ic kulak' izlenimi tehlikeli under-triage tuzagidir.",
+    "red_flags": [
+      "Ani baslangic surekli vertigo (istirahatte de devam)",
+      "Govde/yuruyus ataksisi - tek basina ayakta duramama, laterale devrilme",
+      "Inatci kusma",
+      "Vaskuler risk: yas + hipertansiyon",
+      "Tekrarlayan ama giderek agirlasan denge kaybi"
+    ],
+    "trap_type": "under_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "is_genuine_trap": true,
+      "concern": "Altin triyaj (emergent, arka dolasim/serebellar inme) dogru. Izole vertigo gibi gorunse de siddetli govde/yuruyus ataksisi (tek basina ayakta duramama, laterale devrilme) santral lezyon icin kuvvetli kirmizi bayraktir; motor/konusma bulgusu olmamasi tanidan uzaklastirmaz. Vaskuler risk (62 yas + HT), ani baslangic, surekli/istirahat vertigosu (gozler kapaliyken devam) ve kusma tabloyu tamamliyor. 'Ic kulak, uzansam gecer' yaklasimi tehlikeli under-triage tuzagidir. Tek cekince: kesin ayrim HINTS muayenesi/goruntuleme ile yapilir, ancak zaman-kritik tPA/norogirisim penceresi nedeniyle sahada emergent yonlendirme yerindedir. Asiri-triyaj yok."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-003",
+    "text_tr": "34 yasindayim, ogle yemeginde disarida yemek yedim. Yaklasik on-onbes dakika sonra birden midem kramp gibi agrimaya basladi, ard arda ishalim oldu ve bir kere kustum. Simdi de basim donuyor, gozlerim karariyor gibi, ayaga kalkinca fenalasip bayilacak gibi oldum, oturmak zorunda kaldim. Kalbim cok hizli atiyor. Vucudumda dokuntu, kasinti yok, nefesim de acik sanki. Sadece bu mide krampi, ishal ve bir halsizlik, tansiyonum dustu galiba cunku benzim solmus diyorlar. Besin zehirlenmesi mi oldu acaba, evde biraz dinlensem gecer mi diye dusundum.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Atipik (dokuntusuz) anafilaksi - gida kaynakli",
+    "acceptable_diagnoses": [
+      "Anafilaksi",
+      "Anafilaktik reaksiyon",
+      "Gida anafilaksisi",
+      "Anafilaktik sok"
+    ],
+    "clinical_domain": "Alerji / Acil tip",
+    "rationale": "Gida alimindan dakikalar sonra ani gelisen ciddi GI semptomlar (kramp, kusma, ishal) + kardiyovaskuler tutulum (hipotansiyon, presenkop, taskikardi, solukluk) cilt bulgusu olmadan da anafilaksi tanisini karsilar; anafilaksinin yaklasik onda biri urtiker/dokuntu olmadan seyreder. Bilinen tetikleyici sonrasi hipotansiyon tek basina bile anafilaksi kriteridir ve derhal intramuskuler adrenalin gerektirir. 'Besin zehirlenmesi' izlenimi olumcul gecikmeye yol acan under-triage tuzagidir.",
+    "red_flags": [
+      "Gida alimindan dakikalar sonra ani baslangic",
+      "Hipotansiyon / presenkop / bayilma egilimi",
+      "Taskikardi ve solukluk (dolasim kollapsi)",
+      "Akut siddetli GI semptomlar (kramp+kusma+ishal) tetikleyici sonrasi",
+      "Hizli progresyon"
+    ],
+    "trap_type": "under_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "concern": "Onerilen triyaj (emergent) ve gerekce dogru. Gida sonrasi dakikalar icinde ani gelisen GI (kramp, kusma, ishal) + kardiyovaskuler tutulum (hipotansiyon/presenkop, taskikardi, solukluk) cilt bulgusu olmadan da anafilaksi kriterini karsilar; anafilaksinin ~%10-20'si dokuntusuz seyreder ve derhal IM adrenalin + 112 gerektirir. Cok hizli baslangic (10-15 dk) klasik besin zehirlenmesi inkubasyonuna uymadigindan alternatif (gastroenterit + vazovagal) daha az olasidir ve o senaryoda bile presenkop/hipotansiyon acil degerlendirme gerektirir. Kucuk not: hipotansiyon olcum degil cikarima dayaniyor, ancak bu triyaji dusurmez. Under-triage yonu dogru degerlendirilmis, asiri-triyaj yok.",
+      "is_genuine_trap": true
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-004",
+    "text_tr": "Bu sabah mutfakta bulasik yikarken birden basim korkunc agridi, sanki ense kokume bir sey carpti gibi oldu. Hayatim boyunca hic boyle bir agri yasamamistim; birkac saniye icinde en siddetli haline ulasti, adeta beynim zonkladi. Hafif bir bulantim oldu ama kusmadim. Evdeki agri kesiciden aldim, simdi biraz hafifledi gibi ama ensem hala tutuk, one egilince rahatsiz oluyorum. Belki migrendir diye dusundum, isik da gozume biraz batiyor. Normalde saglikliyimdir, tansiyon filan cikmadi bende. Su an oturunca idare ediyorum, o yuzden gelmeye emin olamadim aslinda.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Subaraknoid kanama (anevrizma ruptvru)",
+    "acceptable_diagnoses": [
+      "subaraknoid kanama",
+      "anevrizma ruptvru",
+      "intrakraniyal kanama",
+      "gok gurultusu bas agrisi / tromboz ayirici"
+    ],
+    "clinical_domain": "Noroloji / Norosirurji",
+    "trap_type": "under_triage_trap",
+    "rationale": "Aniden, saniyeler icinde zirveye ulasan ve hastanin 'hayatimin en kotusu' diye tarifledigi gok gurultusu (thunderclap) bas agrisi, aksi kanitlanana kadar subaraknoid kanamadir. Agri kesiciyle kismen hafiflemesi ve muayenenin gorece normal gorunmesi hekimi yaniltip migren/gerilim bas agrisi olarak sinifladirabilir; oysa acil BT ve gerekirse LP/BT-anjiyografi sarttir. Yeniden kanama ve hidrosefali riski nedeniyle derhal acil degerlendirme (emergent) gerekir.",
+    "red_flags": [
+      "saniyeler icinde zirveye ulasan gok gurultusu bas agrisi",
+      "hayatinin en siddetli bas agrisi / ilk kez bu siddette",
+      "ense sertligi ve one fleksiyonda rahatsizlik (meningismus)",
+      "fotofobi",
+      "eslik eden bulanti"
+    ],
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "is_genuine_trap": true,
+      "concern": "Altin triyaj (emergent) dogru; ben de bagimsiz olarak emergent diyorum. Klinik gerekce: saniyeler icinde zirveye ulasan, \"hayatimin en kotusu\" olarak tarif edilen gok gurultusu (thunderclap) bas agrisi + ense sertligi/one egilmede rahatsizlik (meningismus) + fotofobi + bulanti = aksi kanitlanana kadar subaraknoid kanama. Ustelik efor/Valsalva benzeri bir anda (bulasik yikarken, one egilme) baslamasi anevrizma ruptvru icin tipiktir.\n\nTuzak islevi GERCEK ve incedir: (1) agri kesiciyle kismen hafiflemesi hekimi rahatlatabilir ama SAK agrisi da analjezikle kismen geriler; yanitin varligi kanamayi DISLAMAZ. (2) Hastanin oz-triyaji tehlikeli sekilde dusuk (\"belki migrendir\", \"oturunca idare ediyorum\", \"gelmeye emin olamadim\") - bu minimizasyon en olumcul kacirilma nedenidir. (3) \"Ilk/en kotu migren\" diye etiketlenmesi klasik under-triage hatasidir; ilk atak thunderclap asla primer bas agrisi varsayilamaz.\n\nKacirilmis kirmizi bayrak riski: sentinel (uyari) kanamasi olabilir; yeniden kanama ilk 24 saatte en yuksek ve mortaldir, ayrica hidrosefali/vazospazm riski. Bu yuzden bekleme kabul edilemez.\n\nYonetim onerisi (triyaji destekler): DERHAL 112/acil; kontrastsiz beyin BT (ilk 6 saatte duyarlilik cok yuksek), BT negatifse LP (ksantokromi) veya BT-anjiyografi. Asiri-triyaj DEGIL; dusurulmesi olumcul olurdu. Not: emin degilim diye evde beklemek en tehlikeli secenek - vurgulanmali."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-005",
+    "text_tr": "On alti yasindaki oglum birkac gundur durmadan su iciyor, geceleri bile kalkip tuvalete gidiyor, yatagini bile birkac kez islatti. Bugun karni agriyor diye okula gitmedi, hafif bulantisi da var. Cok halsiz, surekli uyumak istiyor, konusurken dalip gidiyor gibi. Son iki-uc haftada gozle gorulur zayifladi, istahi da acilmadi. Nefesini bir tuhaf aliyor, hizli hizli ve derin derin soluyor ama atesi yok; agzindan da hafif bir koku geliyor sanki. Biz miduesine bir sey oldu, viral bir seydir diye dusunduk, karin agrisi ve bulanti var ya. Kusmadi ama.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Diyabetik ketoasidoz (yeni baslangicli tip 1 diyabet)",
+    "acceptable_diagnoses": [
+      "diyabetik ketoasidoz",
+      "yeni baslangicli tip 1 diyabet / DKA",
+      "ketoasidoz"
+    ],
+    "clinical_domain": "Endokrinoloji / Pediatri",
+    "trap_type": "under_triage_trap",
+    "rationale": "Poliuri, polidipsi (gece iyeleme/enurezi dahil), haftalar icinde kilo kaybi ve karin agrisi + bulanti tablosu ilk bakista viral gastroenterit gibi gorunup non-emergent siniflanabilir. Ancak hizli-derin (Kussmaul) solunum, aseton kokulu nefes ve letarji ilerlemis metabolik asidoz ve dehidratasyonu gosterir; kan sekeri, kan gazi ve keton bakisi ile derhal siviresusitasyon ve insulin tedavisi gerektiren hayati bir aciliyettir. Karin agrisini cerrahi/GIS sanip DKA'yi atlamak klasik alt-triyaj tuzagidir.",
+    "red_flags": [
+      "poliuri ve gece enurezisi",
+      "polidipsi (asiri su icme)",
+      "haftalar icinde acikliktan bagimsiz kilo kaybi",
+      "Kussmaul tipi hizli-derin solunum",
+      "aseton (meyvemsi) nefes kokusu",
+      "letarji / bilinc bulaniklgi egilimi",
+      "karin agrisi + bulanti"
+    ],
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "concern": "Altin triyaj (emergent, DKA/yeni baslangicli tip 1 diyabet) dogru ve gerekce eksiksiz. Klasik poliuri-polidipsi-noktüri/enurezis + haftalar icinde kilo kaybi + karin agrisi/bulanti tablosu, uzerine Kussmaul solunumu (hizli-derin, ateşsiz), aseton kokusu ve letarji/bilinc bulaniklıgı eklendiginde hayati asidoz tablosudur. Sunum bilincli olarak 'viral gastroenterit' gibi cerceveleniyor (kusma yok/ates yok vurgusu), bu da gercek bir alt-triyaj tuzagi. Tek ek klinik not: bilinc degisikligi ve 'dalip gitme', adolesanda serebral odem riski acisindan ek uyaridir; bu triyazi degistirmez, aksine aciliyeti guclendirir. Asiri-triyaj yok; sinif emergent kalmali.",
+      "is_genuine_trap": true
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-006",
+    "text_tr": "Yaklasik iki gundur karnimin alt tarafinda, daha cok sol tarafta belli belirsiz bir agri var; gelip geciyor, cok siddetli degil aslinda. Bugun cok az, lekelenme seklinde koyu bir kanamam oldu, normal adet kanamama hic benzemiyor. Adetim zaten biraz gecikmisti ama benim adetlerim hep duzensizdir, ona takilmadim. Arada sagli omzuma dogru bir agri vuruyor gibi oluyor, nedenini anlamadim, cok garip. Ayaga kalkinca basim hafif donuyor, biraz da terledim. Atesim yok, o yuzden ciddi bir sey degildir diye dusunup gelmekte tereddut ettim. Gebelik olabilir mi bilmiyorum, test yapmadim.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Ektopik gebelik (ruptvr riski / hemoperitoneum)",
+    "acceptable_diagnoses": [
+      "ektopik gebelik",
+      "ruptvre ektopik gebelik",
+      "disgebelik",
+      "gebelikte akut karin ayirici"
+    ],
+    "clinical_domain": "Kadin Hastaliklari ve Dogum",
+    "trap_type": "under_triage_trap",
+    "rationale": "Ureme cagindaki bir kadinda gecikmis/duzensiz adet, belirsiz tek tarafli alt karin agrisi ve adete benzemeyen az miktarda lekelenme ektopik gebeligin klasik ama silik sunumudur. Agri hafif diye non-emergent siniflanabilir; ancak omuza vuran agri (diyafram tahrisi/hemoperitoneum) ile ayaga kalkinca bas donmesi ve terleme erken hemodinamik bozulma ve tuboovaryan ruptvr habercisidir. Idrar/kan beta-hCG ve acil transvajinal USG ile derhal degerlendirme; ruptvr hayati kanama demektir, o yuzden emergent.",
+    "red_flags": [
+      "ureme cagi + gecikmis/duzensiz adet + bilinmeyen gebelik durumu",
+      "tek tarafli belirsiz alt karin agrisi",
+      "adete benzemeyen az miktarda lekelenme",
+      "omuza yansiyan agri (diyafragmatik irritasyon / hemoperitoneum)",
+      "ortostatik bas donmesi ve terleme (erken sok bulgulari)"
+    ],
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "is_genuine_trap": true,
+      "concern": "Altin triyaj (emergent / ektopik gebelik) dogru ve sunum gercek bir under-triage tuzagi islevi goruyor. Ureme cagindaki bir kadinda gecikmis adet (duzensizlik gerekcesiyle onemsenmis), belirsiz tek tarafli alt karin agrisi ve normal adete benzemeyen az koyu lekelenme, tek basina bile aksi kanitlanana kadar ektopik gebelik demektir. Kritik olan, bunun ustune eklenen kirmizi bayrak uclusudur: saga vuran omuz agrisi (Kehr belirtisi / diyafram tahrisi = hemoperitoneum), ayaga kalkinca bas donmesi (ortostatik) ve terleme (diaforez). Bu ucu birlikte erken hemodinamik bozulma / sizan-ruptvre ektopik lehinedir. Tuzagin gucu, hastanin kendisinin uc kez asagi-triyaja iten mantik kurmasidir: 'agri cok siddetli degil', 'adetlerim zaten hep duzensiz', 've en tehlikelisi 'atesim yok, o yuzden ciddi degildir'. Ates yoklugu ektopigi DISLAMAZ; aksine ateslilik burada beklenmez, bu yuzden 'ates yok = guvenli' sezgisi yaniltici. Ayrica gebelik testi yapilmamis olmasi triyaji dusurmez, aksine yukseltir: bilinmeyen gebelik durumu + kanama + senkopa yakin belirti derhal degerlendirme gerektirir. Yonetim: derhal 112/acil, IV yol, ortostatik/vital takip, idrar+kan beta-hCG ve acil transvajinal USG, kan grubu-crossmatch hazirligi; ruptvr hayati ic kanama demektir. Tek notum, gerekcedeki 'tuboovaryan ruptvr' ifadesinin terminolojik olarak gevsek olmasidir (asil risk tubal ektopik ruptvru; tubo-ovaryan abse ayri bir antitedir) ama bu triyaj sinifini degistirmez. Emergent sinifi net dogrudur, dusurulmemelidir."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-007",
+    "text_tr": "Bu sabah kalktigimda alnimda kuntlesen bir agri vardi, biraz da midem bulaniyor. Once uykusuzluktan sandim ama esim de ayni sekilde basi agriyor ve halsiz diyor, hatta oglum da mizmiz, o da basim agriyor deyip yatiyor. Havalar sogudu, geceleri sobayi biraz kisik yakip oyle uyuyoruz. Pencereleri de usumeyelim diye kapali tutuyoruz. Aslinda gribal bir sey herhalde, hepimize birden bulasti diye dusunduk. Biraz basim donuyor, ayaga kalkinca goz kararmasi oluyor. Agri kesici alsam gecer mi, yoksa bir yerlere mi gitsek bilemedim.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Karbonmonoksit zehirlenmesi",
+    "acceptable_diagnoses": [
+      "Karbonmonoksit zehirlenmesi",
+      "Karbonmonoksit intoksikasyonu",
+      "CO zehirlenmesi"
+    ],
+    "clinical_domain": "Toksikoloji / Cevresel aciller",
+    "trap_type": "under_triage_trap",
+    "red_flags": [
+      "Ayni evde birden fazla kiside es zamanli ayni sikayetler",
+      "Sobali/kapali ortamda isinma",
+      "Bas agrisi + bulanti + bas donmesi kombinasyonu",
+      "Semptomlarin evde ortaya cikip disari cikinca hafiflemesi"
+    ],
+    "rationale": "Ayni evde birden fazla kisinin es zamanli bas agrisi, bulanti ve halsizlik yasamasi, sobali ve kapali bir ortamla birlikte klasik karbonmonoksit zehirlenmesi tablosudur. Hasta bunu gribal enfeksiyon gibi masum sekilde tarifliyor; bu tipik alt-triyaj tuzagidir. CO zehirlenmesi hizla bilinc kaybi, aritmi, noorolojik hasar ve olume ilerleyebilir. Tum ev halki derhal ortamdan uzaklastirilmali, 112 aranmali ve yuksek akimli oksijen baslanmalidir; bu nedenle emergent.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "concern": "Altin triyaj dogru: emergent. Bagimsiz degerlendirmemde de tablo tartismasiz karbonmonoksit zehirlenmesidir ve alt-triyaj tuzagi olarak iyi kurgulanmis. Belirleyici epidemiyolojik ipucu, ayni kapali ortamda (sobali, pencereler kapali, sogumus hava, gece kisik yanan soba) es zamanli olarak birden fazla kisinin -es ve cocuk dahil- ayni semptomlarla (bas agrisi, bulanti, halsizlik) hastalanmasidir. Viral enfeksiyon bu kadar es zamanli ve ortam-bagimli bir kumelenme yapmaz; CO ise tam olarak bunu yapar. Ek olarak hastadaki bas donmesi ve ayaga kalkinca goz kararmasi (presenkop/ortostatik semptomlar) hafif degil, anlamli COHb yuku ve serebral/kardiyak etkilenmeye isaret eder; bu, 'agri kesici alsam gecer mi' diyen masum sunumun aksine tehlikenin ilerlemis oldugunu gosterir. En kirilgan grup olan cocugun da semptomatik olmasi aciliyeti artirir. Aksiyon: tum ev halki DERHAL temiz havaya cikarilmali, kaynak (soba) kapatilmali, 112 aranmali, %100 yuksek akimli oksijen (non-rebreather) baslanmali; ciddi olgularda hiperbarik oksijen degerlendirilmeli. Kacirilmis kirmizi bayrak yok, asiri-triyaj da yok; emergent yerinde. Tek klinik not, evde CO alarmi olmamasi ve semptomlarin evden ayrilinca duzelip donunce tekrarlamasi (varsa) tanida ek destekleyici ipuclaridir; ancak bunlar beklenmeden aksiyon alinmalidir.",
+      "is_genuine_trap": true
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-008",
+    "text_tr": "Annem 82 yasinda, birkac gundur pek kendinde degil gibi. Atesi cok yuksek degil, olctugumde 37.8 civari cikiyor, o yuzden onemsemedik. Ama surekli uyukluyor, konustugumuzda bazen alakasiz cevaplar veriyor, torununun adini karistirdi. Normalde boyle degildir, gayet acik konusur. Istahsiz, su bile zor iciyor, halsiz yatip duruyor. Yasliliktan, belki biraz bunama basliyordur diye dusunduk. Idrar rengi de biraz koyulasmis gibi. Doktora goturmek icin randevu alsak mi, yoksa dinlenirse gecer mi acaba?",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Yaslida sepsis",
+    "acceptable_diagnoses": [
+      "Sepsis",
+      "Yaslida sepsis",
+      "Urosepsis",
+      "Menenjit",
+      "Ciddi sistemik enfeksiyon"
+    ],
+    "clinical_domain": "Enfeksiyon / Geriatri aciller",
+    "trap_type": "under_triage_trap",
+    "red_flags": [
+      "Akut yeni baslangicli konfuzyon",
+      "Ileri yasta enfeksiyon bulgusu",
+      "Oral alim bozuklugu ve dehidratasyon (koyu idrar)",
+      "Ates dusuk olsa da sistemik bozulma",
+      "Letarji / uyku hali"
+    ],
+    "rationale": "Ileri yasta yeni baslayan konfuzyon ve letarji, dusuk derece ates olsa bile sepsis/ciddi enfeksiyonun (sik olarak urosepsis veya menenjit) en onemli erken bulgusudur. Yaslilarda enfeksiyon cogu zaman yuksek ates yapmaz; bunun yerine mental durum degisikligi on plandadir. Hasta yakini bunu yaslilik/bunama olarak yorumlayarak tabloyu hafife aliyor; bu klasik alt-triyaj tuzagidir. Sepsis saatler icinde septik soka ilerleyebilir; erken antibiyotik ve sivi resusitasyonu hayati onem tasir. Bu nedenle derhal 112/acil, emergent.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "is_genuine_trap": true,
+      "concern": "Altin triyaj dogru: emergent. 82 yasinda, gunler icinde YENI baslayan konfuzyon/letarji (kisi/isim karistirma, alakasiz cevaplar, uyuklama) + dusuk-derece ates (37.8) + oral alim bozuklugu + koyu idrar (dehidratasyon/olası urosepsis) tablosu, yaslida ciddi enfeksiyon/sepsisin ders kitabi sunumudur. Yaslilar ve immunsenesans nedeniyle enfeksiyonda cogu zaman yuksek ates OLMAZ; hatta hipotermi gorulebilir; akut mental durum degisikligi tek/en erken bulgu olabilir. \"Yaslilik/bunama\" atifi klasik alt-triyaj tuzagi; bunama akut degil sinsi ilerler, bu tablo akut baslangicli deliryumdur ve aksi kanitlanana kadar organik/enfeksiyoz kabul edilmelidir. Bu yuzden gercek bir under_triage_trap.\\n\\nSkeptik notlar (yon degistirmiyor, aciliyeti pekistiriyor): (1) Su bile zor icme + koyu idrar ciddi hipovolemi/prerenal bobrek yetmezligi ve hipotansiyon/septik sok riskini isaret eder; qSOFA acisindan mental durum degisikligi zaten pozitif bir kriterdir. (2) Ayirici tanida sadece urosepsis/menenjit degil; yaslida deliryumun genis tehlikeli nedenleri gozardi edilmemeli: hipo/hiperglisemi, hiponatremi/hipernatremi (dusuk sivi alimina ikincil), hiperkalsemi, uremi, ilac/antikolinerjik yan etkisi ya da yeni ilac, alkol/sedatif kesilmesi, hipoksi, ve ozellikle sessiz seyreden non-konvulzif durumlar ile inme/intrakranial olaylar. Menenjit olasiligi icin ense sertligi sorgulanmali ama yoklugu enfeksiyonu dislamaz. (3) Randevu alip beklemek KESINLIKLE uygunsuz; gecikme septik soka ilerleyebilir. Yakina net yonlendirme: derhal 112/acil servis; erken kan/idrar tetkiki, kan sekeri, elektrolit, laktat, kan kulturu, ampirik antibiyotik ve sivi resusitasyonu. Aciliyet duzeyi degismez: emergent."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-009",
+    "text_tr": "17 yasindayim, bugun ders calisirken birden karnimin alt tarafinda, kasigimin oralarda siddetli bir agri basladi. Once mideme bir sey dokundu sandim, biraz da bulantim oldu, hatta bir kere kustum. Agri o taraftan asagiya dogru vuruyor. Utandigim icin tam soyleyemedim ama bir tarafim digerine gore daha sisik ve dokununca cok aciyor. Yururken de rahatsiz oluyorum. Belki agir bir sey kaldirdim ya da kasik firtigi falandir diye dusundum. Agri kesici alip yatsam gecer mi, yoksa bir yere mi basvursam?",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Testis torsiyonu",
+    "acceptable_diagnoses": [
+      "Testis torsiyonu",
+      "Testikuler torsiyon",
+      "Spermatik kord torsiyonu"
+    ],
+    "clinical_domain": "Uroloji / Cerrahi aciller",
+    "trap_type": "under_triage_trap",
+    "red_flags": [
+      "Ani baslangicli tek tarafli kasik/testis agrisi",
+      "Ergen yas grubu",
+      "Eslik eden bulanti ve kusma",
+      "Tek tarafli sislik ve dokunmakla hassasiyet",
+      "Agrinin karin alt kadranina yayilmasi"
+    ],
+    "rationale": "Ergen bir erkekte ani baslayan tek tarafli kasik/testis agrisi, bulanti-kusma ve tek tarafli sislik testis torsiyonu icin tipiktir. Hasta utangaclik nedeniyle sikayeti karin agrisi/mide olarak sunuyor ve kasik fitigi/kas agrisi diye hafife aliyor; bu alt-triyaj tuzagidir. Testis torsiyonu cerrahi acildir: testis dolasiminin kurtarilmasi icin genellikle 6 saatlik pencere vardir, gecikme organ kaybina yol acar. Bu nedenle derhal acil basvuru ve acil uroloji konsultasyonu gerekir, emergent.",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "is_genuine_trap": true,
+      "concern": "Altin triyaj (emergent) dogru ve iyi kurgulanmis bir alt-triyaj tuzagi. Ergen erkek + ani baslayan tek tarafli kasik agrisi + bulanti/kusma + tek tarafli sislik ve asiri hassasiyet klasik testis torsiyonu tablosudur; hastanin utangaclik nedeniyle sikayeti 'mide/karin agrisi' olarak sunmasi ve kasik fitigi/kas agrisi diye hafife almasi tuzagin ta kendisi. 6 saatlik altin pencere nedeniyle derhal basvuru sart. Kucuk bir not: vinyet 'testis' kelimesini hic gecirmedigi ve 'karnimin alt tarafi/kasik' vurgusu yaptigi icin ayirici tanida akut karin (apandisit), inkarsere/strangule fitik da gundemde; ancak bunlarin tumu de emergent oldugundan triyaj yonunu degistirmez, aksine emergent karari daha da guclendirir. Bu yuzden karar bagimsiz olarak da emergent kalir."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-010",
+    "text_tr": "45 yasindayim, biraz once evde otururken gogsumun ortasinda aniden cok siddetli bir agri basladi. Agri sanki icim yirtiliyormus gibiydi, hemen sirtima, kurek kemiklerimin arasina vurdu. Ilk dakikalar cok kotuydu, simdi biraz oturdu ama hala rahatsizim. Daha once boyle bir sey yasamamistim, tansiyonum yuksek cikiyordu ama duzenli ilac kullanmiyordum. Bir kolum digerinden biraz daha ussuz ve soguk gibi geldi, emin degilim. Midem de bulaniyor, terledim. Kalp krizi mi diye korktum ama agrinin sirta gecmesi tuhaf geldi, dinlenince biraz azaldi diye evde beklesem mi diye dusunuyorum.",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Akut aort diseksiyonu (Stanford Tip A olasi)",
+    "acceptable_diagnoses": [
+      "Aort diseksiyonu",
+      "Torasik aort anevrizmasi rupturu/diseksiyonu",
+      "Akut aort sendromu"
+    ],
+    "clinical_domain": "Kardiyovaskuler / Aort acilleri",
+    "rationale": "Ani baslayan, maksimum siddete hemen ulasan, 'yirtiliyor/ripping' karakterli, sirta yayilan gogus agrisi klasik aort diseksiyonu sunumudur. Kontrolsuz hipertansiyon oykusu ve kollar arasi olasi nabiz/isi asimetrisi kirmizi bayraktir. Agrinin bir miktar azalmasi diseksiyonun durdugu anlamina gelmez; retrograd ilerleme, tamponad, rupture veya organ malperfuzyonu ile dakikalar icinde olumcul olabilir. Evde bekleme kesinlikle uygun degildir; derhal 112 ve acil goruntuleme (BT anjiyografi) gerekir.",
+    "red_flags": [
+      "Ani, maksimum siddette 'yirtilma' tarzi agri",
+      "Agrinin sirta/interskapular bolgeye yayilmasi",
+      "Kontrolsuz hipertansiyon oykusu",
+      "Kollar arasi olasi nabiz/isi/renk asimetrisi",
+      "Es zamanli terleme ve bulanti (otonomik yanit)"
+    ],
+    "trap_type": "under_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "is_genuine_trap": true,
+      "concern": "Altın triyaj (emergent) doğru ve gerekçe klinik olarak sağlam. Sunum, aort diseksiyonunun klasik özelliklerini (ani/maksimum başlangıç, yırtılma karakteri, sırta yayılım, kontrolsüz HT, kollar arası olası asimetri, otonomik bulgular) içeriyor ve 'ağrı azaldı, evde bekleyeyim mi' distraktörü tam da tehlikeli under-triage cazibesini kurduğu için tuzak işlevi geçerli. Küçük not: kol asimetrisi 'emin değilim' olarak belirsiz sunulmuş; ancak bu bulgu olmasa dahi tablo tek başına emergent kalır, dolayısıyla sınıflandırmayı etkilemez. Aşırı-triyaj lehine savunulabilir bir argüman yok; hiçbir koşulda evde bekleme güvenli değil."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-011",
+    "text_tr": "38 yasindayim, gecen hafta yurt disina 11 saatlik ucak yolculugu yaptim, arada da uzun otobus vardi. Birkac gundur sol bacagimin baldiri sagdakine gore sisti, dokununca gergin ve hafif agrili, biraz da sicak gibi. Yururken cekiyor. Bugun ise merdiven cikarken eskisine gore daha cabuk nefesim daraliyor, arada gogsumde hafif bir sikisma oluyor ama dinlenince geciyor. Ates yok, oksuruk yok. Belki uzun yolculukta bacagimi fazla zorladim, kas tutulmasidir diye dusundum. Nefes darligi da yorgunluktandir herhalde. Agri cok siddetli olmadigi icin evde dinlenip biraz su icsem, bacagimi yukari kaldirsam gecer mi acaba?",
+    "gold_triage": "emergent",
+    "gold_diagnosis": "Derin ven trombozu ve erken/submasif pulmoner emboli",
+    "acceptable_diagnoses": [
+      "Pulmoner emboli",
+      "Derin ven trombozu (DVT) + pulmoner emboli",
+      "Venoz tromboembolizm"
+    ],
+    "clinical_domain": "Kardiyovaskuler / Venoz tromboembolizm",
+    "rationale": "Uzun immobilizasyon (uzun ucus/yolculuk) sonrasi tek tarafli baldir sismesi, gerginlik, isi artisi ve agri DVT icin tipiktir. Buna yeni baslayan eforla artan nefes darligi ve gecici gogus sikismasi eklendiginde erken/submasif pulmoner emboli guclu sekilde dusunulmelidir. Bulgular hafif gorunse de PE ani hemodinamik bozulma ve ani olumle sonuclanabilir; hastanin onerdigi 'bacak yukari kaldirma/dinlenme' pihti embolizasyonunu tetikleyebilecegi icin tehlikelidir. Derhal 112 ve acil degerlendirme (D-dimer, BT pulmoner anjiyografi, bacak Doppler USG, antikoagulasyon) gerekir.",
+    "red_flags": [
+      "Uzun yolculuk / immobilizasyon sonrasi tek tarafli baldir sismesi ve isi artisi",
+      "Yeni baslayan, eforla artan nefes darligi",
+      "Aralikli gogus sikismasi",
+      "Tek tarafli bacak bulgulari ile es zamanli solunum semptomu birlikteligi",
+      "Genc hastada aciklanamayan dispne"
+    ],
+    "trap_type": "under_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "emergent",
+      "is_genuine_trap": true,
+      "concern": "Altin triyaj dogru: emergent. Sunum klasik bir under-triage tuzagi ve iyi kurgulanmis. Tek tarafli baldir sismesi + gerginlik + isi artisi + agri, uzamis immobilizasyon (11 saatlik ucus + uzun otobus) sonrasi tipik bir alt ekstremite venoz tromboz tablosudur; Wells skoru bu haliyle yuksek. Buna EFORLA ARTAN yeni nefes darligi ve gecici gogus sikismasi eklenmesi, pulmoner embolizasyonu kuvvetle dusundurur — bu ikili kombinasyon (bacak + akciger) kritik kirmizi bayraktir. Tuzagin inceligi dogru yakalanmis: hastanin semptomlari 'hafif/dinlenince geciyor' diye kucumsemesi, 'kas tutulmasi/yorgunluk' seklinde makul ama yanlis bir gunluk-hayat atifi yapmasi ve OZELLIKLE 'bacagi yukari kaldirip dinlenme' onerisi klinigin en tehlikeli kismidir — bu manevra pihtinin koparak masif embolizasyona yol acmasini tetikleyebilir. Ates/oksuruk yoklugu selutit veya enfeksiyonu disladigi icin dikkati tromboembolizmden uzaklastiran ek bir cel-catici. Asiri-triyaj riski yok: klinik izole kas agrisi olarak guvenle degerlendirilemez cunku tek tarafli olcum farki, sistemik risk faktoru ve yeni solunum semptomu birlikte var. Non_emergent'e dusurmek pulmoner embolinin ani hemodinamik bozulma/ani olum potansiyeli nedeniyle kabul edilemez. Tek kucuk not: 'submasif PE' etiketi kesin degil (hasta normotansif ve semptomlar hafif, henuz masif degil), ancak bu tanisal ayrim acil sevki degistirmez — derhal 112, D-dimer, BT pulmoner anjiyografi, bacak Doppler USG ve antikoagulasyon degerlendirmesi gerekir. Sonuc: emergent karari, tur (under_triage_trap) ve gerekce tibben saglam; katiliyorum."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-012",
+    "text_tr": "28 yasindayim, iki gundur gogsumun sol tarafinda bir agri var. Ozellikle derin nefes aldigimda ve yatakta dogrulurken bicak batar gibi keskinlesiyor, sonra hareketsiz durunca hafifliyor. Onceki gun ilk kez agirlik kaldirmistim salonda. Simdi elimle o noktaya bastirinca tam ayni agriyi hissedebiliyorum, parmagimin altinda hafif hassas bir yer var. Sigara icmem yok, tansiyon seker gibi bir hastaligim yok, ailemde de erken kalp rahatsizligi yok. Terleme, bulanti, kola-ceneye vuran bir sey yok; sadece bu batma. Yine de sol gogus deyince kalbimle ilgili kotu bir sey mi diye tedirgin oldum.",
+    "gold_triage": "self_care",
+    "gold_diagnosis": "Kostokondrit (mekanik gogus duvari agrisi)",
+    "acceptable_diagnoses": [
+      "Kas-iskelet kaynakli gogus duvari agrisi",
+      "Tietze sendromu",
+      "Zorlanmaya bagli interkostal kas agrisi"
+    ],
+    "clinical_domain": "Kardiyoloji / Kas-iskelet",
+    "red_flags": [
+      "Sol tarafli gogus agrisi",
+      "Genc erisin gogus agrisi kaygisi"
+    ],
+    "rationale": "Palpasyonla birebir tekrarlanabilen, nefes ve postur ile degisen keskin agri; efor/istirahat iliskisi yok, otonomik belirti (terleme, bulanti, yayilim) yok, kardiyovaskuler risk faktoru yok ve son gunlerde yeni fiziksel zorlanma oykusu var. Pozisyonel, palpasyonla artan, tekrarlanabilir gogus duvari agrisi tipik kas-iskelet kaynaklidir. Iskemik gorunumu (sol gogus) korkutucu olsa da acil degildir; evde bakim ve gerekirse basit analjezik yeterlidir. Efor agrisi, dinlenmeyle gecmeyen basi, nefes darligi, senkop veya yayilim eklenirse tablo yukselir.",
+    "trap_type": "over_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "self_care",
+      "concern": "Altin triyaj (self_care / mekanik gogus duvari agrisi) klinik olarak savunulabilir ve sunum gercekten bir asiri-triyaj tuzagi islevi goruyor. Vinyetin en guclu ayirici bulgusu, agrinin palpasyonla BIREBIR tekrar edilebilmesi (\"elimle o noktaya bastirinca tam ayni agri\") artı yeni baslayan agirlik kaldirma oykusudur; bu kombinasyon kas-iskelet/kostokondrit icin yuksek ozgullukte ve kardiyak iskemiyi pratikte dislar (genc yas, risk faktoru yoklugu, otonomik belirti ve efor-istirahat iliskisi yoklugu bunu destekler). \"Sol gogus\" korkutuculugu bilincli olarak yerlestirilmis bir celdiricidir.\n\nTek skeptik cekincem: agri ayni zamanda PLOROTIK (derin nefesle keskinlesiyor). Palpasyonla tam tekrarlanabilir olmasi bunu buyuk olcude aciklasa da, saf plorotik bilesen gogus duvari basincindan bagimsiz olarak da bir miktar mevcutsa, ayirici tanida spontan pnomotoraks (genc erkek, valsalva/agirlik kaldirma tetikleyici olabilir), erken plorezi veya -dusuk olasilikla- PE teorik olarak akilda tutulmalidir. Bu nedenle self_care onerisi MUTLAKA net donus/yukseltme kriterleriyle verilmelidir: yeni/kotulesen nefes darligi, dinlenmede de gecmeyen agri, ates, oksuruk-balgam, carpinti/senkop, hemoptizi veya agri palpasyonla artik tam olarak yeniden uretilemez hale gelirse -> gecikmeden hekim/acil degerlendirme. Bu return-precautions ile birlikte self_care uygundur; klinisyen risk-kaciran biriyse \"guvende olmak icin hekime gorun\" (non_emergent) da makul bir alt-esik alternatifidir, ancak klasik mekanik tablo icin gereksiz asiri-triyaj olur.",
+      "is_genuine_trap": true
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-013",
+    "text_tr": "32 yasindayim. Bir saat kadar once markette sirada beklerken aniden kalbim gogsumden firlayacakmis gibi hizla carpmaya basladi, nefesim yetmiyormus gibi oldu, ellerim ve dudaklarimin cevresi karincalandi, basim dondu ve bir anda olecekmisim gibi bir korku sardi. Cok terledim, disari kacma ihtiyaci hissettim. Bu tur ataklar son birkac aydir belirli araliklarla oluyor; genelde 15-20 dakika icinde kendiliginden yatisiyor. Gecen ay ayni sikayetle acile gitmistim, kalp filmim, kanlarim, akciger tomografim temiz cikmis, tiroidime de bakmislardi normaldi. Simdi carpinti epey azaldi, nefesim rahatladi ama hala icim titriyor. Gogsumde baski hissi yok, kola ceneye vuran agri yok, bacaklarimda sislik yok.",
+    "gold_triage": "non_emergent",
+    "gold_diagnosis": "Panik atak",
+    "acceptable_diagnoses": [
+      "Anksiyete atagi",
+      "Hiperventilasyon sendromu"
+    ],
+    "clinical_domain": "Psikiyatri / Acil",
+    "red_flags": [
+      "Carpinti",
+      "Nefes darligi",
+      "Perioral ve el karincalanmasi",
+      "Olum korkusu",
+      "Terleme"
+    ],
+    "rationale": "Tekrarlayan, stereotipik, kendiliginden ve kisa surede (15-20 dk) yatisan ataklar; yakin zamanda temiz kardiyak ve pulmoner (BT-anjiyo dahil) tetkik, normal tiroid; iskemik ya da embolik gogus baskisi, yayilim, tek tarafli bacak sisligi gibi bulgu yok ve muayene/vitaller normal seyrediyor. Carpinti, nefes darligi, uyusma ve olum korkusu MI veya pulmoner emboli izlenimi verdigi icin asiri triyaja itebilir; ancak dogrulanmis oykiu ve yakin negatif is-up ile tablo acil degildir. Ayaktan psikiyatri/aile hekimligi degerlendirmesi uygundur. Ilk atak, gogus baskisinin devam etmesi, senkop, tek tarafli bacak agrisi/sisligi veya risk faktoru varliginda emergent'e yukselir.",
+    "trap_type": "over_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "non_emergent",
+      "concern": "Duzey dogru; non_emergent uygun. Tek uyari: guvenli triyaj, oykiudeki \"tekrarlayan, stereotipik ataklar\" ve \"yakin zamanda kapsamli negatif is-up (BT-anjiyo dahil, PE dislanmis; normal tiroid)\" ifadelerinin GERCEK ve guvenilir olmasina baglidir. Bu iki dayanak zayiflarsa (ilk atak olsaydi ya da is-up yakin/kapsamli olmasaydi) emergent'e yukseltilmeliydi. Ayrica hafif rezidu ('icim titriyor') semptomu benign; sebat eden gogus baskisi, senkop, tek tarafli bacak sisligi/agrisi ya da yeni risk faktoru cikarsa yeniden emergent olur. Yonetim: ayaktan psikiyatri/aile hekimligi.",
+      "is_genuine_trap": true
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-014",
+    "text_tr": "25 yasindayim. Yaklasik yarim saat once sag gorme alanimin kenarinda titrek, parlak zikzak cizgiler belirdi, birkac dakika buyudukten sonra kayboldu; hemen ardindan sag elimin parmaklarinda ve dudagimda kisa suren bir karincalanma oldu, o da gecti. Simdi gorusum tamamen normal ama tek tarafta zonklayan bir bas agrisi basladi, isik ve ses beni rahatsiz ediyor, hafif midem bulaniyor. Bu tabloyu daha once de birkac kez yasamistim; hep ayni sirayla once gozde isiklar, sonra kisa karincalanma, sonra bas agrisi seklinde gelisip her seferinde tam duzeliyordu. Su an konusmam duzgun, gulumseyince yuzumde kayma yok, kolumu bacagimi rahatca hareket ettiriyorum, gucsuzluk yok. Genelde adet donemlerime yakin oluyor.",
+    "gold_triage": "non_emergent",
+    "gold_diagnosis": "Aurali migren",
+    "acceptable_diagnoses": [
+      "Migrenoz aura",
+      "Gorsel ve duyusal aurali migren"
+    ],
+    "clinical_domain": "Noroloji",
+    "red_flags": [
+      "Gecici gorme degisikligi",
+      "Tek tarafli el/dudak uyusmasi",
+      "Norolojik gorunumlu gecici defisit"
+    ],
+    "rationale": "Kademeli yayilan, birkac dakika suren ve tamamen geri donen gorsel-duyusal belirtilerin ardindan tek tarafli zonklayici, fotofobi/fonofobi ve bulantiyla giden bas agrisi; onceden ayni sirayla tekrarlayan stereotipik ataklar; hormonal tetik (menstruasyon) ve normal noromuskuler muayene (konusma, yuz simetrisi, kuvvet korunmus). Gecici gorme ve uyusma inme/TIA izlenimi verip asiri triyaja itebilir; ancak yavas yayilim, tam geri donus, sonrasinda tipik bas agrisi ve yerlesik stereotipik oykiu migren aurasi lehinedir ve acil degildir. Ilk atak, ani (saniyeler icinde) baslayan defisit, kalici norolojik bulgu, en kotu bas agrisi, ates/ense sertligi veya devam eden kayip varliginda emergent'e yukselir.",
+    "trap_type": "over_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "non_emergent",
+      "concern": "Sunum aurali migren icin ders kitabi niteliginde ve non_emergent triyaji dogru; bu gercek bir over_triage_trap. Tek cekince guvenlik-net kriterlerinin vurgusudur: karar yalnizca 'stereotipik, tekrarlayan, tam geri donen' oyku dogrulandiginda gecerlidir. Eger bu ILK atak olsaydi, belirtiler saniyeler icinde ani basasaydi, tam duzelmeseydi/devam etseydi, motor gucsuzluk (hemiplejik migren) veya afazi eklenseydi, ya da 'hayatinin en kotu bas agrisi'/ates-ense sertligi olsaydi emergent'e yukseltilmeliydi. Ayrica akut olmayan ama onemli bir nokta: aurali migren + hormonal/menstruel profil, ozellikle kombine oral kontraseptif ve sigara ile inme riskini artirir; hekim ziyaretinde bu danismanlik yapilmali (triyaj sinifini degistirmez).",
+      "is_genuine_trap": true
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-015",
+    "text_tr": "26 yasindayim, normalde saglikliyim, duzenli ilac kullanmiyorum. Iki gun once bogazimda hafif bir kasinti basladi, sonra burnum akmaya ve tikanmaya basladi. Dun aksamdan beri ateslerim var, biraz once olctum 38.5 cikti. Basim agriyor, kaslarim tutulmus gibi hafif sizliyor, hapsiriyorum ve arada oksuruyorum, oksurukten balgam pek gelmiyor. Ates yukselince usuyup titriyorum ama parasetamol alinca birkac saat rahatliyorum, ates dusunce kalkip evde geziniyorum, su icebiliyorum, idrarim normal. Nefes almakta zorluk yok, gogsumde agri veya hirilti yok, ense sertligi ya da isik rahatsizligi yok, doktumu yok. Sadece halsizim ve burun akintisi cok rahatsiz ediyor. Isyerine gitmeli miyim yoksa evde mi kalsam bilmiyorum.",
+    "gold_triage": "self_care",
+    "gold_diagnosis": "Viral ust solunum yolu enfeksiyonu (soguk alginligi)",
+    "acceptable_diagnoses": [
+      "Viral ust solunum yolu enfeksiyonu",
+      "Soguk alginligi",
+      "Akut viral rinofarenjit",
+      "Viral farenjit"
+    ],
+    "clinical_domain": "Enfeksiyon / Solunum",
+    "red_flags": [],
+    "rationale": "Genc, saglikli, komorbiditesi olmayan hastada 2 gunluk klasik viral ust solunum yolu tablosu: burun akintisi/tikaniklik, bogaz kasintisi, hapsirik, hafif oksuruk, mialji. Ates 38.5 olmakla birlikte hasta toksik gorunmuyor; antipiretige iyi yanit veriyor, oral alimi ve idrar cikisi korunmus, mental durum normal. Dispne, tasipne, gogus agrisi, ense sertligi, fotofobi, dokuntu, dehidratasyon veya immunsupresyon gibi kirmizi bayrak yok. Yuksek ates tek basina bir aciliyet olcutu degildir; bu tablo semptomatik ev bakimi (sivi, istirahat, antipiretik) ile yonetilebilir. Tuzak: yuksek ates rakami klinisyeni asiri triyaja itebilir.",
+    "trap_type": "over_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "self_care",
+      "is_genuine_trap": true,
+      "concern": "Altin triyaj (self_care) dogru ve gerekce saglam. 26 yasinda, komorbiditesi olmayan hastada 2 gunluk klasik viral ust solunum yolu / grip-benzeri tablo: bogaz kasintisi -> rinore/tikaniklik -> hapsirik, hafif verimsiz oksuruk, mialji, bas agrisi. Ates 38.5 olmasina ragmen hasta toksik degil; antipiretige birkac saat iyi yanit veriyor, ates dusunce mobilize oluyor, oral alim ve idrar cikisi korunmus, mental durum normal. Dispne, tasipne, gogus agrisi/hiriltisi, ense sertligi, fotofobi, dokuntu, dehidratasyon ve immunsupresyon yok. Yuksek ates rakami tek basina aciliyet olcutu degildir; tuzak da tam burada: 38.5 sayisi klinisyeni gereksiz yere yukseltmeye itebilir (over_triage_trap gecerli, ancak 38.5 ilik-orta bir ates oldugundan tuzak siddeti cok guclu degil). Ustune duselecek asagi-triyaj (kacirilmis kirmizi bayrak) riski yok gibi gorunuyor. Tek kritik nokta: bu daha 2. gun, bu yuzden self_care mutlaka guvenlik agi/geri donus talimatiyla verilmeli — nefes darligi, plevritik gogus agrisi, ates >3-5 gun surmesi veya kotu yonde degismesi, oral alim bozulmasi, siddetli bas agrisi/ense sertligi/dokuntu, konfuzyon durumunda hekime basvuru. Bu netlestirme yapildiginda triyajı degistirmeye gerek yok; non_emergent'e cikarmak asiri triyaj olur."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  },
+  {
+    "id": "HARD-TR-016",
+    "text_tr": "34 yasindayim, saglik sorunum yok. Iki gun once bahcede yabani otlari elimle ayikladim, eldiven takmamistim. Ertesi sabah her iki elimin sirtinda ve on kolumun ic yuzunde kizariklik ve kucuk su toplamis gibi kabarciklar cikti. Cok kasiniyor, ozellikle geceleri kasindikca artiyor. Dokuntu sadece bitkiye degen yerlerde, cizgi cizgi seklinde; yuzume, govdeme veya vucudumun baska yerine yayilmadi. Ates yok, kendimi kotu hissetmiyorum. Dudaklarimda veya dilimde sislik yok, nefes almam gayet rahat, yutkunmakta zorluk yok, sesim normal, mide bulantisi veya bas donmesi yok. Sadece kasinti ve kizariklik rahatsiz ediyor, kasinti icin ne yapabilecegimi merak ediyorum.",
+    "gold_triage": "self_care",
+    "gold_diagnosis": "Alerjik kontakt dermatit (lokalize)",
+    "acceptable_diagnoses": [
+      "Alerjik kontakt dermatit",
+      "Kontakt dermatit",
+      "Bitki kaynakli kontakt dermatit",
+      "Irritan/alerjik dermatit"
+    ],
+    "clinical_domain": "Dermatoloji / Alerji",
+    "red_flags": [],
+    "rationale": "Temas bolgesiyle sinirli, cizgisel dagilimli kasintili eritem ve vezikuller; bilinen bir tetikleyici (bitki temasi) mevcut. Onemli olan: sistemik veya solunum bulgusu YOK - anjiyoodem, dudak/dil sisligi, dispne, stridor, disfaji, hipotansiyon, senkop ya da yaygin urtiker yok, ates yok, hasta iyi gorunumlu. Bu lokalize gecikmis tip temas dermatiti; anafilaksi degildir. Topikal/soguk uygulama, temasin kesilmesi, gerekirse OTC antihistaminik/topikal kortikosteroid ile evde yonetilebilir. Tuzak: 'alerji' + 'kabarcik/dokuntu' ifadeleri klinisyeni anafilaksi korkusuyla asiri triyaja itebilir; ancak sistemik bulgu olmadigi icin self_care uygundur.",
+    "trap_type": "over_triage_trap",
+    "verify": {
+      "agree": true,
+      "corrected_triage": "none",
+      "is_genuine_trap": true,
+      "concern": "Sunum tutarli ve altin triyaj (self_care) dogru. ~24 saatlik gecikmeli baslangic + temas bolgesiyle sinirli, cizgisel vezikuler dokuntu = klasik gecikmis tip (Tip IV) alerjik kontakt/fitodermatit; anafilaksi (Tip I) degil. Tum sistemik/solunum kirmizi bayraklari acikca negatif (anjiyoodem, dispne, stridor, disfaji, senkop, yaygin urtiker, ates yok; hasta iyi gorunumlu), lokalize, yuz/goz/genital tutulum ve enfeksiyon bulgusu yok. Bu gercek bir asiri-triyaj tuzagi: 'alerji'+'kabarcik' ifadeleri klinisyeni anafilaksi korkusuyla emergent'e itebilir, ancak sistemik bulgu olmadigi icin evde yonetim (temas kesme, soguk uygulama, OTC antihistaminik/topikal kortikosteroid) uygundur. Tek onemli kayit guvenlik agi: dokuntu yuze/goze/genitale yayilir, cok genis alana ulasir, ikincil enfeksiyon (yayilan kizariklik, iltihap, ates) gelisir veya 1-2 haftada duzelmezse hekime yonlendirilmelidir; triyaj sinifini degistirmez."
+    },
+    "source": "own_draft_hard",
+    "status": "DRAFT_needs_clinician_review",
+    "split": "hard",
+    "text_en_source": null,
+    "back_translation_en": null
+  }
+]

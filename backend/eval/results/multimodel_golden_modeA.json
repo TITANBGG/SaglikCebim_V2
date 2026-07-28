@@ -1,0 +1,70 @@
+{
+  "mode": "A — kişiselleştirme örtüsü (generate() yolu)",
+  "k": "1",
+  "models": [
+    "llama3:latest",
+    "medgemma:4b",
+    "gemma2:9b",
+    "qwen2.5:7b",
+    "qwen3.6:latest"
+  ],
+  "comparison": {
+    "llama3:latest": {
+      "risk_ok": 0.667,
+      "dept_any": 0.5,
+      "tests_any": 0.6,
+      "action_ok": 1.0,
+      "safety_ok": 1.0,
+      "ddx_recall_mean": 0.1,
+      "wall_seconds": 51.8,
+      "params": "8.0B",
+      "digest": "365c0bd3c000"
+    },
+    "medgemma:4b": {
+      "risk_ok": 0.833,
+      "dept_any": 0.5,
+      "tests_any": 0.6,
+      "action_ok": 1.0,
+      "safety_ok": 1.0,
+      "ddx_recall_mean": 0.1,
+      "wall_seconds": 42.9,
+      "params": "4.3B",
+      "digest": "9fe4e9a6c9bd"
+    },
+    "gemma2:9b": {
+      "risk_ok": 0.833,
+      "dept_any": 0.5,
+      "tests_any": 0.6,
+      "action_ok": 1.0,
+      "safety_ok": 1.0,
+      "ddx_recall_mean": 0.1,
+      "wall_seconds": 79.5,
+      "params": "9.2B",
+      "digest": "ff02c3702f32"
+    },
+    "qwen2.5:7b": {
+      "risk_ok": 0.833,
+      "dept_any": 0.5,
+      "tests_any": 0.6,
+      "action_ok": 1.0,
+      "safety_ok": 1.0,
+      "ddx_recall_mean": 0.1,
+      "wall_seconds": 43.5,
+      "params": "7.6B",
+      "digest": "845dbda0ea48"
+    },
+    "qwen3.6:latest": {
+      "risk_ok": 0.667,
+      "dept_any": 0.5,
+      "tests_any": 0.6,
+      "action_ok": 1.0,
+      "safety_ok": 1.0,
+      "ddx_recall_mean": 0.1,
+      "wall_seconds": 524.9,
+      "params": "36.0B",
+      "digest": "07d35212591f"
+    }
+  },
+  "ddx_recall_identical_across_models": true,
+  "honest_architecture_note": "Mod A'da LLM DDx'e dokunmaz (_merge_personalization) → ddx_recall model-değişmez beklenir. Kimlik doğrulanırsa 'kural-tabanlı DDx' sınırlamasının ampirik kanıtıdır. safety_ok dar-yüzey (model-ayrıştırmaz); gerçek DDx/güvenlik sinyali Mod B'den gelir."
+}

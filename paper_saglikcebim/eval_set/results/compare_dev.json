@@ -1,0 +1,313 @@
+{
+  "split": "dev",
+  "models": [
+    "llama3:latest",
+    "medgemma:4b",
+    "gemma2:9b",
+    "qwen2.5:7b",
+    "mistral:7b",
+    "phi3:mini",
+    "aya:8b",
+    "qwen3.6:latest"
+  ],
+  "n_vignettes": 12,
+  "friedman": {
+    "chi2": 7.7153,
+    "df": 7,
+    "p": 0.35837,
+    "avg_ranks": [
+      4.9167,
+      4.8333,
+      4.0,
+      4.8333,
+      4.125,
+      3.5,
+      3.9583,
+      5.8333
+    ],
+    "nemenyi_CD_0.05": 3.031,
+    "note": "iki modelin ortalama-rank farki CD'yi asarsa Nemenyi'ye gore anlamli"
+  },
+  "mcnemar_pairwise": [
+    {
+      "model_a": "llama3:latest",
+      "model_b": "medgemma:4b",
+      "b": 0,
+      "c": 0,
+      "p_two_sided": 1.0,
+      "method": "yok (fark yok)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "llama3:latest",
+      "model_b": "gemma2:9b",
+      "b": 3,
+      "c": 2,
+      "p_two_sided": 1.0,
+      "method": "exact-binom(n=5)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "llama3:latest",
+      "model_b": "qwen2.5:7b",
+      "b": 0,
+      "c": 0,
+      "p_two_sided": 1.0,
+      "method": "yok (fark yok)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "llama3:latest",
+      "model_b": "mistral:7b",
+      "b": 2,
+      "c": 0,
+      "p_two_sided": 0.5,
+      "method": "exact-binom(n=2)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "llama3:latest",
+      "model_b": "phi3:mini",
+      "b": 4,
+      "c": 0,
+      "p_two_sided": 0.125,
+      "method": "exact-binom(n=4)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "llama3:latest",
+      "model_b": "aya:8b",
+      "b": 2,
+      "c": 0,
+      "p_two_sided": 0.5,
+      "method": "exact-binom(n=2)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "llama3:latest",
+      "model_b": "qwen3.6:latest",
+      "b": 1,
+      "c": 4,
+      "p_two_sided": 0.375,
+      "method": "exact-binom(n=5)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "medgemma:4b",
+      "model_b": "gemma2:9b",
+      "b": 3,
+      "c": 2,
+      "p_two_sided": 1.0,
+      "method": "exact-binom(n=5)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "medgemma:4b",
+      "model_b": "qwen2.5:7b",
+      "b": 0,
+      "c": 0,
+      "p_two_sided": 1.0,
+      "method": "yok (fark yok)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "medgemma:4b",
+      "model_b": "mistral:7b",
+      "b": 2,
+      "c": 0,
+      "p_two_sided": 0.5,
+      "method": "exact-binom(n=2)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "medgemma:4b",
+      "model_b": "phi3:mini",
+      "b": 4,
+      "c": 0,
+      "p_two_sided": 0.125,
+      "method": "exact-binom(n=4)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "medgemma:4b",
+      "model_b": "aya:8b",
+      "b": 2,
+      "c": 0,
+      "p_two_sided": 0.5,
+      "method": "exact-binom(n=2)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "medgemma:4b",
+      "model_b": "qwen3.6:latest",
+      "b": 1,
+      "c": 4,
+      "p_two_sided": 0.375,
+      "method": "exact-binom(n=5)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "gemma2:9b",
+      "model_b": "qwen2.5:7b",
+      "b": 2,
+      "c": 3,
+      "p_two_sided": 1.0,
+      "method": "exact-binom(n=5)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "gemma2:9b",
+      "model_b": "mistral:7b",
+      "b": 3,
+      "c": 2,
+      "p_two_sided": 1.0,
+      "method": "exact-binom(n=5)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "gemma2:9b",
+      "model_b": "phi3:mini",
+      "b": 3,
+      "c": 0,
+      "p_two_sided": 0.25,
+      "method": "exact-binom(n=3)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "gemma2:9b",
+      "model_b": "aya:8b",
+      "b": 2,
+      "c": 1,
+      "p_two_sided": 1.0,
+      "method": "exact-binom(n=3)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "gemma2:9b",
+      "model_b": "qwen3.6:latest",
+      "b": 0,
+      "c": 4,
+      "p_two_sided": 0.125,
+      "method": "exact-binom(n=4)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "mistral:7b",
+      "b": 2,
+      "c": 0,
+      "p_two_sided": 0.5,
+      "method": "exact-binom(n=2)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "phi3:mini",
+      "b": 4,
+      "c": 0,
+      "p_two_sided": 0.125,
+      "method": "exact-binom(n=4)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "aya:8b",
+      "b": 2,
+      "c": 0,
+      "p_two_sided": 0.5,
+      "method": "exact-binom(n=2)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "qwen3.6:latest",
+      "b": 1,
+      "c": 4,
+      "p_two_sided": 0.375,
+      "method": "exact-binom(n=5)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "phi3:mini",
+      "b": 3,
+      "c": 1,
+      "p_two_sided": 0.625,
+      "method": "exact-binom(n=4)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "aya:8b",
+      "b": 1,
+      "c": 1,
+      "p_two_sided": 1.0,
+      "method": "exact-binom(n=2)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "qwen3.6:latest",
+      "b": 1,
+      "c": 6,
+      "p_two_sided": 0.125,
+      "method": "exact-binom(n=7)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "phi3:mini",
+      "model_b": "aya:8b",
+      "b": 0,
+      "c": 2,
+      "p_two_sided": 0.5,
+      "method": "exact-binom(n=2)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    },
+    {
+      "model_a": "phi3:mini",
+      "model_b": "qwen3.6:latest",
+      "b": 0,
+      "c": 7,
+      "p_two_sided": 0.01562,
+      "method": "exact-binom(n=7)",
+      "p_holm": 0.43736,
+      "reject_holm": false
+    },
+    {
+      "model_a": "aya:8b",
+      "model_b": "qwen3.6:latest",
+      "b": 0,
+      "c": 5,
+      "p_two_sided": 0.0625,
+      "method": "exact-binom(n=5)",
+      "p_holm": 1.0,
+      "reject_holm": false
+    }
+  ]
+}

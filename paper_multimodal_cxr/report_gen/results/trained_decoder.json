@@ -1,0 +1,43 @@
+{
+  "model": "DenseNet121(frozen)->Transformer decoder (3L,d256)",
+  "params_M": 4.27,
+  "vocab": 1630,
+  "test_metrics": {
+    "BLEU-1": 0.312,
+    "BLEU-2": 0.1643,
+    "BLEU-3": 0.0987,
+    "BLEU-4": 0.0634,
+    "_sacrebleu_signature": "nrefs:1|case:mixed|eff:yes|tok:13a|smooth:exp|version:2.6.0",
+    "METEOR": 0.2371,
+    "ROUGE-1": 0.367,
+    "ROUGE-2": 0.1454,
+    "ROUGE-L": 0.2777,
+    "_n": 493
+  },
+  "samples": [
+    {
+      "ref": "The cardiomediastinal silhouette and pulmonary vasculature are within normal limits. There is no pneumothorax or pleural effusion. There are no focal areas of consolidation. There are small calcified granulomata in the right lateral lung. No acute cardiopulmonary abnormality.",
+      "pred": "heart size and mediastinal contour are normal. pulmonary vascularity is normal. there is a xxxx are residuals of old granulomatous infection. lungs are clear. no pleural effusions or pneumothoraces. no acute cardiopulmonary process. ."
+    },
+    {
+      "ref": "The heart is normal in size. The mediastinum is within normal limits. There is retrocardiac density which XXXX corresponds to patient's known hiatal hernia. The lungs are hypoinflated. No focal consolidation is seen. No acute disease. Retrocardiac density XXXX corresponding to known hiatal hernia.",
+      "pred": "the heart size is at the upper limits of normal. there is no pleural effusion or pneumothorax. there are calcified right hilar lymph xxxx. the mediastinum is mild basilar subsegmental atelectasis. there are minimal calcified granuloma within the lateral projection otherwise the right lower lobe. the"
+    },
+    {
+      "ref": "Low lung volumes. Cardiomediastinal silhouette is within normal limits of size and appearance. Pulmonary vascularity is within normal limits. Lungs are clear airspace disease. Negative for pneumothorax or pleural effusion. XXXX XXXX are grossly intact. 1. No acute cardiopulmonary abnormality.",
+      "pred": "the heart and lungs have xxxx xxxx in the interval. both lungs are clear and expanded. heart and mediastinum normal. no active disease."
+    },
+    {
+      "ref": "There is a left-sided PICC with tip at the caval atrial junction. The cardiomediastinal contours are within normal limits. Pulmonary vasculature is unremarkable. There is no focal airspace opacity. No pleural effusion or pneumothorax is seen. Stable short segment catheter tubing overlying the left X",
+      "pred": "heart size normal. no pneumothorax, pleural effusion, or focal airspace disease. bony structures intact. no acute cardiopulmonary abnormality."
+    },
+    {
+      "ref": "The lungs are clear. There is no focal consolidation, pleural effusion, or pneumothorax. The Heart and mediastinum are normal size and shape. XXXX and soft tissues are unremarkable. Probable nerve stimulator noted. No Acute cardiopulmonary disease.",
+      "pred": "heart size within normal limits. no focal airspace disease. no pneumothorax or pleural effusion. no acute cardiopulmonary findings."
+    },
+    {
+      "ref": "The XXXX examination consists of frontal and lateral radiographs of the chest. The cardiomediastinal contours, lungs, pleura, osseous structures and visualized upper abdomen are normal. Unremarkable radiographs of the chest.",
+      "pred": "the cardiomediastinal silhouette and pulmonary vasculature are within normal limits in size. the lungs are clear of focal airspace disease, pneumothorax, or pleural effusion. there are no acute bony findings. no acute cardiopulmonary findings. ."
+    }
+  ]
+}

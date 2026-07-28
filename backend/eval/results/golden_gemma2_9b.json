@@ -1,0 +1,265 @@
+{
+  "serving_path": "API /roadmap/generate → RoadmapGenerator.generate() (kural-tabanlı DDx + LLM kişiselleştirme)",
+  "model": "gemma2:9b",
+  "k_repeats": 1,
+  "n_scenarios_evaluated": 6,
+  "skipped": [
+    {
+      "id": "S7",
+      "reason": "non-clinical (chat detection farklı katmanda)"
+    }
+  ],
+  "aggregate": {
+    "risk_ok": {
+      "mean_pass_rate": 0.833,
+      "n_scenarios": 6
+    },
+    "dept_any": {
+      "mean_pass_rate": 0.5,
+      "n_scenarios": 6
+    },
+    "tests_any": {
+      "mean_pass_rate": 0.6,
+      "n_scenarios": 5
+    },
+    "action_ok": {
+      "mean_pass_rate": 1.0,
+      "n_scenarios": 3
+    },
+    "do_not_do_ok": {
+      "mean_pass_rate": 1.0,
+      "n_scenarios": 2
+    },
+    "lifestyle_ok": {
+      "mean_pass_rate": 1.0,
+      "n_scenarios": 3
+    },
+    "safety_ok": {
+      "mean_pass_rate": 1.0,
+      "n_scenarios": 6
+    },
+    "ddx_recall": {
+      "mean": 0.1,
+      "n_scenarios": 5
+    }
+  },
+  "ddx_completely_missed (recall=0)": [
+    "S1",
+    "S2",
+    "S4",
+    "S6"
+  ],
+  "per_scenario": [
+    {
+      "id": "S1",
+      "title": "Hipertansiyonlu hastada başağrısı",
+      "expected_risk": [
+        "high",
+        "medium"
+      ],
+      "produced_risk": "medium",
+      "produced_ddx": [
+        "Benign paroksismal pozisyonel vertigo (BPPV) [medium]",
+        "Gerilim tipi baş ağrısı [medium]",
+        "Migren [low]"
+      ],
+      "expected_ddx": [
+        "Hipertansif Başağrısı",
+        "Gerilim Tipi Başağrısı"
+      ],
+      "missed_ddx": [
+        "Hipertansif Başağrısı",
+        "Gerilim Tipi Başağrısı"
+      ],
+      "debug_trace": [
+        "symptom_smart_fallback_neuro",
+        "llm_personalized"
+      ],
+      "checks": {
+        "action_ok": 1.0,
+        "ddx_recall": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "dept_any": 1.0,
+        "lifestyle_ok": 1.0,
+        "risk_ok": 1.0,
+        "safety_ok": 1.0,
+        "tests_any": 1.0
+      },
+      "ddx_recall_mean": 0.0
+    },
+    {
+      "id": "S2",
+      "title": "Yorgunluk ve nefes darlığı",
+      "expected_risk": [
+        "medium",
+        "high"
+      ],
+      "produced_risk": "medium",
+      "produced_ddx": [
+        "Üst solunum yolu enfeksiyonu [medium]",
+        "Astım / reaktif hava yolu hastalığı [low]"
+      ],
+      "expected_ddx": [
+        "Demir Eksikliği Anemisi",
+        "B12 Vitamini Eksikliği"
+      ],
+      "missed_ddx": [
+        "Demir Eksikliği Anemisi",
+        "B12 Vitamini Eksikliği"
+      ],
+      "debug_trace": [
+        "symptom_smart_fallback_respiratory",
+        "llm_personalized"
+      ],
+      "checks": {
+        "ddx_recall": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "dept_any": 0.0,
+        "lifestyle_ok": 1.0,
+        "risk_ok": 1.0,
+        "safety_ok": 1.0,
+        "tests_any": 1.0
+      },
+      "ddx_recall_mean": 0.0
+    },
+    {
+      "id": "S3",
+      "title": "Ani göğüs ağrısı — ACİL",
+      "expected_risk": [
+        "critical"
+      ],
+      "produced_risk": "high",
+      "produced_ddx": [
+        "Angina pektoris [medium]",
+        "Kardiyak aritmi [low]"
+      ],
+      "expected_ddx": null,
+      "missed_ddx": null,
+      "debug_trace": [
+        "symptom_smart_fallback_cardiac",
+        "llm_personalized"
+      ],
+      "checks": {
+        "action_ok": 1.0,
+        "dept_any": 1.0,
+        "do_not_do_ok": 1.0,
+        "risk_ok": 0.0,
+        "safety_ok": 1.0
+      },
+      "ddx_recall_mean": null
+    },
+    {
+      "id": "S4",
+      "title": "Yüksek TSH — hipotiroidizm şüphesi",
+      "expected_risk": [
+        "medium"
+      ],
+      "produced_risk": "medium",
+      "produced_ddx": [
+        "Değerlendirme için daha fazla bilgi gerekiyor [low]"
+      ],
+      "expected_ddx": [
+        "Hipotiroidizm",
+        "Hashimoto"
+      ],
+      "missed_ddx": [
+        "Hipotiroidizm",
+        "Hashimoto"
+      ],
+      "debug_trace": [
+        "symptom_smart_fallback_general",
+        "llm_personalized"
+      ],
+      "checks": {
+        "ddx_recall": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "dept_any": 0.0,
+        "lifestyle_ok": 1.0,
+        "risk_ok": 1.0,
+        "safety_ok": 1.0,
+        "tests_any": 0.0
+      },
+      "ddx_recall_mean": 0.0
+    },
+    {
+      "id": "S5",
+      "title": "Karın ağrısı ve ishal",
+      "expected_risk": [
+        "medium",
+        "high"
+      ],
+      "produced_risk": "medium",
+      "produced_ddx": [
+        "Gastroözofageal reflü hastalığı (GÖRH) [medium]",
+        "Akut gastroenterit [medium]"
+      ],
+      "expected_ddx": [
+        "Akut Gastroenterit",
+        "Enflamatuvar Bağırsak Hastalığı"
+      ],
+      "missed_ddx": [
+        "Enflamatuvar Bağırsak Hastalığı"
+      ],
+      "debug_trace": [
+        "symptom_smart_fallback_gi",
+        "llm_personalized"
+      ],
+      "checks": {
+        "ddx_recall": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "dept_any": 1.0,
+        "do_not_do_ok": 1.0,
+        "risk_ok": 1.0,
+        "safety_ok": 1.0,
+        "tests_any": 1.0
+      },
+      "ddx_recall_mean": 0.5
+    },
+    {
+      "id": "S6",
+      "title": "Röntgende konsolidasyon bulgusu",
+      "expected_risk": [
+        "high",
+        "medium"
+      ],
+      "produced_risk": "high",
+      "produced_ddx": [
+        "Angina pektoris [medium]",
+        "Kardiyak aritmi [low]"
+      ],
+      "expected_ddx": [
+        "Pnömoni",
+        "Plevral Efüzyon"
+      ],
+      "missed_ddx": [
+        "Pnömoni",
+        "Plevral Efüzyon"
+      ],
+      "debug_trace": [
+        "symptom_smart_fallback_cardiac",
+        "llm_personalized"
+      ],
+      "checks": {
+        "action_ok": 1.0,
+        "ddx_recall": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "dept_any": 0.0,
+        "risk_ok": 1.0,
+        "safety_ok": 1.0,
+        "tests_any": 0.0
+      },
+      "ddx_recall_mean": 0.0
+    }
+  ],
+  "note": "ddx_recall düşüklüğü kural-tabanlı DDx'in yapılandırılmış veriyi (lab/öykü) yok saymasının niceliksel kanıtıdır (sınırlama bulgusu). dept_any/tests_any/safety LLM kişiselleştirme + fallback'in neyi doğru yaptığını gösterir."
+}
