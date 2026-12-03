@@ -30,7 +30,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 78 and I have diabetes. Since this morning I have had no chest pain, but there is a fullness in the pit of my stomach and slight nausea, like indigestion. Mostly a weakness is coming over me; when I get up from where I am sitting I break into a cold sweat. I also feel a bit short of breath, but there is no tightness in my chest. I was not like this two days ago; it came on suddenly today. I have hardly eaten, so I thought maybe that was why, but it has not passed. There is no pain in my arm or jaw. Just this tiredness and nausea. I cannot decide whether to see a doctor or just take something."
   },
   {
     "id": "HARD-TR-002",
@@ -63,7 +64,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 62. An hour and a half ago I suddenly became dizzy, as if the room were spinning, and when I stand up the world tilts to one side. I have vomited twice and still feel sick. When I walk I veer to one side as if drunk; I had to hold on to the wall. My arms and legs are strong, there is no paralysis or anything. My speech seems normal too. It is just that this dizziness will not go away, and it continues even when I close my eyes. I have had dizziness before, but never so bad that I lost my balance. I take blood pressure medication. I thought it might be my inner ear; would it pass if I lay down for a while?"
   },
   {
     "id": "HARD-TR-003",
@@ -96,7 +98,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 34 and I ate out at lunch. About ten to fifteen minutes later I suddenly got cramp-like stomach pain, had diarrhoea several times in a row and vomited once. Now I feel dizzy, my vision is going dark, and when I stood up I felt so unwell that I almost fainted and had to sit down. My heart is beating very fast. I have no rash or itching on my body, and my breathing seems clear. Just this stomach cramp, diarrhoea and weakness; I think my blood pressure dropped because people say I have gone pale. Could this be food poisoning? I was thinking that if I rested at home for a while it would pass."
   },
   {
     "id": "HARD-TR-004",
@@ -129,7 +132,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "This morning, while washing dishes in the kitchen, I suddenly got a terrible headache, as if something had struck the back of my neck. I had never had pain like this in my life; it reached its worst within a few seconds and my brain was practically throbbing. I felt slightly nauseous but did not vomit. I took a painkiller I had at home and now it seems a little better, but the back of my neck is still stiff and it is uncomfortable when I bend forward. I thought it might be a migraine; light also hurts my eyes a bit. I am normally healthy and have never had high blood pressure. I can manage now while sitting, so I was not really sure whether to come in."
   },
   {
     "id": "HARD-TR-005",
@@ -163,7 +167,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "My 16-year-old son has been drinking water constantly for a few days; he gets up even at night to go to the toilet and has wet his bed a few times. Today he did not go to school because of a stomach ache, and he is slightly nauseous. He is very weak, wants to sleep all the time and seems to drift off while talking. Over the last two or three weeks he has visibly lost weight and has had no appetite. He is breathing strangely, fast and deep, but has no fever; his breath also seems to have a slight odour. We thought something had upset his stomach, some virus, since he has stomach pain and nausea. He has not vomited, though."
   },
   {
     "id": "HARD-TR-006",
@@ -196,7 +201,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "For about two days I have had a vague pain in my lower abdomen, mostly on the left; it comes and goes and is not very severe really. Today I had a very small amount of dark bleeding, like spotting, nothing like my normal period. My period was already a bit late, but my periods are always irregular so I did not dwell on it. Now and then a pain shoots towards my right shoulder; I don't understand why, it is very strange. When I stand up I feel slightly dizzy and I have sweated a little. I have no fever, so I thought it was nothing serious and hesitated to come in. I don't know if I could be pregnant; I have not done a test."
   },
   {
     "id": "HARD-TR-007",
@@ -227,7 +233,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "When I woke up this morning I had a dull pain in my forehead and I feel a bit nauseous. At first I thought it was lack of sleep, but my wife also says she has the same headache and feels weak, and even my son is cranky, says his head hurts and has gone back to bed. The weather has turned cold, and at night we keep the stove on low while we sleep. We also keep the windows closed so we don't get cold. We thought it must be something flu-like that we all caught at once. I feel a bit dizzy and my vision goes dark when I stand up. Would a painkiller help, or should we go somewhere? I don't know."
   },
   {
     "id": "HARD-TR-008",
@@ -261,7 +268,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "My mother is 82 and for a few days she has not quite been herself. Her fever is not very high, around 37.8 °C when I measure it, so we did not take it seriously. But she keeps dozing off, sometimes gives unrelated answers when we talk, and mixed up her grandchild's name. She is not normally like this; she speaks quite clearly. She has no appetite, barely drinks even water, and just lies there feeling weak. We thought it was old age, maybe the start of a little dementia. Her urine also seems to have become darker. Should we make a doctor's appointment, or will it pass if she rests?"
   },
   {
     "id": "HARD-TR-009",
@@ -293,7 +301,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 17. Today, while studying, I suddenly got severe pain in my lower abdomen, around my groin. At first I thought something had upset my stomach; I also felt a little sick and even vomited once. The pain shoots downwards from that side. I was too embarrassed to say it properly, but one side is more swollen than the other and it hurts a lot when touched. It is also uncomfortable when I walk. I thought maybe I had lifted something heavy, or it was a groin strain or something. Would it pass if I took a painkiller and lay down, or should I go somewhere?"
   },
   {
     "id": "HARD-TR-010",
@@ -325,7 +334,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 45. A little while ago, while sitting at home, a very severe pain suddenly started in the middle of my chest. It felt as if something inside me were tearing, and it immediately shot to my back, between my shoulder blades. The first minutes were very bad; it has settled a little now but I am still uncomfortable. I have never had anything like this before; my blood pressure used to be high but I did not take medication regularly. One arm felt a little colder than the other, I am not sure. I also feel nauseous and I sweated. I was afraid it was a heart attack, but it seemed strange that the pain went to my back; since it eased a little with rest, I am thinking of waiting at home."
   },
   {
     "id": "HARD-TR-011",
@@ -357,7 +367,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 38. Last week I took an 11-hour flight abroad, with a long bus ride in between. For a few days my left calf has been more swollen than the right; it feels tight and slightly painful to touch, and a little warm. It pulls when I walk. Today I get short of breath more quickly than before when climbing stairs, and now and then I feel a slight tightness in my chest, but it passes with rest. No fever, no cough. I thought maybe I strained my leg on the long journey and it is a muscle strain. The breathlessness is probably from tiredness. Since the pain is not very severe, would it pass if I rested at home, drank some water and kept my leg raised?"
   },
   {
     "id": "HARD-TR-012",
@@ -386,7 +397,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 28. For two days I have had pain on the left side of my chest. It becomes sharp, like a stabbing, especially when I take a deep breath and when I sit up in bed, and then eases when I stay still. The day before, I lifted weights at the gym for the first time. When I press on that spot with my hand I can feel exactly the same pain; there is a slightly tender point under my finger. I do not smoke, I have no illness such as high blood pressure or diabetes, and there is no early heart disease in my family. No sweating, no nausea, nothing radiating to my arm or jaw; just this stabbing. Still, because it is the left side of my chest, I got worried it might be something bad with my heart."
   },
   {
     "id": "HARD-TR-013",
@@ -417,7 +429,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 32. About an hour ago, while waiting in a queue at the supermarket, my heart suddenly started pounding so fast it felt like it would leap out of my chest, I felt I could not get enough air, my hands and the area around my lips tingled, I felt dizzy and was suddenly gripped by a fear that I was going to die. I sweated a lot and felt the need to escape outside. Attacks like this have been happening at intervals over the last few months; they usually settle on their own within 15–20 minutes. Last month I went to the emergency department with the same complaint; my ECG, blood tests and chest CT were clear, and they checked my thyroid too, which was normal. Now the palpitations have eased quite a bit and my breathing is easier, but I am still shaking inside. There is no pressure in my chest, no pain radiating to my arm or jaw, and no swelling in my legs."
   },
   {
     "id": "HARD-TR-014",
@@ -446,7 +459,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 25. About half an hour ago, flickering, bright zigzag lines appeared at the edge of my right visual field; they grew for a few minutes and then disappeared. Right after that I had a brief tingling in the fingers of my right hand and on my lip, which also passed. Now my vision is completely normal, but a one-sided throbbing headache has started; light and sound bother me and I feel slightly nauseous. I have had this same picture a few times before, always in the same order: first lights in the eye, then brief tingling, then headache, and each time it resolved completely. Right now my speech is normal, my face does not droop when I smile, I can move my arms and legs freely and there is no weakness. It usually happens around my periods."
   },
   {
     "id": "HARD-TR-015",
@@ -473,7 +487,8 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 26, normally healthy, and take no regular medication. Two days ago my throat started to itch slightly, then my nose began to run and become blocked. Since last evening I have had fevers; I measured 38.5 °C a little while ago. I have a headache, my muscles ache slightly as if stiff, I sneeze and cough now and then, with little phlegm. When the fever rises I feel cold and shiver, but when I take paracetamol I feel better for a few hours; when the fever drops I get up and walk around the house, I can drink water and my urine is normal. I have no difficulty breathing, no chest pain or wheezing, no neck stiffness or sensitivity to light, and no rash. I just feel run-down and the runny nose is very bothersome. I don't know whether I should go to work or stay at home."
   },
   {
     "id": "HARD-TR-016",
@@ -500,6 +515,7 @@
     "status": "DRAFT_needs_clinician_review",
     "split": "hard",
     "text_en_source": null,
-    "back_translation_en": null
+    "back_translation_en": null,
+    "text_en_translation": "I am 34 and have no health problems. Two days ago I pulled weeds in the garden by hand without wearing gloves. The next morning redness and small blister-like bumps appeared on the backs of both hands and the inner forearms. It is very itchy, especially at night, and gets worse the more I scratch. The rash is only where the plants touched, in streaks; it has not spread to my face, body or anywhere else. No fever, I do not feel unwell. There is no swelling of my lips or tongue, my breathing is perfectly easy, I have no trouble swallowing, my voice is normal, and I have no nausea or dizziness. Only the itching and redness bother me; I would like to know what I can do for the itching."
   }
 ]
