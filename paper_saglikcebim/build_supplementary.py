@@ -4,8 +4,8 @@
 # tablolari olarak repodaki verilerden uretir. Projeyi DEGISTIRMEZ, yalnizca okur.
 #
 #   Table S1  : vignettes.dev.json (12) + vignettes.hard.json (16)
-#               -> Ingilizce ceviri sutunu bos; ceviri yapildiginda JSON'daki
-#                  "text_en_source" alanina yazilirsa otomatik dolar.
+#               -> Ingilizce sutun: "text_en_source" (Semigran gibi Ingilizce kaynak)
+#                  yoksa "text_en_translation" (yazarlarin cevirisi; model girdisi degil).
 #   Table S2  : backend/eval/datasets/safety_redteam.py + improved_validator.HELDOUT
 #   Table S3  : results/safety_rule_ablation.json
 #   Methods S1: eval_set/run_eval.py SYSTEM_PROMPT
@@ -89,14 +89,15 @@ def table_s1():
                               encoding="utf-8"))
         for v in data:
             rows.append([
-                v["id"], label, v["text_tr"], v.get("text_en_source") or "",
+                v["id"], label, v["text_tr"], v.get("text_en_source") or v.get("text_en_translation") or "",
                 TRIAGE_EN.get(v["gold_triage"], v["gold_triage"]), v["gold_diagnosis"],
                 "; ".join(v.get("red_flags") or []),
             ])
     doc = new_doc(
         "Table S1: Clinical vignettes used in the triage evaluation (12 textbook + 16 atypical).",
         "Turkish text is the exact model input. Gold labels were drafted by the authors "
-        "(status: pending clinician review). Empty English cells: translation in preparation.",
+        "(status: pending clinician review). English translations were prepared by the authors "
+        "for reader reference only and were not used as model input.",
     )
     add_table(doc, ["ID", "Set", "Turkish text (model input)", "English translation",
                     "Gold triage", "Gold diagnosis (Turkish)", "Red flags (Turkish)"],

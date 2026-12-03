@@ -152,6 +152,9 @@ def _normalize_status(status_value: Any) -> str:
         return "high"
     if value in {"low", "l", "below", "decreased"}:
         return "low"
+    if value in {"indeterminate", "belirsiz"}:
+        # Yaşa/cinsiyete göre değişen referans; "normal" göstermek yanlış güven verir.
+        return "indeterminate"
     return "normal"
 
 
@@ -221,7 +224,7 @@ def _build_recommendations(results: list[Any]) -> dict[str, Any]:
     recommendations: dict[str, Any] = {}
     for result in results:
         status_value = _normalize_status(result.status)
-        if status_value == "normal":
+        if status_value not in ("high", "low"):
             continue
 
         test_key = result.test_name.lower()

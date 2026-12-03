@@ -41,7 +41,11 @@ class ChestXrayDataset(Dataset):
         df = pd.read_csv(csv_path)
         df.columns = df.columns.str.strip()
 
-        if image_list_path and os.path.exists(image_list_path):
+        if image_list_path:
+            # Liste verilip dosya yoksa TÜM görüntüleri kullanmak test setini eğitime
+            # sızdırır; sessizce devam etmek yerine hata ver.
+            if not os.path.exists(image_list_path):
+                raise FileNotFoundError(f"Görüntü listesi bulunamadı: {image_list_path}")
             with open(image_list_path, "r") as f:
                 valid_images = {line.strip() for line in f if line.strip()}
             df = df[df["Image Index"].isin(valid_images)].reset_index(drop=True)

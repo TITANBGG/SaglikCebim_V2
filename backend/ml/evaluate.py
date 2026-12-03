@@ -24,6 +24,7 @@ from torch.amp import autocast
 from torch.utils.data import DataLoader, Subset
 
 from augmentation import get_val_transforms
+from data_paths import resolve_data_paths
 from dataset import ChestXrayDataset
 from model_factory import build_model
 from patient_split import patient_group_split
@@ -103,6 +104,7 @@ def main():
     image_size = data_cfg.get("image_size", 224)
     transform = get_val_transforms(image_size, config)
 
+    data_cfg = resolve_data_paths(data_cfg)
     image_dir = data_cfg["data_dir"]
     image_subdir = os.path.join(image_dir, "images")
     if not os.path.isdir(image_subdir):

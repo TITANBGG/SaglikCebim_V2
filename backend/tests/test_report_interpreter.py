@@ -58,3 +58,31 @@ def test_report_interpreter_detects_iron_deficiency_pattern():
 
     assert interpretation["combinations"][0]["code"] == "iron_deficiency_pattern"
     assert any(item["test_name"] == "hemoglobin" for item in interpretation["recommendations"])
+
+
+def test_indeterminate_status_is_not_reported_as_normal():
+    results = [
+        {"test_name": "hemoglobin", "value": 13.0, "unit": "g/dL", "status": "indeterminate",
+         "reference_ranges": {"Erkek": [13.5, 17.5], "Kadin": [12.0, 15.5]}},
+        {"test_name": "glukoz", "value": 90, "unit": "mg/dL", "ref_min": 70, "ref_max": 100, "status": "normal"},
+    ]
+    interpretation = build_report_interpretation(results)
+
+    assert interpretation["indeterminate_count"] == 1
+    assert interpretation["normal_count"] == 1
+    assert interpretation["abnormal_count"] == 0
+    assert "tamamı referans aralığında" not in interpretation["summary"]
+    assert interpretation["indeterminate_findings"][0]["test_name"] == "hemoglobin"
+    assert any("yaşa veya cinsiyete" in step.lower() for step in interpretation["next_steps"])
+
+
+def test_indeterminate_is_mentioned_alongside_abnormal_results():
+    results = [
+        {"test_name": "hemoglobin", "value": 13.0, "unit": "g/dL", "status": "indeterminate"},
+        {"test_name": "glukoz", "value": 150, "unit": "mg/dL", "ref_min": 70, "ref_max": 100, "status": "high"},
+    ]
+    interpretation = build_report_interpretation(results)
+
+    assert interpretation["abnormal_count"] == 1
+    assert interpretation["indeterminate_count"] == 1
+    assert "belirlenemedi" in interpretation["summary"]

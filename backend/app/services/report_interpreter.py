@@ -12,6 +12,10 @@ def _status(value: Any) -> str:
         return "high"
     if normalized in {"low", "l", "below", "decreased", "dusuk", "düşük"}:
         return "low"
+    if normalized in {"indeterminate", "belirsiz", "b"}:
+        # Yaşa/cinsiyete göre değişen referans: profil bilgisi olmadan karar verilemez.
+        # Bunu "normal" saymak hastaya yanlış güven verir.
+        return "indeterminate"
     return "normal"
 
 
@@ -43,6 +47,7 @@ def _normalize_results(results: list[Any]) -> list[dict[str, Any]]:
                 "ref_min": _number(_field(result, "ref_min")),
                 "ref_max": _number(_field(result, "ref_max")),
                 "status": _status(_field(result, "status")),
+                "reference_ranges": _field(result, "reference_ranges"),
             }
         )
     return normalized
@@ -341,7 +346,8 @@ def _combo_patterns(index: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
 
 def build_report_interpretation(results: list[Any]) -> dict[str, Any]:
     normalized = _normalize_results(results)
-    abnormal = [result for result in normalized if result["status"] != "normal"]
+    abnormal = [result for result in normalized if result["status"] in ("high", "low")]
+    indeterminate = [result for result in normalized if result["status"] == "indeterminate"]
     index = {result["test_name"]: result for result in normalized}
     combinations = _combo_patterns(index)
     individual = [advice for result in abnormal if (advice := _individual_advice(result)) is not None]
@@ -353,9 +359,16 @@ def build_report_interpretation(results: list[Any]) -> dict[str, Any]:
     if not normalized:
         summary = "Bu raporda yorumlanabilecek laboratuvar sonucu bulunamadı."
         patient_report = "PDF içeriğinden test sonucu çıkarılamadı. Daha net bir PDF yüklemeyi veya sonucu manuel kontrol etmeyi deneyin."
-    elif not abnormal:
+    elif not abnormal and not indeterminate:
         summary = "Çıkarılan testlerin tamamı referans aralığında görünüyor."
         patient_report = "Genel tablo sakin görünüyor. Buna rağmen sonuçlar şikayetleriniz, yaşınız, ilaçlarınız ve önceki değerlerinizle birlikte değerlendirilmelidir."
+    elif not abnormal:
+        indeterminate_names = ", ".join(item["display_name"] for item in indeterminate[:5])
+        summary = (
+            f"Referans dışı değer bulunmadı; ancak {len(indeterminate)} testin referansı yaşa veya cinsiyete göre değiştiği için "
+            f"durumu belirlenemedi: {indeterminate_names}."
+        )
+        patient_report = "Bu testler sizin yaşınıza ve cinsiyetinize göre yorumlanmalıdır. Sonuçları hekiminizle birlikte değerlendirin."
     else:
         abnormal_names = ", ".join(item["display_name"] for item in abnormal[:5])
         summary = f"{len(normalized)} testten {len(abnormal)} tanesi referans dışı: {abnormal_names}."
@@ -363,6 +376,8 @@ def build_report_interpretation(results: list[Any]) -> dict[str, Any]:
             patient_report = f"Raporda tekil sapmaların yanında {len(combinations)} önemli kombinasyon paterni görüldü. Öncelik bu paternlerin klinik durumunuzla birlikte değerlendirilmesidir."
         else:
             patient_report = "Referans dışı değerler var; belirgin bir kombinasyon paterni yakalanmadı. Tek tek değerlerin şikayetler ve önceki sonuçlarla karşılaştırılması önerilir."
+        if indeterminate:
+            summary += f" Ayrıca {len(indeterminate)} testin durumu yaşa veya cinsiyete göre değişen referans nedeniyle belirlenemedi."
 
     priority = "routine"
     if attention_count > 0 or high_count + low_count >= 4:
@@ -379,14 +394,19 @@ def build_report_interpretation(results: list[Any]) -> dict[str, Any]:
         for step in advice["next_steps"]:
             if step not in next_steps:
                 next_steps.append(step)
+    if indeterminate:
+        step = "Yaşa veya cinsiyete göre değişen referans aralıkları için sonuçları hekiminizle değerlendirin."
+        if step not in next_steps:
+            next_steps.append(step)
     if not next_steps:
         next_steps = ["Sonuçları rutin kontrolünüzde hekiminizle paylaşın."]
 
     return {
         "generated_at": datetime.now(UTC).isoformat(),
         "total_tests": len(normalized),
-        "normal_count": len(normalized) - len(abnormal),
+        "normal_count": len(normalized) - len(abnormal) - len(indeterminate),
         "abnormal_count": len(abnormal),
+        "indeterminate_count": len(indeterminate),
         "high_count": high_count,
         "low_count": low_count,
         "priority": priority,
@@ -402,6 +422,18 @@ def build_report_interpretation(results: list[Any]) -> dict[str, Any]:
                 "text": f"{result['display_name']}: {_value_text(result)} ({'yüksek' if result['status'] == 'high' else 'düşük'})",
             }
             for result in abnormal
+        ],
+        "indeterminate_findings": [
+            {
+                "test_name": result["test_name"],
+                "title": result["display_name"],
+                "value": result["value"],
+                "unit": result["unit"],
+                "status": "indeterminate",
+                "reference_ranges": result["reference_ranges"],
+                "text": f"{result['display_name']}: {_value_text(result)} (referans yaşa/cinsiyete göre değişiyor; değerlendirilemedi)",
+            }
+            for result in indeterminate
         ],
         "combinations": combinations,
         "recommendations": individual,

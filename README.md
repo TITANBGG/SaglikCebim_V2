@@ -129,7 +129,7 @@ The chat pipeline is an orchestration of small, single-purpose components rather
 - **Labels.** The 14 NIH ChestX-ray14 findings: Atelectasis, Cardiomegaly, Effusion, Infiltration, Mass, Nodule, Pneumonia, Pneumothorax, Consolidation, Edema, Emphysema, Fibrosis, Pleural Thickening, and Hernia, with Turkish display names.
 - **Thresholds.** Per-class decision thresholds are loaded from a JSON file rather than a single fixed 0.5 cutoff.
 - **Explainability.** Grad-CAM heatmap overlays highlight the regions driving each prediction. (`ml/gradcam.py`)
-- **Training and evaluation.** The `ml/` directory contains the full pipeline: dataset preparation, augmentation, training (`train.py`, `train_v2.py`), export, and evaluation scripts including ECE calibration (`evaluate_ece.py`).
+- **Training and evaluation.** The `ml/` directory contains the full pipeline: dataset preparation, augmentation, training (`train.py`, with the backbone chosen in `configs/chestxray_config.yaml`; the older `train_v2.py` is deprecated), export, and evaluation scripts including ECE calibration (`evaluate_ece.py`).
 
 ## Evidence engines
 

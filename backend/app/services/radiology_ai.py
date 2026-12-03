@@ -11,10 +11,46 @@ import sys
 backend_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(backend_root))
 
-from ml.gradcam import GradCAM, create_heatmap_overlay
+import os
 
-MODEL_PATH = backend_root / "models" / "chestxray_v2_best.pt"
-THRESHOLDS_PATH = backend_root / "models" / "chestxray_v2_thresholds.json"
+from ml.gradcam import GradCAM, create_heatmap_overlay
+from ml.model_factory import build_model
+
+MODELS_DIR = backend_root / "models"
+# Öncelik: RADIOLOGY_MODEL_PATH ortam değişkeni, sonra train.py'nin ürettiği dosyalar,
+# en son eski v2 ağırlığı. Makalede raporlanan modeli sunmak için RADIOLOGY_MODEL_PATH ayarlayın.
+MODEL_CANDIDATES = [
+    MODELS_DIR / "chestxray_efficientnet_b4_best.pt",
+    MODELS_DIR / "chestxray_densenet121_best.pt",
+    MODELS_DIR / "chestxray_v2_best.pt",
+]
+LEGACY_THRESHOLDS_PATH = MODELS_DIR / "chestxray_v2_thresholds.json"
+
+
+def resolve_model_path() -> Path | None:
+    env_path = os.getenv("RADIOLOGY_MODEL_PATH")
+    if env_path:
+        return Path(env_path)
+    return next((p for p in MODEL_CANDIDATES if p.exists()), None)
+
+
+def resolve_thresholds_path(model_path: Path) -> Path | None:
+    """Doğrulama setinde seçilen Youden eşiklerini tercih et (evaluate.py çıktısı)."""
+    candidates = [
+        model_path.with_name(f"{model_path.stem}_youden_thresholds.json"),
+        model_path.with_name(f"{model_path.stem}_thresholds.json"),
+    ]
+    if model_path.name == "chestxray_v2_best.pt":
+        candidates.append(LEGACY_THRESHOLDS_PATH)
+    return next((p for p in candidates if p.exists()), None)
+
+
+def backbone_from_checkpoint(checkpoint: dict, model_path: Path) -> str:
+    model_cfg = (checkpoint.get("config") or {}).get("model") or {}
+    if model_cfg.get("backbone"):
+        return model_cfg["backbone"]
+    # Eski v2 ağırlıkları backbone bilgisi taşımıyor; EfficientNet-B4 ile eğitilmişti.
+    return "efficientnet_b4" if "v2" in model_path.stem else "densenet121"
 
 CLASSES = [
     "Atelectasis", "Cardiomegaly", "Effusion", "Infiltration",
@@ -46,22 +82,29 @@ class RadiologyAI:
         self.model = None
         self.thresholds = {c: 0.5 for c in CLASSES}
         self.gradcam = None
+        self.backbone = None
+        self.image_size = 224
+        self.model_path = None
         self.is_loaded = False
         
     def load(self):
         if self.is_loaded:
             return
             
-        if not MODEL_PATH.exists():
-            print(f"Warning: Model not found at {MODEL_PATH}")
+        model_path = resolve_model_path()
+        if model_path is None or not model_path.exists():
+            print(f"Warning: Model not found (denenen: {model_path or [str(p) for p in MODEL_CANDIDATES]})")
             return
-            
-        checkpoint = torch.load(MODEL_PATH, map_location=self.device, weights_only=False)
-        model = models.efficientnet_b4(weights=None)
-        in_features = model.classifier[1].in_features
-        model.classifier = nn.Sequential(
-            nn.Dropout(p=0.2),
-            nn.Linear(in_features, 14),
+
+        checkpoint = torch.load(model_path, map_location=self.device, weights_only=False)
+        config = checkpoint.get("config") or {}
+        self.backbone = backbone_from_checkpoint(checkpoint, model_path)
+        self.image_size = (config.get("data") or {}).get("image_size", 224)
+        model = build_model(
+            backbone=self.backbone,
+            num_classes=len(CLASSES),
+            pretrained=False,
+            dropout=((config.get("model") or {}).get("dropout", 0.2)),
         )
         model.load_state_dict(checkpoint["model_state_dict"])
         model = model.to(self.device)
@@ -70,21 +113,23 @@ class RadiologyAI:
         
         self.gradcam = GradCAM(self.model)
         
-        if THRESHOLDS_PATH.exists():
-            with open(THRESHOLDS_PATH, "r") as f:
+        thresholds_path = resolve_thresholds_path(model_path)
+        if thresholds_path is not None:
+            with open(thresholds_path, "r") as f:
                 self.thresholds = json.load(f)
+        self.model_path = model_path
                 
         self.is_loaded = True
 
     def analyze(self, image_path: str, save_heatmap_dir: str):
         self.load()
         if self.model is None:
-            raise Exception("Model yuklenemedi. Lutfen models/chestxray_v2_best.pt dosyasinin varligini kontrol edin.")
+            raise Exception("Model yuklenemedi. backend/models/ altinda egitilmis bir agirlik bulunamadi; RADIOLOGY_MODEL_PATH ile yol verebilirsiniz.")
             
         original_image = Image.open(image_path).convert("RGB")
         
         transform = transforms.Compose([
-            transforms.Resize((224, 224)),
+            transforms.Resize((self.image_size, self.image_size)),
             transforms.ToTensor(),
             transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
         ])

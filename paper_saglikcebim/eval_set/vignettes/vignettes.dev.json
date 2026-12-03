@@ -32,7 +32,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "I am 52. Half an hour ago, while watching TV, a heaviness and squeezing started in the middle of my chest, as if someone were sitting on it. The pain spreads to the inner side of my left arm and under my jaw. I broke into a cold sweat, I feel nauseous and I feel short of breath. It has not gone away with rest and seems to be getting worse. I have diabetes and I smoke. My father died of a heart problem at 50."
   },
   {
     "id": "OWN-TR-002",
@@ -67,7 +68,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "My mother is 68. A little while ago, while sitting at the breakfast table, the right side of her face suddenly drooped and the corner of her mouth fell. She is trying to speak but her words are jumbled and we cannot understand her. She cannot lift her right arm; the tea glass fell from her hand. Her leg is weak too; when she tried to stand she fell to that side. All of this happened at once, about 40 minutes ago. She takes medication for blood pressure and an irregular heartbeat."
   },
   {
     "id": "OWN-TR-004",
@@ -103,7 +105,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "I just started a new antibiotic, and about ten minutes after the first pill my lips and tongue began to swell. My throat feels full, as if it is closing, and my voice has gone hoarse. I wheeze when I breathe and my chest feels tight. Itching and raised red welts have covered my whole body. I feel dizzy and nauseous, I cannot stay on my feet, as if I am about to faint. My heart is racing and my hands are ice-cold with sweat."
   },
   {
     "id": "OWN-TR-005",
@@ -138,7 +141,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "Three days ago I took a long bus trip; afterwards my left calf became swollen and painful. Today I suddenly became breathless; when I try to take a deep breath I get a sharp, stabbing pain on the right side of my chest and I get even more breathless. My heart is pounding as if it will jump out of my chest, and a moment ago my vision went dark when I stood up. My lips and fingertips have turned bluish, I am gasping for breath even while sitting, and I have seen blood in my sputum a few times when coughing."
   },
   {
     "id": "OWN-TR-007",
@@ -167,7 +171,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "I am 45. For the last three or four months I have been constantly tired and find it hard to get out of bed in the morning. I feel very cold; I wear a cardigan while everyone else is in T-shirts. I have gained about 5 kg without eating anything in particular. My skin has become dry and my hair is not what it used to be, it is falling out. I have also become constipated. My voice seems a little deeper. My periods have become irregular. These complaints increased slowly; nothing happened suddenly. I have no shortness of breath or chest pain, I am just always tired and unmotivated."
   },
   {
     "id": "OWN-TR-008",
@@ -200,7 +205,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "Since last evening I have had crampy abdominal pain, and since this morning I have had watery diarrhoea about six or seven times. I also vomited once or twice with nausea. I feel slightly feverish; I measured 37.8 °C. It was probably something I ate out. I can drink a little water and ayran, my mouth is not very dry, my urine is a normal colour and I have urinated a few times today. I am not dizzy and I do not feel faint when I stand up. I have seen no blood or black colour in my stool. There is no severe, constant pain in one spot; the pain comes and goes."
   },
   {
     "id": "OWN-TR-010",
@@ -229,7 +235,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "I am a 28-year-old woman. For two days I have had burning and stinging when I urinate; I go to the toilet very often but only pass a small amount each time. My urine is slightly cloudy and has a strong smell. I feel a mild pressure in my lower abdomen, right where my bladder is. I have no fever; I measured 36.8 °C. I have no nausea or vomiting, and no pain in my back or flank. I have not had chills. I have had similar complaints a few times before and they went away after I saw a doctor. I am trying to drink a lot of water now but the complaints have not gone away."
   },
   {
     "id": "OWN-TR-011",
@@ -258,7 +265,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "I am a 41-year-old woman. Over the last two or three months I have had increasing tiredness; even if I wake up rested, I feel exhausted during the day. When I climb stairs or walk quickly I get short of breath and my heart races more easily than before. People around me say I look pale, and my nails break easily. Sometimes I feel slightly dizzy, especially when I stand up suddenly. My periods are always heavy; for a few days I change pads very often. I have no chest pain, no shortness of breath at rest, and I have not fainted. I have no fever or weight loss. This tiredness has started to make my daily work difficult."
   },
   {
     "id": "OWN-TR-013",
@@ -287,7 +295,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "I am 35. For three days I have had a runny nose, I keep sneezing and my nose is blocked. My throat is slightly tickly and itchy, and I have a mild cough in the evenings. I feel a little run-down but I am up and about and can go to work. I have no fever; I measured 36.8 °C. I have no shortness of breath, no chest pain, and swallowing is not very painful. My nasal discharge is clear like water. I have no particular illness and take no regular medication. A few colleagues at work had the same complaints."
   },
   {
     "id": "OWN-TR-014",
@@ -315,7 +324,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "I am a 28-year-old woman. This afternoon a dull headache started on both sides of my head, as if a band were squeezing it. My neck and shoulder muscles are tense and sore. It was a busy day of working at the computer for a long time, and I had not slept enough. The pain is mild to moderate and does not get clearly worse with movement or light. There is no nausea or vomiting, no blurred vision, and light and noise do not bother me much. I have no numbness or weakness in my arms or legs and my speech is normal. I have no fever and no neck stiffness. I have had similar headaches before on tiring, stressful days, and they went away with rest."
   },
   {
     "id": "OWN-TR-016",
@@ -344,7 +354,8 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "I am 28. For the past week my nose has been blocked in the mornings, I sneeze repeatedly and have a watery discharge from my nose. My eyes itch and water from time to time. It gets worse especially when I vacuum the house and dust rises, or outdoors where there is grass. I have no fever, no sore throat and I do not feel run-down. There is no shortness of breath or wheezing either. Similar things happen every year in spring anyway. In general I feel well and can go about my work, but this runny nose and sneezing are a bit bothersome."
   },
   {
     "id": "OWN-TR-017",
@@ -373,6 +384,7 @@
       "back_translation_semantic_ok": null,
       "translator": null
     },
-    "split": "dev"
+    "split": "dev",
+    "text_en_translation": "I am a 32-year-old woman. Yesterday at noon I spent a few hours at the seaside and forgot to put on sunscreen. This morning my shoulders, upper back and face are red; they burn when I touch them and sting slightly. The skin is a little tight and warm. I am drinking water; I have no chills, no fever, no dizziness and no nausea. There are no blisters or open wounds on the skin, only redness and mild tenderness. In general I feel well; only the sun-exposed areas are bothering me."
   }
 ]

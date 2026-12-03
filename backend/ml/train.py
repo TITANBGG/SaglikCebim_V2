@@ -25,6 +25,7 @@ from tqdm import tqdm
 
 from augmentation import get_train_transforms, get_val_transforms
 from dataset import ChestXrayDataset
+from data_paths import resolve_data_paths
 from model_factory import build_model
 from patient_split import patient_group_split
 
@@ -163,6 +164,8 @@ def main():
     train_transform = get_train_transforms(image_size, config)
     val_transform = get_val_transforms(image_size, config)
 
+    data_cfg = resolve_data_paths(data_cfg)
+    config["data"] = data_cfg  # checkpoint'e çözümlenmiş yollar yazılsın
     image_dir = data_cfg["data_dir"]
     # NIH veri setinde görüntüler images_001/ ... images_012/ altında
     # Tek klasöre çıkarıldığını varsayıyoruz: data_dir/images/
