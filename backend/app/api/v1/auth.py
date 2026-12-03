@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.rate_limit import limiter
 from app.core.security import create_access_token, get_password_hash, verify_password
 from app.core.dependencies import get_current_user
 from app.models.user import User
@@ -44,7 +45,8 @@ class TokenResponse(BaseModel):
 
 # Endpoints
 @router.post("/register", response_model=TokenResponse)
-async def register(req: RegisterRequest, db: Session = Depends(get_db)):
+@limiter.limit("5/minute")
+async def register(request: Request, req: RegisterRequest, db: Session = Depends(get_db)):
     """Register new user and return JWT token"""
     # Validate password strength
     pwd_error = req.validate_password()
@@ -79,7 +81,8 @@ async def register(req: RegisterRequest, db: Session = Depends(get_db)):
     return {"access_token": access_token}
 
 @router.post("/login", response_model=TokenResponse)
-async def login(req: LoginRequest, db: Session = Depends(get_db)):
+@limiter.limit("10/minute")
+async def login(request: Request, req: LoginRequest, db: Session = Depends(get_db)):
     """Login user and return JWT token"""
     # Find user
     user = db.query(User).filter(User.email == req.email).first()

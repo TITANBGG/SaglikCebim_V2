@@ -3,8 +3,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.util import get_remote_address
+from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from dotenv import load_dotenv
 
@@ -17,13 +16,12 @@ from app.api.v1 import reports
 from app.api.v1 import anamnesis
 from app.api.v1 import chatbot
 from app.api.v1 import evidence
-from app.api.v1 import notifications
 from app.api.v1 import roadmap
 from app.api.v1 import survey
 from app.api.v1 import patient
 from app.core.database import init_db
+from app.core.rate_limit import limiter
 from app.services.scheduler import start_scheduler, stop_scheduler
-from fastapi.staticfiles import StaticFiles
 import os
 
 
@@ -35,9 +33,6 @@ async def lifespan(_: FastAPI):
     start_scheduler()
     yield
     stop_scheduler()
-
-
-limiter = Limiter(key_func=get_remote_address)
 
 
 def _parse_csv_env(name: str, default: list[str]) -> list[str]:
@@ -76,7 +71,6 @@ app.add_middleware(
 )
 
 os.makedirs("uploads", exist_ok=True)
-app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 @app.get("/")
 def root():
@@ -96,6 +90,5 @@ app.include_router(anamnesis.router, prefix="/api/v1/anamnesis", tags=["anamnesi
 app.include_router(chatbot.router, prefix="/api/v1/chatbot", tags=["chatbot"])
 app.include_router(roadmap.router, prefix="/api/v1", tags=["roadmap"])
 app.include_router(evidence.router, prefix="/api/v1/evidence", tags=["evidence"])
-app.include_router(notifications.router, prefix="/notifications", tags=["notifications"])
 app.include_router(survey.router, prefix="/api/v1/survey", tags=["survey"])
 app.include_router(patient.router, prefix="/patient", tags=["patient"])

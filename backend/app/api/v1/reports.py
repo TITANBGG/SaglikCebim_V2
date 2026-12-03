@@ -1,17 +1,19 @@
 from __future__ import annotations
 
+import io
 import json
+import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Response, UploadFile, status
-from slowapi import Limiter
-from slowapi.util import get_remote_address
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
+from app.core.rate_limit import limiter
 from app.models.report import Report
 from app.models.test_result import TestResult
 from app.models.radiology_image import RadiologyImage
@@ -19,7 +21,6 @@ from app.services.pdf_parser import parse_pdf as parse_pdf_service
 from app.services.report_interpreter import build_report_interpretation
 
 router = APIRouter()
-limiter = Limiter(key_func=get_remote_address)
 
 UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
@@ -84,54 +85,6 @@ RECOMMENDATION_LIBRARY = {
     },
 }
 
-PUBMED_LIBRARY = {
-    "glukoz": [
-        {
-            "pmid": "1000001",
-            "title": "Lifestyle interventions for elevated blood glucose",
-            "authors": "Health Cebim Editorial",
-            "journal": "Clinical Nutrition Review",
-            "pub_date": "2026",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/1000001/",
-            "abstract": "Dietary fiber and exercise were associated with better glucose control.",
-        }
-    ],
-    "kolesterol": [
-        {
-            "pmid": "1000002",
-            "title": "Dietary patterns and LDL cholesterol reduction",
-            "authors": "Health Cebim Editorial",
-            "journal": "Cardiology Frontiers",
-            "pub_date": "2025",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/1000002/",
-            "abstract": "Mediterranean dietary patterns improved lipid profiles in adults.",
-        }
-    ],
-    "hemoglobin": [
-        {
-            "pmid": "1000003",
-            "title": "Iron deficiency anemia: current approaches",
-            "authors": "Health Cebim Editorial",
-            "journal": "Hematology Update",
-            "pub_date": "2026",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/1000003/",
-            "abstract": "Iron supplementation and diet change are common strategies for anemia care.",
-        }
-    ],
-    "default": [
-        {
-            "pmid": "1000004",
-            "title": "General health and laboratory monitoring",
-            "authors": "Health Cebim Editorial",
-            "journal": "Primary Care Insights",
-            "pub_date": "2026",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/1000004/",
-            "abstract": "Laboratory monitoring supports preventive healthcare decisions.",
-        }
-    ],
-}
-
-
 def _coerce_report_id(report_id: str) -> int:
     try:
         return int(report_id)
@@ -173,27 +126,87 @@ def parse_pdf(file_path: str | Path) -> list[dict[str, Any]]:
     return parse_pdf_service(file_path)
 
 
-def build_pdf_report(*, report: Report, results: list[TestResult], recommendations: dict[str, Any] | None = None) -> bytes:
-    """Build a lightweight PDF-like byte payload.
+def _pdf_safe_text(text: str, unicode_supported: bool) -> str:
+    if unicode_supported:
+        return text
+    tr_map = str.maketrans("ğĞşŞıİöÖüÜçÇ", "gGsSiIoOuUcC")
+    return text.translate(tr_map).encode("latin-1", errors="replace").decode("latin-1")
 
-    The function is intentionally easy to monkeypatch in tests.
-    """
 
-    lines = [
-        "%PDF-1.4",
-        f"SaglikCebim Report: {report.original_filename}",
-        f"Status: {report.status}",
-        f"Total results: {len(results)}",
+def _register_pdf_font() -> tuple[str, bool]:
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+
+    candidates = [
+        Path("C:/Windows/Fonts/arial.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+        Path("/usr/share/fonts/TTF/DejaVuSans.ttf"),
     ]
+    for font_path in candidates:
+        if font_path.exists():
+            try:
+                pdfmetrics.registerFont(TTFont("SaglikCebimFont", str(font_path)))
+                return "SaglikCebimFont", True
+            except Exception:
+                continue
+    return "Helvetica", False
+
+
+def build_pdf_report(*, report: Report, results: list[TestResult], recommendations: dict[str, Any] | None = None) -> bytes:
+    """Build a valid PDF report using ReportLab.
+
+    The function signature is kept stable for tests.
+    """
+    from reportlab.lib.pagesizes import A4
+    from reportlab.pdfgen import canvas
+
+    buf = io.BytesIO()
+    pdf = canvas.Canvas(buf, pagesize=A4)
+    width, height = A4
+    font_name, unicode_ok = _register_pdf_font()
+
+    y = height - 50
+    pdf.setFont(font_name, 14)
+    pdf.drawString(45, y, _pdf_safe_text(f"SağlıkCebim Tahlil Raporu: {report.original_filename}", unicode_ok))
+    y -= 24
+
+    pdf.setFont(font_name, 10)
+    pdf.drawString(45, y, _pdf_safe_text(f"Durum: {report.status} | Toplam Test: {len(results)}", unicode_ok))
+    y -= 24
+
     for result in results:
-        lines.append(f"- {result.test_name}: {result.value} {result.unit} [{_normalize_status(result.status)}]")
+        if y < 60:
+            pdf.showPage()
+            pdf.setFont(font_name, 10)
+            y = height - 50
+        ref_txt = (
+            f" (Ref: {result.ref_min}-{result.ref_max})"
+            if result.ref_min is not None and result.ref_max is not None
+            else ""
+        )
+        line = f"- {result.test_name}: {result.value} {result.unit}{ref_txt} [{_normalize_status(result.status)}]"
+        pdf.drawString(45, y, _pdf_safe_text(line[:110], unicode_ok))
+        y -= 16
 
     if recommendations:
-        lines.append("Recommendations:")
+        y -= 10
+        if y < 70:
+            pdf.showPage()
+            pdf.setFont(font_name, 10)
+            y = height - 50
+        pdf.drawString(45, y, _pdf_safe_text("Beslenme ve Yaşam Tarzı Önerileri:", unicode_ok))
+        y -= 18
         for key, value in recommendations.items():
-            lines.append(f"- {key}: {json.dumps(value, ensure_ascii=False)}")
+            if y < 60:
+                pdf.showPage()
+                pdf.setFont(font_name, 10)
+                y = height - 50
+            msg = value.get("message", "") if isinstance(value, dict) else str(value)
+            pdf.drawString(55, y, _pdf_safe_text(f"* {key}: {msg}"[:110], unicode_ok))
+            y -= 16
 
-    return "\n".join(lines).encode("utf-8")
+    pdf.save()
+    return buf.getvalue()
 
 
 def _serialize_result(result: Any) -> dict[str, Any]:
@@ -256,17 +269,39 @@ def _build_recommendations(results: list[Any]) -> dict[str, Any]:
     return recommendations
 
 
-def _build_pubmed_articles(test_names: Sequence[str]) -> list[dict[str, Any]]:
+async def _build_pubmed_articles(test_names: Sequence[str]) -> list[dict[str, Any]]:
+    if not test_names:
+        return []
+    from app.services.evidence.pubmed_provider import PubMedProvider
+    from app.services.evidence.query_builder import TURKISH_TO_MESH, _normalize
+
+    provider = PubMedProvider()
     articles: list[dict[str, Any]] = []
-    for test_name in test_names:
-        key = test_name.lower()
-        items = PUBMED_LIBRARY.get(key, PUBMED_LIBRARY["default"])
-        for item in items:
-            enriched = dict(item)
-            enriched["query"] = test_name
-            articles.append(enriched)
-    if not articles:
-        articles.extend(PUBMED_LIBRARY["default"])
+    seen_pmids: set[str] = set()
+
+    for test_name in list(dict.fromkeys(test_names))[:3]:
+        norm_name = _normalize(test_name)
+        en_query = TURKISH_TO_MESH.get(norm_name, test_name)
+        try:
+            hits = await provider.search(en_query, max_results=3)
+        except Exception:
+            hits = []
+        for hit in hits:
+            if not hit.pmid or hit.pmid in seen_pmids:
+                continue
+            seen_pmids.add(hit.pmid)
+            articles.append(
+                {
+                    "pmid": hit.pmid,
+                    "title": hit.title,
+                    "authors": hit.source,
+                    "journal": hit.evidence_level or "PubMed",
+                    "pub_date": hit.year or "",
+                    "url": hit.url or f"https://pubmed.ncbi.nlm.nih.gov/{hit.pmid}/",
+                    "abstract": hit.summary or "",
+                    "query": test_name,
+                }
+            )
     return articles[:10]
 
 
@@ -282,20 +317,7 @@ async def upload_reports(
     current_user_id: str = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    try:
-        fname = getattr(file, "filename", "<no-filename>")
-    except Exception:
-        fname = "<error-getting-filename>"
-    try:
-        import os
-        os.makedirs(os.path.join(os.getcwd(), "backend_logs"), exist_ok=True)
-        with open(os.path.join(os.getcwd(), "backend_logs", "upload_trace.log"), "a", encoding="utf-8") as fh:
-            fh.write(f"{datetime.now(timezone.utc).isoformat()} - upload_called - filename={fname}\n")
-    except Exception:
-        pass
-    print(f"[TRACE] upload_reports called; filename={fname}")
     user_id = _coerce_user_id(current_user_id)
-    print(f"[TRACE] coerced user_id={user_id}")
 
     if not file or not file.filename:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No file provided")
@@ -308,9 +330,9 @@ async def upload_reports(
     if len(file_content) > 10 * 1024 * 1024:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="File size must be less than 10MB")
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     safe_name = Path(file.filename).name
-    stored_name = f"{user_id}_{timestamp}_{safe_name}"
+    suffix = Path(safe_name).suffix.lower()
+    stored_name = f"{uuid.uuid4().hex}{suffix}"
     file_path = UPLOAD_DIR / stored_name
     file_path.write_bytes(file_content)
 
@@ -329,7 +351,7 @@ async def upload_reports(
     return {
         "id": str(report.id),
         "report_id": str(report.id),
-        "filename": report.filename,
+        "filename": report.original_filename,
         "original_filename": report.original_filename,
         "status": report.status,
         "created_at": report.created_at.isoformat() if report.created_at else None,
@@ -440,6 +462,26 @@ async def get_interpretation(report_id: str, current_user_id: str = Depends(get_
         "status": report.status,
         "interpretation": _build_interpretation(results),
     }
+
+
+@router.get("/{report_id}/file")
+async def download_original_report_file(
+    report_id: str,
+    current_user_id: str = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    user_id = _coerce_user_id(current_user_id)
+    report_pk = _coerce_report_id(report_id)
+
+    report: Any = db.query(Report).filter(Report.id == report_pk, Report.user_id == user_id).first()
+    if not report:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Report not found")
+
+    target_path = Path(report.file_path)
+    if not target_path.exists():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Report file not found")
+
+    return FileResponse(path=str(target_path), filename=report.original_filename)
 
 
 @router.get("/{report_id}/download-pdf")
@@ -559,7 +601,7 @@ async def get_dashboard_monitoring(
         matching = [result for result in recent_results if result.test_name.lower() == test_name]
         if not matching:
             continue
-        latest = matching[-1]
+        latest = matching[0]
         gauges.append(
             {
                 "test_name": latest.test_name,
@@ -585,7 +627,7 @@ async def get_dashboard_monitoring(
                         "value": float(result.value),
                         "status": _normalize_status(result.status),
                     }
-                    for result in matching
+                    for result in reversed(matching)
                 ],
             }
         )
@@ -671,13 +713,14 @@ async def get_pubmed_articles(report_id: str, current_user_id: str = Depends(get
 
     results = _get_report_results(db, report_pk)
     focus_tests = [result.test_name for result in results if _normalize_status(result.status) != "normal"]
-    articles = _build_pubmed_articles(focus_tests or [result.test_name for result in results[:1]])
+    articles = await _build_pubmed_articles(focus_tests or [result.test_name for result in results[:1]])
 
     return {
         "report_id": str(report.id),
         "focus_tests": focus_tests,
         "count": len(articles),
         "articles": articles,
+        "message": "Literatür araması tamamlandı." if articles else "İlgili literatür kaynağı bulunamadı.",
     }
 
 

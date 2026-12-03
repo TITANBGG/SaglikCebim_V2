@@ -61,18 +61,23 @@ class OllamaDiagnosisAgent:
         latest_image = self.db.query(RadiologyImage).filter(
             RadiologyImage.user_id == self.user_id
         ).order_by(RadiologyImage.id.desc()).first()
-        xray_label = "Normal"
+        xray_label = "Kayıt yok"
         if latest_image:
-            finding = self.db.query(RadiologyFinding).filter(
-                RadiologyFinding.image_id == latest_image.id
-            ).first()
-            if finding:
-                ft = finding.finding_type.lower()
-                xray_label = (
-                    "Olası infiltrasyon tespit edildi. Klinik korelasyon önerilir."
-                    if "infiltrat" in ft or "infiltration" in ft
-                    else finding.finding_type
-                )
+            if latest_image.status != "analyzed":
+                xray_label = "Görüntü yüklendi ancak otomatik model analizi yapılamadı"
+            else:
+                finding = self.db.query(RadiologyFinding).filter(
+                    RadiologyFinding.image_id == latest_image.id
+                ).first()
+                if finding:
+                    ft = finding.finding_type.lower()
+                    xray_label = (
+                        "Olası infiltrasyon tespit edildi. Klinik korelasyon önerilir."
+                        if "infiltrat" in ft or "infiltration" in ft
+                        else finding.finding_type
+                    )
+                else:
+                    xray_label = "Normal"
 
         return {
             "age": age,

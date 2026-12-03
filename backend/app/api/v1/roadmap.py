@@ -29,10 +29,6 @@ class RoadmapGenerateRequest(BaseModel):
     use_evidence: bool = Field(default=True, description="Kanıt kaynaklarını kullan")
 
 
-class EvidenceTestRequest(BaseModel):
-    query: str = Field(description="Evidence engine için arama sorgusu")
-
-
 # ---------------------------------------------------------------------------
 # POST /roadmap/generate
 # ---------------------------------------------------------------------------
@@ -49,6 +45,15 @@ async def generate_roadmap(
     """
     try:
         user_id = int(current_user_id)
+
+        from app.services.clinical.clinical_roadmap_engine import (
+            build_emergency_roadmap_dict,
+            is_emergency_message,
+        )
+        if is_emergency_message(payload.message):
+            em_data = build_emergency_roadmap_dict()
+            em_data.pop("no_data_warning", None)
+            return ClinicalRoadmap(**em_data)
 
         # Hasta bağlamını oluştur
         from app.services.clinical.context_builder import ClinicalContextBuilder
@@ -121,44 +126,6 @@ async def get_roadmap_history(
 
 
 # ---------------------------------------------------------------------------
-# POST /evidence/test (Auth yok — test amaçlı)
-# ---------------------------------------------------------------------------
-
-@router.post("/roadmap/evidence/test", tags=["evidence"])
-async def test_evidence(payload: EvidenceTestRequest):
-    """Evidence engine'i test eder. Auth gerektirmez."""
-    try:
-        from app.services.evidence.engine import EvidenceEngine
-
-        engine = EvidenceEngine()
-        if not engine.is_any_available():
-            return {"available": False, "results": [], "message": "Hiçbir evidence provider aktif değil."}
-
-        results = await engine.search_all(payload.query, max_per_source=3)
-        return {
-            "available": True,
-            "query": payload.query,
-            "count": len(results),
-            "results": [
-                {
-                    "source": r.source,
-                    "title": r.title,
-                    "url": getattr(r, "url", None),
-                    "pmid": getattr(r, "pmid", None),
-                    "evidence_level": getattr(r, "evidence_level", None),
-                    "year": getattr(r, "year", None),
-                    "summary": getattr(r, "summary", None),
-                }
-                for r in results
-            ],
-        }
-    except ImportError:
-        return {"available": False, "results": [], "message": "Evidence engine import edilemedi."}
-    except Exception as exc:
-        return {"available": False, "results": [], "message": str(exc)}
-
-
-# ---------------------------------------------------------------------------
 # POST /roadmap/stream (SSE streaming endpoint)
 # ---------------------------------------------------------------------------
 
@@ -174,40 +141,12 @@ async def stream_roadmap_endpoint(
     
     Gelen olaylar:
     - event: status → {"step": str, "message": str}
-    - event: token → {"content": str}
     - event: safety_warning → {"violations": [str]}
     - event: roadmap → {ClinicalRoadmap JSON}
     - event: done → {"status": "success"|"error"}
     - event: error → {"message": str}
     """
     user_id = int(current_user_id)
-    
-    async def generate():
-        async for event_chunk in stream_roadmap(user_id, payload.message, db):
-            yield event_chunk
-    
-    return StreamingResponse(
-        generate(),
-        media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "X-Accel-Buffering": "no",
-            "Connection": "keep-alive",
-        },
-    )
-
-
-# ---------------------------------------------------------------------------
-# POST /roadmap/stream-test (SSE streaming endpoint — NO AUTH for testing)
-# ---------------------------------------------------------------------------
-
-@router.post("/roadmap/stream-test", tags=["roadmap"])
-async def stream_roadmap_test_endpoint(
-    payload: RoadmapGenerateRequest,
-    db: AsyncSession = Depends(get_async_db),
-):
-    """Test endpoint — NO JWT REQUIRED. For development/testing only."""
-    user_id = 1  # Dummy user for testing
     
     async def generate():
         async for event_chunk in stream_roadmap(user_id, payload.message, db):

@@ -1,10 +1,23 @@
+import os
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 
-# Database URL
-DATABASE_URL = "sqlite:///./dev.db"  # SQLite fallback
-ASYNC_DATABASE_URL = "sqlite+aiosqlite:///./dev.db"  # Async version for SQLite
+# Database URL (from environment, defaults to local SQLite)
+_raw_db_url = os.getenv("DATABASE_URL", "sqlite:///./dev.db").strip()
+if _raw_db_url.startswith("postgresql://"):
+    DATABASE_URL = _raw_db_url.replace("postgresql://", "postgresql+psycopg://", 1)
+else:
+    DATABASE_URL = _raw_db_url
+
+_raw_async_url = os.getenv("ASYNC_DATABASE_URL", "").strip()
+if _raw_async_url:
+    ASYNC_DATABASE_URL = _raw_async_url
+elif DATABASE_URL.startswith("sqlite:///"):
+    ASYNC_DATABASE_URL = DATABASE_URL.replace("sqlite:///", "sqlite+aiosqlite:///", 1)
+else:
+    ASYNC_DATABASE_URL = DATABASE_URL
 
 # Sync engine & session
 engine = create_engine(

@@ -1,20 +1,22 @@
 from __future__ import annotations
 
 import json
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
-from slowapi import Limiter
-from slowapi.util import get_remote_address
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
+from app.core.logging import get_logger
+from app.core.rate_limit import limiter
 from app.models.radiology_image import RadiologyFinding, RadiologyImage
 
+logger = get_logger("radiology")
 router = APIRouter()
-limiter = Limiter(key_func=get_remote_address)
 
 _METRICS_PATH = Path(__file__).resolve().parents[3] / "models" / "model_metrics.json"
 
@@ -26,6 +28,7 @@ def get_model_info():
         raise HTTPException(status_code=404, detail="Model metrikleri bulunamadı.")
     with open(_METRICS_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
+
 
 UPLOAD_DIR = Path("uploads") / "radiology"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -63,6 +66,7 @@ try:
 except ImportError:
     radiology_ai = None
 
+
 @router.post("/upload")
 @limiter.limit("30/minute")
 async def upload_chest_xray(
@@ -71,16 +75,14 @@ async def upload_chest_xray(
     current_user_id: str = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """
-    Upload a radiology image (X-Ray, DICOM, etc.) for AI analysis.
-    The image is processed by DenseNet-121 and returns structured findings.
-    """
+    """Upload a radiology image (X-Ray, DICOM, etc.) for AI analysis."""
     user_id = _coerce_user_id(current_user_id)
 
     if not file or not file.filename:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No file provided")
 
-    if Path(file.filename).suffix.lower() not in ALLOWED_EXTENSIONS:
+    suffix = Path(file.filename).suffix.lower()
+    if suffix not in ALLOWED_EXTENSIONS:
         allowed = ", ".join(sorted(ALLOWED_EXTENSIONS))
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"File type not allowed. Allowed: {allowed}")
 
@@ -88,27 +90,39 @@ async def upload_chest_xray(
     if len(file_content) > 20 * 1024 * 1024:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="File size must be less than 20MB")
 
-    import time
     safe_name = Path(file.filename).name
     if len(safe_name) > 60:
-        safe_name = safe_name[:50] + Path(safe_name).suffix
+        safe_name = safe_name[:50] + suffix
 
-    timestamp = str(int(time.time()))
-    stored_name = f"{user_id}_{timestamp}_{safe_name}"
-    
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    stored_name = f"{uuid.uuid4().hex}{suffix}"
     file_path = UPLOAD_DIR / stored_name
     file_path.write_bytes(file_content)
-    
-    # --------------------------
-    # YENI: GERÇEK AI ANALİZİ
-    # --------------------------
-    try:
-        findings_payload, heatmap_filename = radiology_ai.analyze(str(file_path), str(UPLOAD_DIR))
-    except Exception as e:
-        print("AI Analysis Error:", e)
-        # Fallback in case of error
-        findings_payload = []
-        heatmap_filename = None
+
+    analysis_status = "analyzed"
+    analysis_error: str | None = None
+    findings_payload = []
+    heatmap_filename: str | None = None
+
+    if radiology_ai is None:
+        analysis_status = "failed"
+        analysis_error = "Radyoloji yapay zekâ servisi kullanılamıyor."
+    else:
+        try:
+            findings_payload, heatmap_filename = radiology_ai.analyze(str(file_path), str(UPLOAD_DIR))
+        except Exception as exc:
+            logger.warning("Radiology AI analiz hatası: %s", exc)
+            analysis_status = "failed"
+            analysis_error = (
+                "Radyoloji yapay zekâ modeli yüklü olmadığından veya analiz sırasında hata oluştuğundan "
+                "görüntü otomatik değerlendirilemedi. Uzman hekim görüşü alınız."
+            )
+            findings_payload = []
+            heatmap_filename = None
+
+    meta = {"uploaded_via": "api", "size": len(file_content)}
+    if analysis_error:
+        meta["analysis_error"] = analysis_error
 
     image = RadiologyImage(
         user_id=user_id,
@@ -117,8 +131,8 @@ async def upload_chest_xray(
         file_path=str(file_path),
         modality=_detect_modality(safe_name),
         body_part=_detect_body_part(safe_name),
-        status="analyzed",
-        metadata_json=json.dumps({"uploaded_via": "api", "size": len(file_content)}, ensure_ascii=False),
+        status=analysis_status,
+        metadata_json=json.dumps(meta, ensure_ascii=False),
         created_at=datetime.now(timezone.utc),
     )
     db.add(image)
@@ -155,8 +169,7 @@ async def upload_chest_xray(
         )
     db.commit()
 
-    # Upload klasörünü app.main de serve edeceğiz (/uploads/radiology/...)
-    heatmap_url = f"/uploads/radiology/{heatmap_filename}" if heatmap_filename else None
+    heatmap_url = f"/radiology/{image.id}/heatmap" if heatmap_filename else None
 
     return {
         "image_id": str(image.id),
@@ -166,7 +179,8 @@ async def upload_chest_xray(
         "original_filename": image.original_filename,
         "findings": findings_rows,
         "heatmap_url": heatmap_url,
-        "message": "Radiology AI analysis completed",
+        "analysis_error": analysis_error,
+        "message": "Radiology AI analysis completed" if analysis_status == "analyzed" else analysis_error,
     }
 
 
@@ -177,12 +191,17 @@ def list_radiology_images(
 ):
     """List all radiology images uploaded by the current user."""
     user_id = _coerce_user_id(current_user_id)
-    images = db.query(RadiologyImage).filter(RadiologyImage.user_id == user_id).order_by(RadiologyImage.created_at.desc()).all()
-    
+    images = (
+        db.query(RadiologyImage)
+        .filter(RadiologyImage.user_id == user_id)
+        .order_by(RadiologyImage.created_at.desc())
+        .all()
+    )
+
     return [
         {
             "id": img.id,
-            "filename": img.filename,
+            "filename": img.original_filename,
             "original_filename": img.original_filename,
             "modality": img.modality,
             "body_part": img.body_part,
@@ -191,6 +210,49 @@ def list_radiology_images(
         }
         for img in images
     ]
+
+
+@router.get("/{image_id}/file")
+def download_radiology_file(
+    image_id: int,
+    current_user_id: str = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    user_id = _coerce_user_id(current_user_id)
+    image = db.query(RadiologyImage).filter(RadiologyImage.id == image_id, RadiologyImage.user_id == user_id).first()
+    if not image:
+        raise HTTPException(status_code=404, detail="Görüntü bulunamadı")
+    target = Path(image.file_path)
+    if not target.exists():
+        raise HTTPException(status_code=404, detail="Görüntü dosyası bulunamadı")
+    return FileResponse(path=str(target), filename=image.original_filename)
+
+
+@router.get("/{image_id}/heatmap")
+def download_radiology_heatmap(
+    image_id: int,
+    current_user_id: str = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    user_id = _coerce_user_id(current_user_id)
+    image = db.query(RadiologyImage).filter(RadiologyImage.id == image_id, RadiologyImage.user_id == user_id).first()
+    if not image:
+        raise HTTPException(status_code=404, detail="Görüntü bulunamadı")
+
+    finding = (
+        db.query(RadiologyFinding)
+        .filter(RadiologyFinding.image_id == image_id, RadiologyFinding.heatmap_path.isnot(None))
+        .first()
+    )
+    if not finding or not finding.heatmap_path:
+        raise HTTPException(status_code=404, detail="Isı haritası bulunamadı")
+
+    safe_heatmap_name = Path(finding.heatmap_path).name
+    heatmap_file = (UPLOAD_DIR / safe_heatmap_name).resolve()
+    if not str(heatmap_file).startswith(str(UPLOAD_DIR.resolve())) or not heatmap_file.exists():
+        raise HTTPException(status_code=404, detail="Isı haritası dosyası bulunamadı")
+
+    return FileResponse(path=str(heatmap_file), media_type="image/jpeg", filename=safe_heatmap_name)
 
 
 @router.get("/{image_id}")
@@ -202,30 +264,39 @@ def get_radiology_details(
     """Get detailed analysis and findings for a specific radiology image."""
     user_id = _coerce_user_id(current_user_id)
     image = db.query(RadiologyImage).filter(RadiologyImage.id == image_id, RadiologyImage.user_id == user_id).first()
-    
+
     if not image:
         raise HTTPException(status_code=404, detail="Görüntü bulunamadı")
-        
+
     findings = db.query(RadiologyFinding).filter(RadiologyFinding.image_id == image_id).all()
-    
+
     findings_data = []
     heatmap_url = None
-    
+
     for f in findings:
         if f.heatmap_path:
-            heatmap_url = f"/uploads/radiology/{f.heatmap_path}"
-            
-        findings_data.append({
-            "id": f.id,
-            "finding_type": f.finding_type,
-            "tr_name": f.tr_name,
-            "description": f.description,
-            "confidence": f.confidence,
-            "severity": f.severity,
-            "location": f.location,
-            "suggested_actions": json.loads(f.suggested_actions) if f.suggested_actions else [],
-        })
-        
+            heatmap_url = f"/radiology/{image.id}/heatmap"
+
+        findings_data.append(
+            {
+                "id": f.id,
+                "finding_type": f.finding_type,
+                "tr_name": f.tr_name,
+                "description": f.description,
+                "confidence": f.confidence,
+                "severity": f.severity,
+                "location": f.location,
+                "suggested_actions": json.loads(f.suggested_actions) if f.suggested_actions else [],
+            }
+        )
+
+    analysis_error = None
+    if image.metadata_json:
+        try:
+            analysis_error = json.loads(image.metadata_json).get("analysis_error")
+        except Exception:
+            analysis_error = None
+
     return {
         "image_id": str(image.id),
         "status": image.status,
@@ -234,5 +305,6 @@ def get_radiology_details(
         "original_filename": image.original_filename,
         "findings": findings_data,
         "heatmap_url": heatmap_url,
+        "analysis_error": analysis_error,
         "created_at": image.created_at.isoformat(),
     }

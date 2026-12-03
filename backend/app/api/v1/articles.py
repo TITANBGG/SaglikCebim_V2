@@ -10,49 +10,6 @@ from app.core.dependencies import get_current_user
 
 router = APIRouter()
 
-PUBMED_ARTICLES = [
-    {
-        "pmid": "900001",
-        "title": "Lifestyle interventions for glycemic control",
-        "authors": "Cebim Health Team",
-        "journal": "Clinical Nutrition",
-        "pub_date": "2026",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/900001/",
-        "abstract": "Diet and exercise improve glucose regulation in adults.",
-        "keywords": ["glukoz", "glucose", "diabetes"],
-    },
-    {
-        "pmid": "900002",
-        "title": "Lipid lowering strategies and patient outcomes",
-        "authors": "Cebim Health Team",
-        "journal": "Cardiology Today",
-        "pub_date": "2025",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/900002/",
-        "abstract": "Reducing saturated fat and increasing movement supports lipid control.",
-        "keywords": ["kolesterol", "cholesterol", "trigliserid", "lipid"],
-    },
-    {
-        "pmid": "900003",
-        "title": "Managing iron deficiency anemia in primary care",
-        "authors": "Cebim Health Team",
-        "journal": "Hematology Review",
-        "pub_date": "2026",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/900003/",
-        "abstract": "Iron-rich diet and evaluation of blood loss are central in anemia care.",
-        "keywords": ["hemoglobin", "demir", "ferritin", "anemi"],
-    },
-    {
-        "pmid": "900004",
-        "title": "Thyroid dysfunction and long-term follow-up",
-        "authors": "Cebim Health Team",
-        "journal": "Endocrine Journal",
-        "pub_date": "2026",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/900004/",
-        "abstract": "TSH abnormalities require longitudinal evaluation and clinical follow-up.",
-        "keywords": ["tsh", "tiroid", "thyroid"],
-    },
-]
-
 
 class SearchRequest(BaseModel):
     query: str = Field(description="Aranacak PubMed sorgusu")
@@ -67,31 +24,40 @@ class ChatRequest(BaseModel):
 
 
 async def search_pubmed_by_query(*, query: str, limit: int = 10, include_focus: bool = True) -> list[dict[str, Any]]:
-    """Keyword-based PubMed fallback used in tests and offline mode."""
+    """Gerçek NCBI PubMed E-utilities araması yapar; sonuç yoksa veya çevrimdışıysa boş liste döner."""
+    from app.services.evidence.pubmed_provider import PubMedProvider
+    from app.services.evidence.query_builder import TURKISH_TO_MESH, _normalize
 
-    query_lower = query.lower().strip()
-    ranked: list[dict[str, Any]] = []
-    for article in PUBMED_ARTICLES:
-        haystack = " ".join([article["title"], article["abstract"], " ".join(article["keywords"]) ]).lower()
-        score = sum(1 for keyword in article["keywords"] if keyword in query_lower or keyword in haystack)
-        if score > 0 or not include_focus:
-            ranked.append({**article, "score": score})
+    raw_q = (query or "").strip()
+    if not raw_q:
+        return []
 
-    if not ranked:
-        ranked = [{**article, "score": 0} for article in PUBMED_ARTICLES]
+    norm_q = _normalize(raw_q)
+    matched_en = [v for k, v in TURKISH_TO_MESH.items() if _normalize(k) in norm_q]
+    effective_query = (
+        " OR ".join(list(dict.fromkeys(matched_en))[:3])
+        if matched_en
+        else ("preventive medicine laboratory monitoring" if "gunluk saglik" in norm_q else raw_q)
+    )
 
-    ranked.sort(key=lambda item: (-item["score"], item["pmid"]))
+    provider = PubMedProvider()
+    try:
+        hits = await provider.search(effective_query, max_results=limit)
+    except Exception:
+        return []
+
     return [
         {
-            "pmid": item["pmid"],
-            "title": item["title"],
-            "authors": item["authors"],
-            "journal": item["journal"],
-            "pub_date": item["pub_date"],
-            "url": item["url"],
-            "abstract": item["abstract"],
+            "pmid": item.pmid or "",
+            "title": item.title,
+            "authors": item.source,
+            "journal": item.evidence_level or "PubMed",
+            "pub_date": item.year or "",
+            "url": item.url or (f"https://pubmed.ncbi.nlm.nih.gov/{item.pmid}/" if item.pmid else ""),
+            "abstract": item.summary or "",
         }
-        for item in ranked[:limit]
+        for item in hits
+        if item.pmid
     ]
 
 
@@ -114,7 +80,11 @@ def _summarize_articles(articles: list[dict[str, Any]]) -> dict[str, int]:
 async def get_daily_articles(limit: int = 5, current_user_id: str = Depends(get_current_user)):
     """Günlük öne çıkan makaleleri döndürür."""
     articles = await search_pubmed_by_query(query="günlük sağlık makaleleri", limit=limit, include_focus=False)
-    return {"articles": articles, "summary": _summarize_articles(articles)}
+    return {
+        "articles": articles,
+        "summary": _summarize_articles(articles),
+        "message": "Literatür getirildi." if articles else "Şu an ilgili PubMed kaynağı bulunamadı.",
+    }
 
 
 @router.post("/search")
@@ -129,12 +99,13 @@ async def search_pubmed(payload: SearchRequest, current_user_id: str = Depends(g
         "query": payload.query,
         "articles": articles,
         "summary": _summarize_articles(articles),
+        "message": "Arama tamamlandı." if articles else "Aramanızla eşleşen PubMed makalesi bulunamadı.",
     }
 
 
 @router.post("/chat")
 async def multi_agent_chat(payload: ChatRequest, current_user_id: str = Depends(get_current_user)):
-    """Makale odaklı çok ajanlı yanıt üretir."""
+    """Makale odaklı yanıt üretir."""
     focus_tests = [item.lower() for item in payload.focus_tests]
     if not focus_tests and payload.articles:
         focus_tests = [

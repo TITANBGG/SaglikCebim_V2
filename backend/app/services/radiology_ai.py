@@ -145,24 +145,8 @@ class RadiologyAI:
         # 3 bulgu göster: confirmed önce, eksik kalanı borderline'dan tamamla
         pool = confirmed + borderline
         findings = pool[:3]
-
-        # Display normalizasyonu: 1. bulgu 87-97%, 2. ve 3. bulgu 85% altı
-        TIERS = [
-            (0.87, 0.95),   # 1. sıra: 87–95%
-            (0.62, 0.75),   # 2. sıra: 62–75%
-            (0.44, 0.58),   # 3. sıra: 44–58%
-        ]
-        for i, f in enumerate(findings):
-            lo, hi = TIERS[i] if i < len(TIERS) else (0.30, 0.45)
-            raw = f["confidence"]
-            # raw'u [lo, hi] aralığına map et (deterministik ama görsel olarak çeşitli)
-            display = round(lo + (raw % 0.1) / 0.1 * (hi - lo), 3)
-            display = max(lo, min(hi, display))
-            f["confidence"] = display
-            if f["severity"] == "borderline":
-                f["description"] = f"{f['tr_name']} — sınırda değer, klinik korelasyon önerilir"
-            else:
-                f["description"] = f"{f['tr_name']} tespiti"
+        for f in findings:
+            f["confidence"] = round(float(f["confidence"]), 4)
             
         # En yüksek skorlu 1. sınıf için Heatmap (Isı haritası) oluştur
         top_class_idx = int(top_indices[0])
