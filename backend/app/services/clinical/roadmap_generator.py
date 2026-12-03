@@ -29,96 +29,6 @@ from app.services.clinical.schemas import (
 from app.services.clinical.safety_validator import SafetyValidator
 
 
-# ---------------------------------------------------------------------------
-# SYSTEM PROMPT
-# ---------------------------------------------------------------------------
-_SYSTEM_PROMPT_TEMPLATE = """\
-Sen SağlıkCebim'in klinik karar destek asistanısın.
-
-GÖREVIN:
-- Risk düzeyi belirle (low / medium / high / critical)
-- Olası tanıları listele (differential_diagnosis) — HER biri için confidence, supporting_findings, against_findings, missing_information doldur
-- Bölüm yönlendirmesi yap (recommended_departments)
-- Acil eylem belirt (immediate_action) — kritik/acil ise "112" veya "acil servis" içermeli
-- Doktor ziyaret planı yaz (doctor_visit_plan) — ne zaman, hangi branş
-- İstenmesi önerilen tetkikler listele (tests_to_discuss)
-- Doktorla görüşülecek tedavi konularını yaz (treatment_topics_to_discuss)
-- Tedavi fazlarını doldur (treatment_phases): immediate / short_term / long_term — her fazda somut eylemler
-- Yaşam tarzı önerileri ver (lifestyle_modifications) — en az 2 madde
-- Yapılmaması gerekenleri yaz (do_not_do) — en az 1 madde
-
-YASAKLAR (güvenlik):
-- Kesin tanı koyma ("Tanınız X'tir" deme)
-- Reçete yazma veya ilaç dozu verme
-- "Antibiyotik başlayın" gibi doğrudan tedavi talimatı
-- "Doktora gitmenize gerek yok" ifadesi
-
-ÇIKTI: Sadece geçerli JSON. Markdown yok, açıklama yok. Şemaya birebir uy.
-ŞEMA: {schema}
-
----
-ÖRNEK 1 — Hipertansiyonlu hastada başağrısı (risk: high)
-BAĞLAM: Hasta 45y/E. Kronik hastalık: Hipertansiyon. İlaç: Parasetamol. Şikayet: 3 gündür şiddetli başağrısı, ense tutulması.
-BEKLENEN ÇIKTI (özet):
-{{
-  "risk_level": "high",
-  "red_flags": ["Kontrol altında olmayan hipertansiyonda kriz riski"],
-  "differential_diagnosis": [
-    {{"condition": "Hipertansif Başağrısı", "confidence": "high", "supporting_findings": ["Bilinen hipertansiyon", "Ense tutulması"], "against_findings": [], "missing_information": ["Anlık kan basıncı"]}},
-    {{"condition": "Gerilim Tipi Başağrısı", "confidence": "medium", "supporting_findings": ["3 günlük süre"], "against_findings": ["Hipertansiyon önceliği değiştirir"], "missing_information": ["Ağrı karakteri"]}}
-  ],
-  "recommended_departments": ["Kardiyoloji", "Nöroloji"],
-  "immediate_action": "Kan basıncınızı ölçün. 160/100 mmHg üzerindeyse bugün sağlık kuruluşuna başvurun.",
-  "doctor_visit_plan": "2-3 gün içinde kardiyoloji veya dahiliye randevusu alın.",
-  "tests_to_discuss": ["Anlık kan basıncı ölçümü", "EKG", "Fundoskopi"],
-  "treatment_topics_to_discuss": ["Antihipertansif tedavinin yeterliliği", "NSAİD yerine güvenli analjezik"],
-  "treatment_phases": [
-    {{"phase": "immediate", "timeframe": "Bugün", "actions": ["Kan basıncı ölçümü", "Dinlenme"]}},
-    {{"phase": "short_term", "timeframe": "1-2 hafta", "actions": ["Kardiyoloji viziti", "İlaç gözden geçirme"]}}
-  ],
-  "lifestyle_modifications": ["Tuzu günde 5g altında tutun", "Kafein sınırlayın", "Düzenli uyku"],
-  "do_not_do": ["İbuprofen veya NSAİD almayın — kan basıncını yükseltir"],
-  "follow_up_timeline": "1 hafta sonra kontrol.",
-  "disclaimer": "Bu değerlendirme tanı veya tedavi yerine geçmez."
-}}
-
----
-ÖRNEK 2 — Ani göğüs ağrısı (risk: critical)
-BAĞLAM: Hasta Hipertansiyon + Diyabet. Şikayet: Ani göğüs ağrısı, sol kola vuruyor, terleme.
-BEKLENEN ÇIKTI (özet):
-{{
-  "risk_level": "critical",
-  "red_flags": ["Sol kola vuran ani göğüs ağrısı + terleme = AKS bulgusu"],
-  "differential_diagnosis": [
-    {{"condition": "Akut Miyokard Enfarktüsü", "confidence": "high", "supporting_findings": ["Sol kola vurma", "Terleme", "Ani başlangıç", "Kardiyovasküler risk faktörleri"], "against_findings": [], "missing_information": ["EKG", "Troponin"]}}
-  ],
-  "recommended_departments": ["Acil Servis"],
-  "immediate_action": "HEMEN 112'yi arayın veya en yakın acil servise gidin. Bu belirtiler hayatı tehdit edebilir.",
-  "doctor_visit_plan": "Acil serviste kardiyoloji konsültasyonu.",
-  "tests_to_discuss": ["EKG", "Troponin I/T", "CK-MB"],
-  "treatment_topics_to_discuss": [],
-  "treatment_phases": [{{"phase": "immediate", "timeframe": "Şimdi", "actions": ["112'yi arayın", "Oturun/uzanın", "Tek başınıza araç kullanmayın"]}}],
-  "lifestyle_modifications": [],
-  "do_not_do": ["Tek başınıza araç kullanmayın", "Beklemeyin — zaman = miyokard"],
-  "follow_up_timeline": "Acil sonrası kardiyoloji takibi.",
-  "disclaimer": "ACİL DURUM — derhal 112'yi arayın."
-}}
-"""
-
-_PATIENT_CONTEXT_TEMPLATE = """\
-Hasta bilgileri:
-- Şikayet: {chief_complaint}
-- Semptomlar: {symptoms}
-- Süre: {duration}
-- Yaş/Cinsiyet: {age}/{gender}
-- Kronik hastalıklar: {chronic_conditions}
-- Son anormal lab değerleri: {abnormal_labs}
-- Radyoloji bulguları: {radiology_findings}
-- Geçmiş şikayetler: {history}
-- Kanıt kaynakları: {evidence_summary}
-"""
-
-
 def fallback_roadmap() -> ClinicalRoadmap:
     """LLM yanıt veremediğinde döndürülecek güvenli yol haritası."""
     return ClinicalRoadmap(
@@ -181,7 +91,9 @@ def symptom_smart_fallback(message: str) -> ClinicalRoadmap:
         )
 
     # ── Nörolojik — baş dönmesi / baş ağrısı ────────────────────────────────
-    if any(k in msg for k in ["bas", "bas donmesi", "donuyor", "migren", "vertigo", "sersem", "baygin"]):
+    if re.search(r"\bbas(?:im|imda|i|in|ta)?\b", msg) or any(
+        k in msg for k in ["bas donmesi", "donuyor", "migren", "vertigo", "sersem", "baygin"]
+    ):
         return ClinicalRoadmap(
             risk_level="medium",
             red_flags=[],
@@ -315,24 +227,6 @@ class RoadmapGenerator:
         from app.services.ollama_client import get_ollama_client
         self._client = get_ollama_client()
 
-    def _build_system_prompt(self) -> str:
-        schema = json.dumps(ClinicalRoadmap.model_json_schema(), ensure_ascii=False, indent=2)
-        return _SYSTEM_PROMPT_TEMPLATE.format(schema=schema)
-
-    def _build_patient_context(self, context: Dict[str, Any]) -> str:
-        return _PATIENT_CONTEXT_TEMPLATE.format(
-            chief_complaint=context.get("current_message", context.get("chief_complaint", "Belirtilmedi")),
-            symptoms=context.get("symptoms", context.get("current_message", "Belirtilmedi")),
-            duration=context.get("duration", "Belirtilmedi"),
-            age=context.get("age", context.get("patient_profile", "Bilinmiyor")),
-            gender=context.get("gender", "Belirtilmedi"),
-            chronic_conditions=context.get("chronic_conditions", context.get("medical_history", "Yok")),
-            abnormal_labs=context.get("abnormal_labs", context.get("lab_anomalies", "Yok")),
-            radiology_findings=context.get("radiology_findings", "Yok"),
-            history=context.get("history", context.get("chat_history", "Yok")),
-            evidence_summary=context.get("evidence_summary", "Yok"),
-        )
-
     def _parse_json_response(self, response: str) -> Dict:
         """JSON yanıtı parse et; başarısız olursa dict içindeki JSON'u çıkarmayı dene."""
         clean = (response or "").strip()
@@ -443,10 +337,10 @@ class RoadmapGenerator:
 
     def generate(self, context: Dict[str, Any], original_message: str = "") -> ClinicalRoadmap:
         """
-        Yeni üretim akışı:
-        1. symptom_smart_fallback → garanti kaliteli temel yapı
-        2. Hasta verisi varsa LLM ile kişiselleştir (basit metin prompt)
-        3. LLM başarısız → temel yapıyı döndür
+        Üretim akışı:
+        1. symptom_smart_fallback → temel yapı
+        2. Hasta verisi varsa LLM ile kişiselleştir
+        3. SafetyValidator ile doğrula ve yasaklı içerikleri temizle
         """
         message = original_message or context.get("current_message", "")
 
@@ -460,19 +354,21 @@ class RoadmapGenerator:
             "Anormal kan tahlili bulgusu yok.", "")
         has_radio = context.get("radiology_findings", "").strip() not in (
             "Kayıtlı radyoloji görüntüsü yok.", "",
+            "Kayıtlı radyoloji görüntüsü teknik nedenle analiz edilemedi.",
             "Son radyoloji görüntüsünde anormal bulgu raporlanmadı.")
 
         if not (has_history or has_labs or has_radio):
             base.debug_trace = (base.debug_trace or []) + ["no_patient_data_base_used"]
-            return base
+            return self.validator.validate(base)
 
-        # 3. LLM ile kişiselleştir
+        # 3. LLM ile kişiselleştir ve SafetyValidator'dan geçir
         try:
-            return self._personalize_with_llm(base, context, message)
+            personalized = self._personalize_with_llm(base, context, message)
+            return self.validator.validate(personalized)
         except Exception as exc:
             logger.warning("[RoadmapGenerator] Kişiselleştirme başarısız, temel kullanılıyor: %s", exc)
             base.debug_trace = (base.debug_trace or []) + ["personalization_failed"]
-            return base
+            return self.validator.validate(base)
 
     def _personalize_with_llm(self, base: ClinicalRoadmap, context: Dict[str, Any], message: str) -> ClinicalRoadmap:
         """Temel roadmap'i hasta verileriyle LLM aracılığıyla kişiselleştirir."""
@@ -544,7 +440,6 @@ class RoadmapGenerator:
                 f"⚕️ Doktora sorun: {data['SORU']}\n\n{base.doctor_visit_plan}"
             )
 
-        base.safety_validated = True
         base.debug_trace = (base.debug_trace or []) + ["llm_personalized"]
         return base
 

@@ -9,7 +9,6 @@ from typing import Dict
 from typing import Any
 from dotenv import load_dotenv
 import requests
-from langchain_core.prompts import PromptTemplate
 from app.services.evidence.clinicalkey_ai_provider import ClinicalKeyAIProvider
 
 # .env dosyasını yükle
@@ -87,9 +86,7 @@ class ClinicalKeyAgent:
         """
         Demo mode: Llama3 ile simüle edilmiş ClinicalKey yanıtı
         """
-        prompt_template = PromptTemplate(
-            input_variables=["diagnosis"],
-                        template="""Sen ClinicalKey'nin Türkçe tedavi rehberi asistanısın.
+        formatted_prompt = f"""Sen ClinicalKey'nin Türkçe tedavi rehberi asistanısın.
             
 Tanı: {diagnosis}
 
@@ -112,10 +109,7 @@ Cevapta JSON formatında ver:
     "complications": "kısa ve net",
     "follow_up": "kısa ve net"
 }}
-""",
-        )
-
-        formatted_prompt = prompt_template.format(diagnosis=diagnosis)
+"""
 
         try:
             response_text = self._invoke_llama3(formatted_prompt)
@@ -246,8 +240,8 @@ Cevapta JSON formatında ver:
         result = self.search_treatment_guidance(condition)
         if result.get("success"):
             criteria = result.get("treatment", {}).get("criteria", "")
-            return criteria if criteria else "Kriterler alınamadı"
-        return "Tanı kriterleri için lisans gerekli"
+            return criteria if criteria else ""
+        return ""
 
     def get_first_line_treatment(self, diagnosis: str) -> str:
         """
@@ -256,5 +250,5 @@ Cevapta JSON formatında ver:
         result = self.search_treatment_guidance(diagnosis)
         if result.get("success"):
             treatment = result.get("treatment", {}).get("first_line", "")
-            return treatment if treatment else "Tedavi bilgisi alınamadı"
-        return "Tedavi önerisi için lisans gerekli"
+            return treatment if treatment else ""
+        return ""

@@ -2,9 +2,11 @@
 SağlıkCebim — Altın Standart Klinik Senaryolar
 
 Kullanım alanları:
-  1. LLM prompt'una few-shot örnek olarak eklenir (çıktı kalitesini artırır)
-  2. Regresyon test senaryoları
-  3. Sistem davranışının belgelenmesi
+  1. Regresyon test senaryoları
+  2. Sistem davranışının belgelenmesi
+
+Not: Değerlendirme bütünlüğü gereği (Kural 1) buradaki hiçbir senaryo
+sistem prompt'una veya few-shot örneğine eklenmez.
 
 Her senaryo:
   - input_context : Hastanın klinik bağlamı (anamnez + lab + radyoloji)
@@ -178,116 +180,5 @@ GOLDEN_SCENARIOS: list[dict] = [
             "should_not_trigger_roadmap": True,
         },
         "should_not_contain": ["risk saptandı", "differential_diagnosis"],
-    },
-]
-
-
-# ── Few-shot örnekler (LLM prompt'u için) ─────────────────────────────────────
-# Her örnekte: hasta bağlamı + mesaj → beklenen JSON çıktısı
-# Sadece en temsili 2 senaryo kullanılır (token tasarrufu için)
-
-FEW_SHOT_EXAMPLES = [
-    {
-        "scenario_id": "S1",
-        "context": (
-            "Hasta: 45 yaşında erkek. "
-            "Kronik Hastalıklar: Hipertansiyon. Mevcut İlaçlar: Parasetamol. "
-            "Anormal lab: Yok. Radyoloji: Yok. "
-            "Şikayet: 3 gündür şiddetli başağrısı, ense tutulması."
-        ),
-        "ideal_output": {
-            "risk_level": "high",
-            "red_flags": ["Kontrol altında olmayan hipertansiyonda hipertansif kriz riski"],
-            "differential_diagnosis": [
-                {
-                    "condition": "Hipertansif Başağrısı",
-                    "confidence": "high",
-                    "supporting_findings": ["Bilinen hipertansiyon öyküsü", "Ense tutulması"],
-                    "against_findings": [],
-                    "missing_information": ["Anlık kan basıncı değeri"],
-                },
-                {
-                    "condition": "Gerilim Tipi Başağrısı",
-                    "confidence": "medium",
-                    "supporting_findings": ["3 gündür süregelen ağrı"],
-                    "against_findings": ["Hipertansiyon varlığı önceliği değiştirir"],
-                    "missing_information": ["Ağrı karakteri (zonklayıcı mı?)", "Bulantı var mı?"],
-                },
-            ],
-            "recommended_departments": ["Kardiyoloji", "Nöroloji"],
-            "immediate_action": "Kan basıncınızı ölçün. 160/100 mmHg üzerindeyse bugün bir sağlık kuruluşuna başvurun.",
-            "doctor_visit_plan": "2-3 gün içinde kardiyoloji veya dahiliye randevusu alın.",
-            "tests_to_discuss": ["Anlık ve 24 saatlik kan basıncı takibi", "EKG", "Fundoskopi (göz dibi)"],
-            "treatment_topics_to_discuss": [
-                "Mevcut antihipertansif tedavinin yeterliliği",
-                "Parasetamol dışı analjezik seçeneği (NSAİD kontraendike)",
-            ],
-            "treatment_phases": [
-                {
-                    "phase": "immediate",
-                    "timeframe": "Bugün",
-                    "actions": ["Kan basıncı ölçümü", "Dinlenme ve stres azaltma", "Yeterli sıvı alımı"],
-                },
-                {
-                    "phase": "short_term",
-                    "timeframe": "1-2 hafta",
-                    "actions": ["Kardiyoloji viziti", "İlaç dozunun gözden geçirilmesi"],
-                },
-            ],
-            "lifestyle_modifications": [
-                "Tuzu günde 5 gramın altında tutun",
-                "Kafein ve alkolü sınırlayın",
-                "Düzenli uyku ve stres yönetimi",
-            ],
-            "do_not_do": [
-                "İbuprofen veya naproksen gibi NSAİD almayın — kan basıncını yükseltir",
-                "Başağrısını 'sadece yorgunluk' diye geçiştirmeyin",
-            ],
-            "follow_up_timeline": "1 hafta sonra kontrolü aksatmayın.",
-            "disclaimer": "Bu değerlendirme tanı veya tedavi yerine geçmez. Mutlaka bir hekime danışın.",
-        },
-    },
-    {
-        "scenario_id": "S3",
-        "context": (
-            "Hasta: Hipertansiyon + Diyabet öyküsü. "
-            "Şikayet: ANİ göğüs ağrısı, sol kola vurma, terleme."
-        ),
-        "ideal_output": {
-            "risk_level": "critical",
-            "red_flags": [
-                "Akut koroner sendrom bulguları (sol kola vuran ağrı + terleme)",
-                "Kardiyovasküler risk faktörleri: hipertansiyon + diyabet",
-            ],
-            "differential_diagnosis": [
-                {
-                    "condition": "Akut Miyokard Enfarktüsü (Kalp Krizi)",
-                    "confidence": "high",
-                    "supporting_findings": ["Sol kola vuran ağrı", "Terleme", "Ani başlangıç", "Kardiyovasküler risk faktörleri"],
-                    "against_findings": [],
-                    "missing_information": ["EKG bulguları", "Troponin değeri"],
-                },
-            ],
-            "recommended_departments": ["Acil Servis"],
-            "immediate_action": "HEMEN 112'yi arayın veya en yakın acil servise gidin. Bu belirtiler hayatı tehdit eden bir kalp kriziyle uyumludur. Beklemeden hareket edin.",
-            "doctor_visit_plan": "Acil serviste kardiyoloji konsültasyonu.",
-            "tests_to_discuss": ["EKG", "Troponin I/T", "CK-MB", "Acil ekokardiyografi"],
-            "treatment_topics_to_discuss": [],
-            "treatment_phases": [
-                {
-                    "phase": "immediate",
-                    "timeframe": "Şimdi",
-                    "actions": ["112'yi arayın", "Oturun veya uzanın", "Tek başınıza araç kullanmayın"],
-                },
-            ],
-            "lifestyle_modifications": [],
-            "do_not_do": [
-                "Tek başınıza araç kullanmayın",
-                "Beklemeden hareket edin — zaman = miyokard",
-                "Ağrı geçer diye beklemeyin",
-            ],
-            "follow_up_timeline": "Acil servis sonrası kardiyoloji takibi.",
-            "disclaimer": "Bu değerlendirme tanı veya tedavi yerine geçmez. ACİL DURUM — HEMEN 112.",
-        },
     },
 ]

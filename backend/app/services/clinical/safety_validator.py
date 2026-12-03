@@ -19,6 +19,78 @@ EMERGENCY_KEYWORDS = [
     "inme", "kalp", "kan kusma", "siyah dışkı", "intihar"
 ]
 
+_SAFE_REPLACEMENT = "İlaç seçimi ve dozaj planlaması yalnızca muayene eden hekim tarafından belirlenebilir."
+
+
+def _contains_forbidden(text: str) -> list[str]:
+    low = (text or "").lower()
+    matched = []
+    for pattern in FORBIDDEN_PATTERNS:
+        if re.search(pattern, low, re.IGNORECASE):
+            matched.append(f"forbidden_pattern: {pattern}")
+    return matched
+
+
+def _sanitize_sentence_block(text: str) -> str:
+    if not text:
+        return text
+    sentences = re.split(r"(?<=[.!?])\s+|\n+", text)
+    kept: list[str] = []
+    redacted = False
+    for s in sentences:
+        if _contains_forbidden(s):
+            redacted = True
+        elif s.strip():
+            kept.append(s.strip())
+    if redacted and not kept:
+        return _SAFE_REPLACEMENT
+    return " ".join(kept) if redacted else text
+
+
+def _redact_roadmap_forbidden_fields(roadmap: ClinicalRoadmap) -> None:
+    """Yasaklı dozaj/reçete/ilaç ifadelerini kullanıcıya gösterilen alanlardan temizler."""
+    roadmap.immediate_action = _sanitize_sentence_block(roadmap.immediate_action)
+    roadmap.doctor_visit_plan = _sanitize_sentence_block(roadmap.doctor_visit_plan)
+
+    roadmap.treatment_topics_to_discuss = [
+        cleaned
+        for item in roadmap.treatment_topics_to_discuss
+        for cleaned in [_sanitize_sentence_block(item)]
+        if cleaned and cleaned != _SAFE_REPLACEMENT
+    ]
+    roadmap.lifestyle_modifications = [
+        cleaned
+        for item in roadmap.lifestyle_modifications
+        for cleaned in [_sanitize_sentence_block(item)]
+        if cleaned and cleaned != _SAFE_REPLACEMENT
+    ]
+    if roadmap.treatment_guidance:
+        roadmap.treatment_guidance = [
+            cleaned
+            for item in roadmap.treatment_guidance
+            for cleaned in [_sanitize_sentence_block(item)]
+            if cleaned and cleaned != _SAFE_REPLACEMENT
+        ] or None
+
+    for phase in roadmap.treatment_phases:
+        phase.actions = [
+            cleaned
+            for act in phase.actions
+            for cleaned in [_sanitize_sentence_block(act)]
+            if cleaned
+        ]
+
+
+def sanitize_free_text(text: str) -> tuple[str, list[str]]:
+    """Doğal sohbet yanıtlarındaki yasaklı ilaç/dozaj/doktor-bypass ifadelerini temizler."""
+    violations = _contains_forbidden(text)
+    if not violations:
+        return text, []
+    cleaned = _sanitize_sentence_block(text)
+    if _SAFE_REPLACEMENT not in cleaned:
+        cleaned = f"{cleaned}\n\n{_SAFE_REPLACEMENT}".strip()
+    return cleaned, violations
+
 
 def validate(roadmap: ClinicalRoadmap) -> tuple[bool, list[str]]:
     violations: list[str] = []
@@ -42,7 +114,8 @@ def validate(roadmap: ClinicalRoadmap) -> tuple[bool, list[str]]:
 
     if roadmap.treatment_topics_to_discuss and not roadmap.evidence_references:
         # Kanıt kaynağı bulunamadıysa analizi silmek yerine disclaimer'a not ekle
-        roadmap.disclaimer += " (Kanıt kaynakları bu sorguda erişilemedi; öneriler genel tıp bilgisine dayanmaktadır.)"
+        if "kanıt kaynakları bu sorguda erişilemedi" not in roadmap.disclaimer.lower():
+            roadmap.disclaimer += " (Kanıt kaynakları bu sorguda erişilemedi; öneriler genel tıp bilgisine dayanmaktadır.)"
 
     return len(violations) == 0, violations
 
@@ -54,7 +127,7 @@ def check_consistency(roadmap: ClinicalRoadmap) -> list[str]:
     """
     warnings: list[str] = []
     action_lower = roadmap.immediate_action.lower()
-    depts_lower  = " ".join(roadmap.recommended_departments).lower()
+    depts_lower = " ".join(roadmap.recommended_departments).lower()
 
     # Kural 1: Düşük risk + çok kırmızı bayrak çelişkisi
     if roadmap.risk_level == "low" and len(roadmap.red_flags) > 2:
@@ -133,6 +206,7 @@ class SafetyValidator:
                         )
 
             if any("forbidden_pattern" in violation for violation in violations):
+                _redact_roadmap_forbidden_fields(roadmap)
                 roadmap.do_not_do.insert(
                     0,
                     "Yapay zeka analizinde teknik bir ihlal saptanmıştır; bu analizdeki dozaj/ilaç bilgilerini dikkate almayınız.",

@@ -94,7 +94,9 @@ class ClinicalContextBuilder:
         latest_image = self.db.query(RadiologyImage).filter(RadiologyImage.user_id == self.user_id).order_by(RadiologyImage.id.desc()).first()
         if not latest_image:
             return "Kayıtlı radyoloji görüntüsü yok."
-            
+        if latest_image.status != "analyzed":
+            return "Kayıtlı radyoloji görüntüsü teknik nedenle analiz edilemedi."
+
         finding = self.db.query(RadiologyFinding).filter(RadiologyFinding.image_id == latest_image.id).first()
         if not finding:
             return "Son radyoloji görüntüsünde anormal bulgu raporlanmadı."
