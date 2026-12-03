@@ -36,10 +36,10 @@ jobs:
         # exit-zero treats all errors as warnings
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
 
-    - name: Run tests with pytest
+    - name: Run tests and integrity checks
       run: |
-        # Optional: set environment variables for testing here
         export SECRET_KEY="dummy-secret-key"
         export POSTGRES_PASSWORD="dummy"
         pytest tests/
-      continue-on-error: true # Let it pass for now if tests fail due to DB dependencies
+        python -m eval.eval_safety_validator
+        python ../paper_saglikcebim/contamination_check.py

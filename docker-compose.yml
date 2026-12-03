@@ -34,11 +34,13 @@ services:
       ALGORITHM: HS256
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-aya:8b}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3}
       PUBMED_EMAIL: ${PUBMED_EMAIL:-saglikcebim@example.com}
-      CLINICAL_KEY_COOKIE: ${CLINICAL_KEY_COOKIE:-demo-cookie}
+      CLINICAL_KEY_COOKIE: ${CLINICAL_KEY_COOKIE:-}
       LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - uploads_dev_data:/app/uploads
     ports:
       - "8000:8000"
     depends_on:
@@ -83,3 +85,4 @@ services:
 volumes:
   postgres_dev_data:
   ollama_data:
+  uploads_dev_data:
