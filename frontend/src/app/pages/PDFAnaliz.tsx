@@ -403,8 +403,8 @@ export function PDFAnaliz() {
                         </div>
                         <div className="text-right">
                           <p className="font-semibold text-foreground">{result.value} {result.unit}</p>
-                          <p className={`text-sm ${result.status === "high" ? "text-destructive" : result.status === "low" ? "text-warning" : "text-success"}`}>
-                            {result.status}
+                          <p className={`text-sm ${result.status === "high" ? "text-destructive" : result.status === "low" ? "text-warning" : result.status === "indeterminate" ? "text-muted-foreground" : "text-success"}`}>
+                            {result.status === "indeterminate" ? "belirsiz (yaş/cinsiyete göre)" : result.status}
                           </p>
                         </div>
                       </div>

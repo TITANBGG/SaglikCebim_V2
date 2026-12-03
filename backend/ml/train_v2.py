@@ -203,6 +203,16 @@ def evaluate(model, loader, criterion, device):
 # ANA FONKSİYON
 # =====================================================================
 def main():
+    # KULLANIMDAN KALDIRILDI: bu betik görüntü bazlı random_split kullanır (aynı hasta hem
+    # eğitimde hem doğrulamada olabilir) ve karar eşiklerini TEST setinde seçer. Makale
+    # sonuçları bu betikle üretilmez. EfficientNet-B4 için train.py'yi config'te
+    # `model.backbone: efficientnet_b4` ile çalıştırın.
+    if os.environ.get("ALLOW_LEGACY_TRAIN_V2") != "1":
+        raise SystemExit(
+            "train_v2.py kullanımdan kaldırıldı (hasta sızıntısı + test setinde eşik seçimi). "
+            "Bunun yerine: python train.py --config configs/chestxray_config.yaml "
+            "(model.backbone: efficientnet_b4). Eski davranış için ALLOW_LEGACY_TRAIN_V2=1."
+        )
     parser = argparse.ArgumentParser(description="Göğüs X-ray Model Eğitimi V2")
     parser.add_argument(
         "--config", type=str, default="configs/chestxray_v2_config.yaml",
