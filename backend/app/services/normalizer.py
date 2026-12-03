@@ -23,9 +23,16 @@ TEST_ALIASES = {
     "açlık kan şekeri": "glukoz",
     "cholesterol": "kolesterol",
     "kolesterol": "kolesterol",
+    "total kolesterol": "kolesterol",
+    "ldl kolesterol": "ldl",
+    "hdl kolesterol": "hdl",
+    "vldl kolesterol": "vldl",
     "ldl": "ldl",
     "hdl": "hdl",
+    "vldl": "vldl",
     "trigliserid": "trigliserid",
+    "trigliserit": "trigliserid",
+    "trigliseridler": "trigliserid",
     "triglyceride": "trigliserid",
     "tsh": "tsh",
     "crp": "crp",
@@ -44,6 +51,7 @@ TEST_ALIASES = {
     "rdw": "rdw",
     "uric acid": "urik asit",
     "protein": "protein",
+    "density": "dansite",
     "glukozu": "glukoz",
 }
 
@@ -55,6 +63,7 @@ DISPLAY_NAMES = {
     "glukoz": "Glukoz",
     "kolesterol": "Kolesterol",
     "ldl": "LDL",
+    "vldl": "VLDL",
     "hdl": "HDL",
     "trigliserid": "Trigliserid",
     "tsh": "TSH",
@@ -72,6 +81,9 @@ DISPLAY_NAMES = {
     "rdw": "RDW",
     "urik asit": "Urik Asit",
     "protein": "Protein",
+    "ph": "pH",
+    "dansite": "Dansite",
+    "renk": "Renk",
 }
 
 
