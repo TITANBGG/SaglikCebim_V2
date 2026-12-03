@@ -9,6 +9,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from app.api.v1 import radiology as radiology_api
 from app.api.v1 import reports as reports_api
 from app.core.database import Base, get_db
 from app.main import app, limiter
@@ -57,11 +58,17 @@ def setup_db():
 
 @pytest.fixture(autouse=True)
 def isolate_upload_dir(monkeypatch, request):
+    import shutil
+
     safe_name = "".join(ch if ch.isalnum() else "_" for ch in request.node.name)
     upload_dir = Path(__file__).parent / "tmp_uploads" / safe_name
-    upload_dir.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(upload_dir, ignore_errors=True)
+    radio_dir = upload_dir / "radiology"
+    radio_dir.mkdir(parents=True, exist_ok=True)
     monkeypatch.setattr(reports_api, "UPLOAD_DIR", upload_dir)
+    monkeypatch.setattr(radiology_api, "UPLOAD_DIR", radio_dir)
     yield
+    shutil.rmtree(upload_dir, ignore_errors=True)
 
 
 @pytest.fixture(autouse=True)
@@ -86,6 +93,15 @@ def disable_rate_limit():
             storage.storage.clear()
     except Exception:
         pass
+
+
+@pytest.fixture
+def db_session():
+    db = TestingSessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
 
 @pytest.fixture

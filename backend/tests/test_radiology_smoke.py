@@ -127,7 +127,7 @@ class TestRadiologySmoke:
 
     @patch("app.api.v1.radiology.radiology_ai")
     def test_upload_ai_error_graceful(self, mock_ai, client: TestClient, auth_headers):
-        """AI analizi patlarsa graceful fallback — status 200, findings boş."""
+        """AI analizi patlarsa yanıltıcı 'analyzed' değil 'failed' dönmeli."""
         mock_ai.analyze.side_effect = RuntimeError("Model yüklenemedi")
 
         png = _make_png_bytes()
@@ -137,8 +137,9 @@ class TestRadiologySmoke:
             headers=auth_headers,
         )
         assert response.status_code == 200
-        assert response.json()["status"] == "analyzed"
+        assert response.json()["status"] == "failed"
         assert response.json()["findings"] == []
+        assert response.json().get("analysis_error")
 
     def test_upload_wrong_extension_rejected(self, client: TestClient, auth_headers):
         """PDF uzantılı dosya 400 dönmeli."""
