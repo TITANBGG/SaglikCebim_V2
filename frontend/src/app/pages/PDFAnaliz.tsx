@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, Clock, Download, Eye, FileText, Loader2, RefreshCw, Upload, XCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock, Download, Eye, Loader2, RefreshCw, Upload, XCircle } from "lucide-react";
 import { Badge } from "../components/ui/badge";
 import { TopBar } from "../components/TopBar";
 import { HealthChatBot } from "../components/HealthChatBot";
@@ -10,7 +10,7 @@ interface AnalysisResult {
   file_name?: string;
   filename?: string;
   original_filename?: string;
-  status: "pending" | "processing" | "parsed" | "analyzed" | "uploaded" | "error";
+  status: "pending" | "processing" | "parsed" | "analyzed" | "completed" | "uploaded" | "error";
   total_tests?: number;
   created_at?: string;
   date?: string;

@@ -3,7 +3,6 @@ import DOMPurify from "dompurify";
 import { Send, Loader2, Bot, User, Mic, MicOff, Stethoscope, PlusCircle, MessageSquare, Volume2, Zap, X } from "lucide-react";
 import { apiClient } from "../../api/client";
 import { useAuth } from "../../contexts/AuthContext";
-import ClinicalRoadmapCard from "../../components/ClinicalRoadmapCard";
 import { StreamingRoadmapView } from "../../components/StreamingRoadmapView";
 
 interface ChatMessage {
@@ -16,7 +15,6 @@ export function NeyimVar() {
   const { user } = useAuth();
   const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : null;
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [roadmapItems, setRoadmapItems] = useState<Record<string, any>>({});
   const [sessions, setSessions] = useState<any[]>([]);
   const [currentSessionId, setCurrentSessionId] = useState<number | null>(null);
   const [inputValue, setInputValue] = useState("");
@@ -201,13 +199,6 @@ export function NeyimVar() {
   };
 
   const sendMessage = () => sendMessageDirect();
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      sendMessage();
-    }
-  };
 
   const formatMarkdown = (text: string) => {
     return text

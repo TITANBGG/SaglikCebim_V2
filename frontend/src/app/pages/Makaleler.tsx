@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import DOMPurify from "dompurify";
-import { BookOpen, Calendar, Clock, ExternalLink, Loader2, MessageCircle, Search } from "lucide-react";
+import { Calendar, Clock, ExternalLink, Loader2, MessageCircle, Search } from "lucide-react";
 import { Badge } from "../components/ui/badge";
 import { TopBar } from "../components/TopBar";
 import { apiClient } from "../../api/client";

@@ -28,11 +28,13 @@ function ConfidenceBar({ item }: { item: DDxItem }) {
   const raw = item.raw_confidence;
 
   if (cal == null) {
-    // Kalibrasyon yoksa salt etiket göster
+    const trLabel =
+      item.confidence === "high"   ? "Yüksek olasılık" :
+      item.confidence === "medium" ? "Orta olasılık"   : "Düşük olasılık";
     const labelColor =
       item.confidence === "high"   ? "text-emerald-400" :
       item.confidence === "medium" ? "text-amber-400"   : "text-muted-foreground";
-    return <span className={`text-xs font-medium ${labelColor}`}>{item.confidence}</span>;
+    return <span className={`text-xs font-medium ${labelColor}`}>{trLabel}</span>;
   }
 
   const pct = Math.round(cal * 100);
@@ -172,13 +174,13 @@ export const ClinicalRoadmapCard: React.FC<Props> = ({ roadmap }) => {
           </div>
         )}
 
-        {/* ── DDx — kalibre skor bar ile ── */}
+        {/* ── DDx ── */}
         {roadmap.differential_diagnosis.length > 0 && (
           <div>
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2 flex items-center gap-1.5">
-              <FlaskConical className="w-3.5 h-3.5" /> Olası Tanılar
+              <FlaskConical className="w-3.5 h-3.5" /> Olası Ön Değerlendirme Başlıkları
               <span className="text-[10px] normal-case text-muted-foreground/50 font-normal ml-1">
-                (% = güven skoru)
+                (kesin tanı değildir)
               </span>
             </p>
             <div className="space-y-2">

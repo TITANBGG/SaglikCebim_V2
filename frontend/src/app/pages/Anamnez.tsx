@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { Activity, User, HeartPulse, Pill, Search, Plus, Trash2, ChevronRight, ChevronLeft, Save, AlertTriangle } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Activity, User, HeartPulse, Pill, Search, Plus, Trash2, ChevronRight, ChevronLeft, AlertTriangle } from "lucide-react";
 import client from "../../api/client";
 
 interface Profile {

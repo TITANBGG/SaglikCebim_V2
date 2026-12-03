@@ -12,6 +12,7 @@ export function Radyoloji() {
   const [error, setError] = useState("");
   const [analysisResult, setAnalysisResult] = useState<any | null>(null);
   const [showHeatmap, setShowHeatmap] = useState(false);
+  const [heatmapObjectUrl, setHeatmapObjectUrl] = useState<string | null>(null);
   const [history, setHistory] = useState<any[]>([]);
   const [modelInfo, setModelInfo] = useState<any | null>(null);
   const [showMetrics, setShowMetrics] = useState(false);
@@ -20,6 +21,33 @@ export function Radyoloji() {
     fetchHistory();
     fetchModelInfo();
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    let createdUrl: string | null = null;
+
+    if (analysisResult?.heatmap_url && analysisResult?.image_id) {
+      apiClient
+        .getRadiologyHeatmapBlob(analysisResult.image_id)
+        .then((blob) => {
+          if (!active) return;
+          createdUrl = URL.createObjectURL(blob);
+          setHeatmapObjectUrl(createdUrl);
+        })
+        .catch(() => {
+          if (active) setHeatmapObjectUrl(null);
+        });
+    } else {
+      setHeatmapObjectUrl(null);
+    }
+
+    return () => {
+      active = false;
+      if (createdUrl) {
+        URL.revokeObjectURL(createdUrl);
+      }
+    };
+  }, [analysisResult?.heatmap_url, analysisResult?.image_id]);
 
   const fetchModelInfo = async () => {
     try {
@@ -160,8 +188,8 @@ export function Radyoloji() {
               )}
             </div>
             <div className="aspect-square bg-card rounded-lg flex items-center justify-center border border-border overflow-hidden">
-              {showHeatmap && analysisResult?.heatmap_url ? (
-                <img src={`${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}${analysisResult.heatmap_url}`} alt="AI Isı Haritası" className="w-full h-full object-contain" />
+              {showHeatmap && heatmapObjectUrl ? (
+                <img src={heatmapObjectUrl} alt="AI Isı Haritası" className="w-full h-full object-contain" />
               ) : previewUrl ? (
                 <img src={previewUrl} alt="Radyoloji önizleme" className="w-full h-full object-contain" />
               ) : (
@@ -197,20 +225,39 @@ export function Radyoloji() {
 
           {analysisResult ? (
             <>
-              <div className="p-5 bg-surface border border-border rounded-xl mb-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center">
-                    <CheckCircle2 className="w-5 h-5 text-success" />
+              {analysisResult.status === "failed" ? (
+                <div className="p-5 bg-destructive/10 border border-destructive/20 rounded-xl mb-6">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-full bg-destructive/15 flex items-center justify-center">
+                      <AlertCircle className="w-5 h-5 text-destructive" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-destructive">Otomatik Analiz Yapılamadı</h4>
+                      <p className="text-sm text-muted-foreground">
+                        {analysisResult.body_part?.toUpperCase?.() || analysisResult.body_part || "Görüntü"} - {analysisResult.modality}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-foreground">Analiz Tamamlandı</h4>
-                    <p className="text-sm text-muted-foreground">
-                      {analysisResult.body_part?.toUpperCase?.() || analysisResult.body_part || "Görüntü"} - {analysisResult.modality}
-                    </p>
-                  </div>
+                  <p className="text-sm text-destructive">
+                    {analysisResult.analysis_error || "Model ağırlıkları bulunamadığı veya analiz sırasında hata oluştuğu için görüntü değerlendirilemedi."}
+                  </p>
                 </div>
-                <p className="text-sm text-muted-foreground">Durum: {analysisResult.status}</p>
-              </div>
+              ) : (
+                <div className="p-5 bg-surface border border-border rounded-xl mb-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center">
+                      <CheckCircle2 className="w-5 h-5 text-success" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-foreground">Analiz Tamamlandı</h4>
+                      <p className="text-sm text-muted-foreground">
+                        {analysisResult.body_part?.toUpperCase?.() || analysisResult.body_part || "Görüntü"} - {analysisResult.modality}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Durum: {analysisResult.status}</p>
+                </div>
+              )}
 
               <div className="space-y-3 mb-6">
                 <h4 className="text-sm font-bold text-foreground">Tespit Edilen Bulgular</h4>

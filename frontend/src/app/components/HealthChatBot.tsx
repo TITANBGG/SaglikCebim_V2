@@ -19,15 +19,17 @@ import { useAuth } from "../../contexts/AuthContext";
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
-  msgType?: "clinical_roadmap" | "chat_message";
+  msgType?: "clinical_roadmap" | "chat_message" | "clarification";
   articles?: Array<{
     pmid: string;
     title: string;
-    authors: string;
-    journal: string;
-    year: string;
+    authors?: string;
+    journal?: string;
+    year?: string;
     url: string;
-    abstract: string;
+    abstract?: string;
+    summary?: string;
+    evidence_level?: string;
   }>;
   suggestions?: string[];
   timestamp: Date;

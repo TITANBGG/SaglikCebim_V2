@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { AppSidebar } from "./components/AppSidebar";
 import { Dashboard } from "./pages/Dashboard";

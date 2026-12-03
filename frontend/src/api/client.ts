@@ -172,6 +172,13 @@ class ApiClient {
     return response.data;
   }
 
+  async getRadiologyHeatmapBlob(imageId: number | string): Promise<Blob> {
+    const response = await this.client.get(`/radiology/${imageId}/heatmap`, {
+      responseType: 'blob',
+    });
+    return response.data;
+  }
+
   // Articles endpoints
   async getDailyArticles() {
     const response = await this.client.get('/articles/daily');
