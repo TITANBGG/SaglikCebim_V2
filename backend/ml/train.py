@@ -8,6 +8,7 @@ Kullanım:
 """
 
 import argparse
+import json
 import logging
 import os
 import time
@@ -291,6 +292,16 @@ def main():
     logger.info("EĞİTİM BAŞLIYOR")
     logger.info("=" * 60)
 
+    history_path = log_dir / f"history_{backbone}.json"
+    history = {"backbone": backbone, "epochs": [], "best_epoch": None, "early_stopped_at": None}
+    if args.resume and history_path.exists():
+        with open(history_path, "r", encoding="utf-8") as f:
+            history = json.load(f)
+
+    def save_history():
+        with open(history_path, "w", encoding="utf-8") as f:
+            json.dump(history, f, indent=2)
+
     for epoch in range(start_epoch, train_cfg["epochs"]):
         start = time.time()
 
@@ -312,8 +323,18 @@ def main():
             f"Süre: {elapsed:.0f}s"
         )
 
+        history["epochs"].append({
+            "epoch": epoch + 1,
+            "train_loss": float(train_loss),
+            "val_loss": float(val_loss),
+            "val_auroc": float(val_auroc),
+            "lr": float(current_lr),
+            "seconds": float(elapsed),
+        })
+
         # En iyi modeli kaydet
         if val_auroc > best_auroc:
+            history["best_epoch"] = epoch + 1
             best_auroc = val_auroc
             patience_counter = 0
             best_model_name = output_cfg["best_model_name"].format(backbone=backbone)
@@ -331,7 +352,10 @@ def main():
             patience_counter += 1
             if patience_counter >= patience:
                 logger.info(f"  Early stopping: {patience} epoch iyileşme yok.")
+                history["early_stopped_at"] = epoch + 1
+                save_history()
                 break
+        save_history()
 
     # Test seti değerlendirmesi
     logger.info("=" * 60)
@@ -345,6 +369,9 @@ def main():
 
     test_loss, test_auroc, test_class_aurocs = evaluate(model, test_loader, criterion, device)
     logger.info(f"Test AUROC (ortalama): {test_auroc:.4f}")
+    history["test_auroc"] = float(test_auroc)
+    history["test_class_aurocs"] = {k: float(v) for k, v in test_class_aurocs.items()}
+    save_history()
     logger.info("-" * 40)
     for cls_name, auc_val in test_class_aurocs.items():
         logger.info(f"  {cls_name:25s}: {auc_val:.4f}")

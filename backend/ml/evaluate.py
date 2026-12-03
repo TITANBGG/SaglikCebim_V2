@@ -167,6 +167,24 @@ def main():
     val_labels, val_preds = predict(val_loader)
     all_labels, all_preds = predict(test_loader)
 
+    # Ham tahminleri kaydet (makale tablolari/sekilleri: paper_figures.py)
+    model_path = Path(args.model)
+    pred_path = model_path.with_name(f"{model_path.stem}_predictions.npz")
+    np.savez_compressed(
+        pred_path,
+        class_names=np.array(ChestXrayDataset.CLASSES),
+        backbone=np.array(config["model"].get("backbone", "densenet121")),
+        test_labels=all_labels,
+        test_preds=all_preds,
+        test_images=np.asarray(test_dataset.image_names, dtype=str),
+        test_patients=np.asarray(test_dataset.patient_ids, dtype=str),
+        val_labels=val_labels,
+        val_preds=val_preds,
+        val_images=np.asarray(calibration_dataset.image_names, dtype=str)[val_indices],
+        val_patients=np.asarray(calibration_dataset.patient_ids, dtype=str)[val_indices],
+    )
+    logger.info(f"Tahminler kaydedildi: {pred_path}")
+
     # AUROC
     class_names = ChestXrayDataset.CLASSES
     logger.info("=" * 60)
@@ -205,7 +223,6 @@ def main():
 
     # Threshold'ları kaydet
     threshold_data = {name: float(thr) for name, thr in zip(class_names, thresholds)}
-    model_path = Path(args.model)
     threshold_path = model_path.with_name(f"{model_path.stem}_youden_thresholds.json")
     with open(threshold_path, "w", encoding="utf-8") as f:
         json.dump(threshold_data, f, indent=2)
