@@ -1,6 +1,6 @@
 """
 SağlıkCebim - Göğüs X-ray Model Eğitim Scripti
-NIH ChestX-ray14 veri seti üzerinde DenseNet-121 fine-tuning.
+NIH ChestX-ray14 veri seti üzerinde DenseNet-121 veya EfficientNet-B4 fine-tuning.
 
 Kullanım:
     python train.py
@@ -19,12 +19,13 @@ import torch.nn as nn
 import yaml
 from sklearn.metrics import roc_auc_score
 from torch.amp import GradScaler, autocast
-from torch.utils.data import DataLoader, random_split
-from torchvision import models
+from torch.utils.data import DataLoader, Subset
 from tqdm import tqdm
 
 from augmentation import get_train_transforms, get_val_transforms
 from dataset import ChestXrayDataset
+from model_factory import build_model
+from patient_split import patient_group_split
 
 logging.basicConfig(
     level=logging.INFO,
@@ -37,20 +38,6 @@ logger = logging.getLogger(__name__)
 def load_config(config_path):
     with open(config_path, "r", encoding="utf-8") as f:
         return yaml.safe_load(f)
-
-
-def build_model(num_classes=14, pretrained=True, dropout=0.5):
-    """DenseNet-121 tabanlı multi-label sınıflandırıcı."""
-    weights = models.DenseNet121_Weights.DEFAULT if pretrained else None
-    model = models.densenet121(weights=weights)
-
-    # Son sınıflandırıcıyı değiştir
-    in_features = model.classifier.in_features
-    model.classifier = nn.Sequential(
-        nn.Dropout(p=dropout),
-        nn.Linear(in_features, num_classes),
-    )
-    return model
 
 
 def train_one_epoch(model, loader, criterion, optimizer, scaler, device, accum_steps=1):
@@ -155,7 +142,11 @@ def main():
     log_dir.mkdir(parents=True, exist_ok=True)
 
     # Dosya logger
-    file_handler = logging.FileHandler(log_dir / "training.log", encoding="utf-8")
+    backbone = model_cfg.get("backbone", "densenet121")
+    file_handler = logging.FileHandler(
+        log_dir / f"training_{backbone}.log",
+        encoding="utf-8",
+    )
     file_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
     logger.addHandler(file_handler)
 
@@ -184,24 +175,23 @@ def main():
         image_list_path=data_cfg.get("train_list"),
         transform=train_transform,
     )
-
-    # Train/val split
-    val_ratio = data_cfg.get("val_split", 0.15)
-    val_size = int(len(train_dataset) * val_ratio)
-    train_size = len(train_dataset) - val_size
-    train_subset, val_subset = random_split(
-        train_dataset,
-        [train_size, val_size],
-        generator=torch.Generator().manual_seed(42),
-    )
-
-    # Val subset'e augmentation yok
-    val_subset.dataset = ChestXrayDataset(
+    val_dataset = ChestXrayDataset(
         csv_path=data_cfg["image_list"],
         image_dir=image_subdir,
         image_list_path=data_cfg.get("train_list"),
         transform=val_transform,
     )
+
+    val_ratio = data_cfg.get("val_split", 0.15)
+    train_indices, val_indices = patient_group_split(
+        train_dataset.patient_ids,
+        val_ratio=val_ratio,
+        random_state=data_cfg.get("split_seed", 42),
+    )
+    train_subset = Subset(train_dataset, train_indices)
+    val_subset = Subset(val_dataset, val_indices)
+    train_size = len(train_subset)
+    val_size = len(val_subset)
 
     test_dataset = ChestXrayDataset(
         csv_path=data_cfg["image_list"],
@@ -209,6 +199,13 @@ def main():
         image_list_path=data_cfg.get("test_list"),
         transform=val_transform,
     )
+    train_patient_ids = set(train_dataset.patient_ids[train_indices])
+    val_patient_ids = set(train_dataset.patient_ids[val_indices])
+    test_patient_ids = set(test_dataset.patient_ids)
+    if train_patient_ids & test_patient_ids or val_patient_ids & test_patient_ids:
+        raise ValueError(
+            "The official test list overlaps patients in the training/validation lists."
+        )
 
     # Windows uyumluluğu: num_workers sorun çıkarırsa 0 kullan
     num_workers = 0 if os.name == "nt" else train_cfg["num_workers"]
@@ -241,12 +238,16 @@ def main():
 
     # Model
     model = build_model(
+        backbone=backbone,
         num_classes=model_cfg["num_classes"],
         pretrained=model_cfg["pretrained"],
         dropout=model_cfg["dropout"],
     )
     model = model.to(device)
-    logger.info(f"Model: DenseNet-121 ({sum(p.numel() for p in model.parameters()) / 1e6:.1f}M parametre)")
+    logger.info(
+        f"Model: {backbone} "
+        f"({sum(p.numel() for p in model.parameters()) / 1e6:.1f}M parametre)"
+    )
 
     # Loss, optimizer, scheduler
     criterion = nn.BCEWithLogitsLoss()
@@ -315,7 +316,8 @@ def main():
         if val_auroc > best_auroc:
             best_auroc = val_auroc
             patience_counter = 0
-            save_path = model_dir / output_cfg["best_model_name"]
+            best_model_name = output_cfg["best_model_name"].format(backbone=backbone)
+            save_path = model_dir / best_model_name
             torch.save({
                 "epoch": epoch + 1,
                 "model_state_dict": model.state_dict(),
@@ -337,7 +339,8 @@ def main():
     logger.info("=" * 60)
 
     # En iyi modeli yükle
-    checkpoint = torch.load(model_dir / output_cfg["best_model_name"], map_location=device)
+    best_model_name = output_cfg["best_model_name"].format(backbone=backbone)
+    checkpoint = torch.load(model_dir / best_model_name, map_location=device)
     model.load_state_dict(checkpoint["model_state_dict"])
 
     test_loss, test_auroc, test_class_aurocs = evaluate(model, test_loader, criterion, device)
@@ -348,7 +351,7 @@ def main():
 
     logger.info("=" * 60)
     logger.info("EĞİTİM TAMAMLANDI")
-    logger.info(f"En iyi model: {model_dir / output_cfg['best_model_name']}")
+    logger.info(f"En iyi model: {model_dir / best_model_name}")
     logger.info(f"En iyi Val AUROC: {best_auroc:.4f}")
     logger.info(f"Test AUROC: {test_auroc:.4f}")
     logger.info("=" * 60)

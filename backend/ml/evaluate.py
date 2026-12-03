@@ -3,27 +3,30 @@ SağlıkCebim - Model Değerlendirme Scripti
 Eğitilmiş modelin detaylı performans analizi.
 
 Kullanım:
-    python evaluate.py --model ../models/chestxray_best.pt
+    python evaluate.py --model ../models/chestxray_densenet121_best.pt
 """
 
 import argparse
+import json
 import logging
+import os
+import platform
+from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn as nn
 from sklearn.metrics import (
     classification_report,
-    confusion_matrix,
     roc_auc_score,
     roc_curve,
 )
 from torch.amp import autocast
-from torch.utils.data import DataLoader
-from torchvision import models
+from torch.utils.data import DataLoader, Subset
 
 from augmentation import get_val_transforms
 from dataset import ChestXrayDataset
+from model_factory import build_model
+from patient_split import patient_group_split
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -35,11 +38,11 @@ def load_model(checkpoint_path, device):
     config = checkpoint["config"]
     model_cfg = config["model"]
 
-    model = models.densenet121(weights=None)
-    in_features = model.classifier.in_features
-    model.classifier = nn.Sequential(
-        nn.Dropout(p=model_cfg["dropout"]),
-        nn.Linear(in_features, model_cfg["num_classes"]),
+    model = build_model(
+        backbone=model_cfg.get("backbone", "densenet121"),
+        num_classes=model_cfg["num_classes"],
+        pretrained=False,
+        dropout=model_cfg["dropout"],
     )
     model.load_state_dict(checkpoint["model_state_dict"])
     model = model.to(device)
@@ -51,7 +54,7 @@ def find_optimal_thresholds(labels, predictions):
     """Her sınıf için Youden's J statistic ile optimal threshold bul."""
     thresholds = []
     for i in range(labels.shape[1]):
-        if labels[:, i].sum() == 0:
+        if labels[:, i].sum() == 0 or labels[:, i].sum() == len(labels):
             thresholds.append(0.5)
             continue
         fpr, tpr, thresh = roc_curve(labels[:, i], predictions[:, i])
@@ -64,9 +67,10 @@ def find_optimal_thresholds(labels, predictions):
 def find_f1_optimal_thresholds(labels, predictions, min_threshold=0.05):
     """Her sınıf için F1-optimal threshold bul (precision-recall dengesi)."""
     from sklearn.metrics import precision_recall_curve
+
     thresholds = []
     for i in range(labels.shape[1]):
-        if labels[:, i].sum() == 0:
+        if labels[:, i].sum() == 0 or labels[:, i].sum() == len(labels):
             thresholds.append(0.5)
             continue
         precision, recall, thresh = precision_recall_curve(labels[:, i], predictions[:, i])
@@ -87,7 +91,6 @@ def find_f1_optimal_thresholds(labels, predictions, min_threshold=0.05):
 def main():
     parser = argparse.ArgumentParser(description="Model Değerlendirme")
     parser.add_argument("--model", type=str, required=True, help="Model checkpoint yolu")
-    parser.add_argument("--config", type=str, default=None, help="Config dosyası (opsiyonel)")
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -101,18 +104,36 @@ def main():
     transform = get_val_transforms(image_size, config)
 
     image_dir = data_cfg["data_dir"]
-    import os
     image_subdir = os.path.join(image_dir, "images")
     if not os.path.isdir(image_subdir):
         image_subdir = image_dir
 
+    calibration_dataset = ChestXrayDataset(
+        csv_path=data_cfg["image_list"],
+        image_dir=image_subdir,
+        image_list_path=data_cfg.get("train_list"),
+        transform=transform,
+    )
+    train_indices, val_indices = patient_group_split(
+        calibration_dataset.patient_ids,
+        val_ratio=data_cfg.get("val_split", 0.15),
+        random_state=data_cfg.get("split_seed", 42),
+    )
+    val_dataset = Subset(calibration_dataset, val_indices)
     test_dataset = ChestXrayDataset(
         csv_path=data_cfg["image_list"],
         image_dir=image_subdir,
         image_list_path=data_cfg.get("test_list"),
         transform=transform,
     )
-    import platform
+    training_patient_ids = set(calibration_dataset.patient_ids[train_indices])
+    validation_patient_ids = set(calibration_dataset.patient_ids[val_indices])
+    test_patient_ids = set(test_dataset.patient_ids)
+    if training_patient_ids & test_patient_ids or validation_patient_ids & test_patient_ids:
+        raise ValueError(
+            "The official test list overlaps patients in the training/validation lists."
+        )
+
     num_workers = 0 if platform.system() == "Windows" else train_cfg["num_workers"]
     test_loader = DataLoader(
         test_dataset,
@@ -121,23 +142,30 @@ def main():
         num_workers=num_workers,
         pin_memory=True,
     )
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=train_cfg["batch_size"],
+        shuffle=False,
+        num_workers=num_workers,
+        pin_memory=True,
+    )
 
+    logger.info(f"Doğrulama kalibrasyon seti: {len(val_dataset)} görüntü")
     logger.info(f"Test seti: {len(test_dataset)} görüntü")
 
-    # Tahminler
-    all_labels = []
-    all_preds = []
+    def predict(loader):
+        labels, predictions = [], []
+        with torch.no_grad():
+            for images, batch_labels in loader:
+                images = images.to(device)
+                with autocast("cuda", enabled=(device.type == "cuda")):
+                    outputs = model(images)
+                predictions.append(torch.sigmoid(outputs).cpu().numpy())
+                labels.append(batch_labels.numpy())
+        return np.concatenate(labels, axis=0), np.concatenate(predictions, axis=0)
 
-    with torch.no_grad():
-        for images, labels in test_loader:
-            images = images.to(device)
-            with autocast("cuda", enabled=(device.type == "cuda")):
-                outputs = model(images)
-            all_preds.append(torch.sigmoid(outputs).cpu().numpy())
-            all_labels.append(labels.numpy())
-
-    all_preds = np.concatenate(all_preds, axis=0)
-    all_labels = np.concatenate(all_labels, axis=0)
+    val_labels, val_preds = predict(val_loader)
+    all_labels, all_preds = predict(test_loader)
 
     # AUROC
     class_names = ChestXrayDataset.CLASSES
@@ -158,7 +186,7 @@ def main():
     logger.info(f"\n  Ortalama AUROC: {np.mean(aurocs):.4f}")
 
     # Optimal threshold'lar
-    thresholds = find_optimal_thresholds(all_labels, all_preds)
+    thresholds = find_optimal_thresholds(val_labels, val_preds)
     logger.info("\n" + "=" * 60)
     logger.info("OPTİMAL THRESHOLD'LAR")
     logger.info("=" * 60)
@@ -177,14 +205,14 @@ def main():
 
     # Threshold'ları kaydet
     threshold_data = {name: float(thr) for name, thr in zip(class_names, thresholds)}
-    import json
-    threshold_path = args.model.replace(".pt", "_thresholds.json")
-    with open(threshold_path, "w") as f:
+    model_path = Path(args.model)
+    threshold_path = model_path.with_name(f"{model_path.stem}_youden_thresholds.json")
+    with open(threshold_path, "w", encoding="utf-8") as f:
         json.dump(threshold_data, f, indent=2)
-    logger.info(f"Youden's J Threshold'lar kaydedildi: {threshold_path}")
+    logger.info(f"Youden's J doğrulama eşikleri kaydedildi: {threshold_path}")
 
     # F1-optimal threshold'lar
-    f1_thresholds = find_f1_optimal_thresholds(all_labels, all_preds, min_threshold=0.05)
+    f1_thresholds = find_f1_optimal_thresholds(val_labels, val_preds, min_threshold=0.05)
     logger.info("\n" + "=" * 60)
     logger.info("F1-OPTİMAL THRESHOLD'LAR")
     logger.info("=" * 60)
@@ -203,10 +231,10 @@ def main():
 
     # F1-optimal threshold'ları kaydet
     f1_threshold_data = {name: float(thr) for name, thr in zip(class_names, f1_thresholds)}
-    f1_threshold_path = args.model.replace(".pt", "_thresholds.json")
-    with open(f1_threshold_path, "w") as f:
+    f1_threshold_path = model_path.with_name(f"{model_path.stem}_f1_thresholds.json")
+    with open(f1_threshold_path, "w", encoding="utf-8") as f:
         json.dump(f1_threshold_data, f, indent=2)
-    logger.info(f"F1-optimal threshold'lar kaydedildi: {f1_threshold_path}")
+    logger.info(f"F1-optimal doğrulama eşikleri kaydedildi: {f1_threshold_path}")
 
 
 if __name__ == "__main__":

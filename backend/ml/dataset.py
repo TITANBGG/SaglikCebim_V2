@@ -46,7 +46,17 @@ class ChestXrayDataset(Dataset):
                 valid_images = {line.strip() for line in f if line.strip()}
             df = df[df["Image Index"].isin(valid_images)].reset_index(drop=True)
 
+        if "Patient ID" not in df.columns:
+            raise ValueError(
+                f"CSV must contain a 'Patient ID' column for patient-level splitting: {csv_path}"
+            )
+
+        patient_ids = df["Patient ID"].astype("string").str.strip()
+        if patient_ids.isna().any() or patient_ids.eq("").any():
+            raise ValueError(f"CSV contains missing Patient ID values: {csv_path}")
+
         self.image_names = df["Image Index"].values
+        self.patient_ids = patient_ids.to_numpy(dtype=str)
         self.labels = self._encode_labels(df["Finding Labels"].values)
 
     def _encode_labels(self, findings):
